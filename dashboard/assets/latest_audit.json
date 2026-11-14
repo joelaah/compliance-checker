@@ -1,8 +1,8 @@
 {
-  "audit_id": "audit-20261114063105-bc877c",
-  "timestamp": "2026-11-14T06:31:05.935407+00:00",
+  "audit_id": "audit-20261114065835-2229aa",
+  "timestamp": "2026-11-14T06:58:35.128312+00:00",
   "repo_name": "joelaah/compliance-checker",
-  "commit_sha": "5eb8711704d93393355169c219cdb23de4694f13",
+  "commit_sha": "c07084a0a7496d12176b04e788baef222afc0347",
   "branch": "refs/heads/main",
   "scan_summary": "Cortex-Compliance scan identified 3 potential issue(s). 3 confirmed violation(s), 0 mitigated externally, 0 false positive(s). Compliance Health Score: 76/100.",
   "health_score": 76,
@@ -24,7 +24,7 @@
   "findings": [
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-8a8189",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-09f63d",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 8,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -40,7 +40,7 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-8a8189",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-09f63d",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -61,7 +61,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-615245",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-4b6122",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 9,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -77,7 +77,7 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-615245",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-4b6122",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -98,7 +98,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-1fff50",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-be7d8f",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 10,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -114,7 +114,7 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-1fff50",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-be7d8f",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
