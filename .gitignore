@@ -27,3 +27,6 @@ dashboard/.flutter-plugins*
 *.credentials
 netforemost_raw.html
 
+# Agent conversations & local workspace teamwork
+.agents/
+

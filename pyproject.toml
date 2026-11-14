@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 authors = [
     { name = "Cortex-Compliance Team", email = "security@cortexcompliance.dev" }
 ]
-license = { text = "Apache-2.0" }
+license = { text = "MIT" }
 dependencies = [
     "pydantic>=2.6.0",
     "pydantic-settings>=2.2.0",
