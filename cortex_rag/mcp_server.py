@@ -31,6 +31,9 @@ def _get_mcp_server():
     @mcp.tool()
     def scan_compliance(code: str, file_path: str = "snippet.code") -> str:
         """Scan code against all regulatory compliance rules (SQLi, secrets, COPPA, Google Fonts, RCE, etc.)."""
+        # Defensive parameter swap if caller passes (file_path, code)
+        if ("\n" in file_path or len(file_path) > 100) and ("\n" not in code and len(code) < 100 and "." in code):
+            code, file_path = file_path, code
         findings = scan_code_string(code, file_path=file_path)
         if not findings:
             return json.dumps({"status": "CLEAN", "violations": 0, "message": "No compliance violations detected."})
@@ -55,7 +58,7 @@ def _get_mcp_server():
 
     @mcp.tool()
     def query_regulations(query: str, top_k: int = 3) -> str:
-        """Query regulatory policy rulebooks (GDPR, OWASP Top 10, SOC2, EU AI Act, COPPA, Flutter/Supabase)."""
+        """Query regulatory policy rulebooks (GDPR, OWASP Top 10, SOC2, EU AI Act, COPPA, HIPAA, PCI-DSS, Flutter/Supabase)."""
         citations = indexer.query_policies(query, top_k=top_k)
         payload = [
             {
@@ -70,6 +73,11 @@ def _get_mcp_server():
             for c in citations
         ]
         return json.dumps(payload, indent=2)
+
+    @mcp.tool()
+    def query_compliance_rules(query: str, limit: int = 3) -> str:
+        """Performs semantic search over regulatory markdown rulebooks (GDPR, OWASP, SOC2, HIPAA, PCI-DSS, EU AI Act)."""
+        return query_regulations(query=query, top_k=limit)
 
     @mcp.tool()
     def verify_code_patch(original_code: str, proposed_code: str, rule_id: str) -> str:
@@ -87,6 +95,19 @@ def _get_mcp_server():
             "resolved": resolved,
             "introduced_new_issues": new_issues,
             "verdict": "SAFE_TO_APPLY" if (resolved and not new_issues) else "NEEDS_REVISION",
+        }, indent=2)
+
+    @mcp.tool()
+    def verify_patch_diff(file_path: str, diff: str) -> str:
+        """Validates that a generated diff eliminates the targeted vulnerability without introducing new flaws."""
+        added_lines = [line[1:] for line in diff.splitlines() if line.startswith("+") and not line.startswith("+++")]
+        proposed_code = "\n".join(added_lines) if added_lines else diff
+        findings = scan_code_string(proposed_code, file_path=file_path)
+        return json.dumps({
+            "file_path": file_path,
+            "violations_in_patch": len(findings),
+            "findings": [f.model_dump() for f in findings],
+            "verdict": "SAFE_TO_APPLY" if not findings else "NEEDS_REVISION",
         }, indent=2)
 
     @mcp.tool()
