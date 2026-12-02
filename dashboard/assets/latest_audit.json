@@ -1,8 +1,8 @@
 {
-  "audit_id": "audit-20261202171438-fab403",
-  "timestamp": "2026-12-02T17:14:38.726417+00:00",
+  "audit_id": "audit-20261202172036-db9e52",
+  "timestamp": "2026-12-02T17:20:36.241995+00:00",
   "repo_name": "joelaah/compliance-checker",
-  "commit_sha": "da31069054a34685bfef6dd3b87102fd8a27bc67",
+  "commit_sha": "37521b089b65d23cc7c4001acb536e4ed9c4c4b7",
   "branch": "refs/heads/main",
   "scan_summary": "Cortex-Compliance scan identified 20 potential issue(s). 20 confirmed violation(s), 0 mitigated externally, 0 false positive(s). Compliance Health Score: 0/100.",
   "health_score": 0,
@@ -13,7 +13,10 @@
   "pipeline_steps": [
     "Stage 1: Fast Deterministic Filter executed (20 triggers)",
     "Stage 2: Hybrid Policy Retrieval (60 clauses indexed)",
-    "Stage 2: Citation Grading & Pruning (60 certified citations)",
+    "Stage 2: Citation Grading & Pruning (0 certified citations)",
+    "Stage 2: Corrective RAG Query Reformulation (Pass #1)",
+    "Stage 2: Hybrid Policy Retrieval (60 clauses indexed)",
+    "Stage 2: Citation Grading & Pruning (0 certified citations)",
     "Stage 2: Polyglot Cross-File Semantic Tracing complete",
     "Stage 2: Verdict Synthesis (20 verdicts rendered)",
     "Stage 2: Self-Healing Patch Generation (20 diffs produced)"
@@ -21,7 +24,7 @@
   "findings": [
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-4b96fe",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-67382b",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 8,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -37,35 +40,14 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-4b96fe",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-67382b",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
         "root_cause_analysis": "Unsanitized or unverified code at line 8 in /home/runner/work/compliance-checker/compliance-checker/index.html.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "start_line": 8,
@@ -79,7 +61,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-51c55a",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-be7815",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 9,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -95,35 +77,14 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-51c55a",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-be7815",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
         "root_cause_analysis": "Unsanitized or unverified code at line 9 in /home/runner/work/compliance-checker/compliance-checker/index.html.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "start_line": 9,
@@ -137,7 +98,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-3525b4",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-ef05cc",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 10,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -153,35 +114,14 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-3525b4",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-ef05cc",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
         "root_cause_analysis": "Unsanitized or unverified code at line 10 in /home/runner/work/compliance-checker/compliance-checker/index.html.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "start_line": 10,
@@ -195,7 +135,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-562975",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-bbfc41",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/pr_publisher.py",
         "line": 58,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -211,35 +151,14 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-562975",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-bbfc41",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
         "root_cause_analysis": "Unsanitized or unverified code at line 58 in /home/runner/work/compliance-checker/compliance-checker/patchgate/pr_publisher.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/pr_publisher.py",
         "start_line": 58,
@@ -253,7 +172,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-26c47f",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-9bfe5f",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 179,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -269,35 +188,14 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-26c47f",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-9bfe5f",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
         "root_cause_analysis": "Unsanitized or unverified code at line 179 in /home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "start_line": 179,
@@ -311,7 +209,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-469075",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-e5a524",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 202,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -327,35 +225,14 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-469075",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-e5a524",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
         "root_cause_analysis": "Unsanitized or unverified code at line 202 in /home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "start_line": 202,
@@ -369,9 +246,9 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-463-716dbf",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-462-6e85ad",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
-        "line": 463,
+        "line": 462,
         "rule_id": "SEC-CRYPTO-WEAK",
         "category": "Cryptographic Weakness",
         "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
@@ -385,39 +262,18 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-463-716dbf",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-462-6e85ad",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 463 in /home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 462 in /home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
-        "start_line": 463,
-        "end_line": 463,
+        "start_line": 462,
+        "end_line": 462,
         "original_code": "if \"hashlib.md5(\" in raw_line or \"hashlib.sha1(\" in raw_line:",
         "proposed_code": "const hash = await bcrypt.hash(password, 12);",
         "patch_diff": "--- a/llm_cascade.py\n+++ b/llm_cascade.py\n@@ -1 +1 @@\n-if \"hashlib.md5(\" in raw_line or \"hashlib.sha1(\" in raw_line:+const hash = await bcrypt.hash(password, 12);",
@@ -427,9 +283,9 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-464-c96680",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-463-cff058",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
-        "line": 464,
+        "line": 463,
         "rule_id": "SEC-CRYPTO-WEAK",
         "category": "Cryptographic Weakness",
         "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
@@ -443,39 +299,18 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-464-c96680",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-463-cff058",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 464 in /home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 463 in /home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
-        "start_line": 464,
-        "end_line": 464,
+        "start_line": 463,
+        "end_line": 463,
         "original_code": "fixed = raw_line.replace(\"hashlib.md5(\", \"hashlib.sha256(\").replace(",
         "proposed_code": "const hash = await bcrypt.hash(password, 12);",
         "patch_diff": "--- a/llm_cascade.py\n+++ b/llm_cascade.py\n@@ -1 +1 @@\n-fixed = raw_line.replace(\"hashlib.md5(\", \"hashlib.sha256(\").replace(+const hash = await bcrypt.hash(password, 12);",
@@ -485,9 +320,9 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-465-9cb748",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-464-1052e6",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
-        "line": 465,
+        "line": 464,
         "rule_id": "SEC-CRYPTO-WEAK",
         "category": "Cryptographic Weakness",
         "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
@@ -501,39 +336,18 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-465-9cb748",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-464-1052e6",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 465 in /home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 464 in /home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
-        "start_line": 465,
-        "end_line": 465,
+        "start_line": 464,
+        "end_line": 464,
         "original_code": "\"hashlib.sha1(\", \"hashlib.sha256(\"",
         "proposed_code": "const hash = await bcrypt.hash(password, 12);",
         "patch_diff": "--- a/llm_cascade.py\n+++ b/llm_cascade.py\n@@ -1 +1 @@\n-\"hashlib.sha1(\", \"hashlib.sha256(\"+const hash = await bcrypt.hash(password, 12);",
@@ -543,7 +357,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-263-db31ae",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-263-50856e",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/graph.py",
         "line": 263,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -559,35 +373,14 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-263-db31ae",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-263-50856e",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
         "root_cause_analysis": "Unsanitized or unverified code at line 263 in /home/runner/work/compliance-checker/compliance-checker/patchgate/graph.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/graph.py",
         "start_line": 263,
@@ -601,7 +394,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-f53e30",
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-2cacdc",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -617,35 +410,14 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-f53e30",
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-2cacdc",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
         "start_line": 4,
@@ -659,7 +431,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-a06967",
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-f3c3a0",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -675,35 +447,14 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-a06967",
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-f3c3a0",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
         "start_line": 4,
@@ -717,7 +468,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-db.py-4-c29d82",
+        "finding_id": "SEC-SQLI-01-db.py-4-e70ccf",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -733,35 +484,14 @@
         "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-db.py-4-c29d82",
+        "finding_id": "SEC-SQLI-01-db.py-4-e70ccf",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
         "start_line": 4,
@@ -775,7 +505,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-fd8db7",
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-674177",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -791,35 +521,14 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-fd8db7",
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-674177",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
         "start_line": 4,
@@ -833,7 +542,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-cd53d4",
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-9b8370",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
         "line": 4,
         "rule_id": "SEC-RCE-EVAL",
@@ -849,35 +558,14 @@
         "good_code": "// Avoid eval! Use safe parser libraries like mathjs or JSON.parse"
       },
       "verdict": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-cd53d4",
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-9b8370",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
         "start_line": 4,
@@ -891,7 +579,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-d7a32a",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-0e31f4",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-JWT",
@@ -907,35 +595,14 @@
         "good_code": "jwt.sign(payload, process.env.JWT_SIGNING_KEY);"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-d7a32a",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-0e31f4",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: Allows attackers to forge administrative tokens with arbitrary claims and impersonate users.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "start_line": 4,
@@ -949,7 +616,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-cc2334",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-6e3544",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -965,35 +632,14 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-cc2334",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-6e3544",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "start_line": 4,
@@ -1007,7 +653,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-2665fb",
+        "finding_id": "SEC-SQLI-01-sessions.py-4-e837c5",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -1023,35 +669,14 @@
         "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-2665fb",
+        "finding_id": "SEC-SQLI-01-sessions.py-4-e837c5",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
         "start_line": 4,
@@ -1065,7 +690,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-c47008",
+        "finding_id": "SEC-XSS-DOM-render.py-7-c2381c",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
         "line": 7,
         "rule_id": "SEC-XSS-DOM",
@@ -1081,35 +706,14 @@
         "good_code": "container.textContent = userInput; // or use DOMPurify.sanitize(userInput)"
       },
       "verdict": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-c47008",
+        "finding_id": "SEC-XSS-DOM-render.py-7-c2381c",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers can inject malicious script tags that hijack sessions or steal cookies.",
         "root_cause_analysis": "Unsanitized or unverified code at line 7 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
         "start_line": 7,
@@ -1123,7 +727,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-a6168c",
+        "finding_id": "SEC-SQLI-01-repo.py-4-71996f",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -1139,35 +743,14 @@
         "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-a6168c",
+        "finding_id": "SEC-SQLI-01-repo.py-4-71996f",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
         "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py.",
         "cross_file_impacts": []
       },
-      "citations": [
-        {
-          "policy_id": "HIPAA_SECURITY",
-          "policy_title": "hipaa_security.md",
-          "section_or_article": "\u00a7164.312(e)(1) - Transmission Security",
-          "text": "### \u00a7164.312(e)(1) - Transmission Security\n- **Requirement**: Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.\n- **Implementation Specifications**:\n  - End-to-end encryption in transit utilizing TLS 1.2 or TLS 1.3 with forward secrecy ciphers.\n  - Prohibit unconsented third-party data dispatch, session recording of patient intake forms, or external dynamic font IP leaks (`SEC-PRIV-GOOGLE-FONTS`, `SEC-PRIV-SESSION-REPLAY`).\n\n---",
-          "legal_risk": "Non-compliance with \u00a7164.312(e)(1) - Transmission Security",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.259,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.257,
-          "is_graded_relevant": true
-        }
-      ],
+      "citations": [],
       "patch": {
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
         "start_line": 4,
