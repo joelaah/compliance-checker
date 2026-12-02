@@ -1,5 +1,5 @@
 # ComplianceShield & PatchGate
-
+[![PatchGate CI](https://github.com/joelaah/compliance-checker/actions/workflows/patchgate-ci.yml/badge.svg)](https://github.com/joelaah/compliance-checker/actions/workflows/patchgate-ci.yml)
 **Polyglot Static Security & Compliance Auditing Paired with a Bounded, Test-Verified Remediation Agent**
 
 ComplianceShield combines deterministic regex/AST security scanning, hybrid Corrective RAG policy retrieval (LanceDB + Supabase `pgvector`), and Model Context Protocol (MCP) tooling with **PatchGate**—a cyclic LangGraph remediation engine that converts SAST findings and failing test traces into minimal, AST-validated, sandbox-verified git patches behind a mandatory Human-in-the-Loop (HITL) pull-request interrupt.
