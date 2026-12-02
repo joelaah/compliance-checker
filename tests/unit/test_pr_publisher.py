@@ -176,7 +176,7 @@ def test_live_mock_transport_creates_branch_pr_and_reuses_idempotently():
         github_token="demo-gh-token-placeholder-001",
         http_client=client,
     )
-    assert first.branch_name == "patchgate/SEC-SQLI-01-"
+    assert first.branch_name == "patchgate/SEC-SQLI-01"
     assert first.idempotent_reused is False
     assert first.pr_url == "https://github.com/joelaah/compliance-checker/pull/99"
     assert "## PatchGate Verification Receipt" in state["pr_bodies"][0]

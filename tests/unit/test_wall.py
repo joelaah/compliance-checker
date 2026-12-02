@@ -491,7 +491,7 @@ def test_idempotent_pr_branch_naming_and_reuse():
     sha = compute_patch_sha256(diff)
     tok = mint_approval_token(run_id="run-42", finding_id=finding_id, patch_sha256=sha)
 
-    assert deterministic_branch_name(finding_id) == "patchgate/SEC-SQLI-01-"
+    assert deterministic_branch_name(finding_id) == "patchgate/SEC-SQLI-01"
     req = PRReq(
         repo="joelaah/compliance-checker",
         base_branch="main",
@@ -504,7 +504,7 @@ def test_idempotent_pr_branch_naming_and_reuse():
     first = github_create_pr(req, patch_sha256=sha)
     second = github_create_pr(req, patch_sha256=sha)
 
-    assert first.branch_name == "patchgate/SEC-SQLI-01-"
+    assert first.branch_name == "patchgate/SEC-SQLI-01"
     assert first.idempotent_reused is False
     assert second.idempotent_reused is True
     assert second.pr_url == first.pr_url

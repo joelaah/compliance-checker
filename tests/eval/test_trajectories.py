@@ -23,9 +23,10 @@ from patchgate.graph import (
     start_patchgate_run,
 )
 from patchgate.llm_cascade import (
-    DEFAULT_GEMINI_FLASH_MODEL,
-    DEFAULT_GEMINI_PRO_MODEL,
+    DEFAULT_GEMINI_FAST_MODEL,
+    DEFAULT_GEMINI_REASONING_MODEL,
     DEFAULT_GROQ_MODEL,
+    DEFAULT_OPENROUTER_MODEL,
     ProviderError,
     default_provider_call,
     synthesize_with_cascade,
@@ -188,7 +189,7 @@ def test_happy_path_trajectory_to_hitl_and_publish_pr(vuln_repo: Path, tmp_path:
         deps=deps,
     )
     assert published["status"] == "published"
-    assert published["pr_result"]["branch_name"] == "patchgate/SEC-SQLI-01-"
+    assert published["pr_result"]["branch_name"] == "patchgate/SEC-SQLI-01"
     assert published["pr_result"]["idempotent_reused"] is False
     assert published["node_trace"][-2:] == ["hitl_approval_gate", "publish_pr"]
     assert len(list_worktrees(vuln_repo)) == 1
@@ -668,7 +669,7 @@ def test_process_restart_sqlite_hitl_reload_and_fastapi_endpoints(vuln_repo: Pat
     assert decide_resp.status_code == 200
     body2 = decide_resp.json()
     assert body2["status"] == "published"
-    assert body2["pr_result"]["branch_name"] == "patchgate/SEC-SQLI-01-"
+    assert body2["pr_result"]["branch_name"] == "patchgate/SEC-SQLI-01"
     assert len(list_worktrees(vuln_repo)) == 1
 
     # Second decision on already-published run returns 409 Conflict
@@ -720,14 +721,17 @@ def test_checkpoint_replay_hashes_identical_across_repeated_runs(vuln_repo: Path
 
 def test_default_model_ids_and_gemini3_payload_omit_temperature(monkeypatch: pytest.MonkeyPatch):
     assert DEFAULT_GROQ_MODEL == "openai/gpt-oss-120b"
-    assert DEFAULT_GEMINI_FLASH_MODEL == "gemini-3.5-flash-lite"
-    assert DEFAULT_GEMINI_PRO_MODEL == "gemini-3.8-flash"
+    assert DEFAULT_GEMINI_FAST_MODEL == "gemini-3.5-flash-lite"
+    assert DEFAULT_GEMINI_REASONING_MODEL == "gemini-3-flash-preview"
+    assert DEFAULT_OPENROUTER_MODEL == "nvidia/nemotron-3-ultra-550b-a55b:free"
 
     seen_bodies: list[dict[str, Any]] = []
     seen_urls: list[str] = []
+    seen_headers: list[dict[str, str]] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen_urls.append(str(request.url))
+        seen_headers.append(dict(request.headers))
         seen_bodies.append(json.loads(request.content.decode("utf-8")))
         return httpx.Response(
             200,
@@ -742,6 +746,9 @@ def test_default_model_ids_and_gemini3_payload_omit_temperature(monkeypatch: pyt
     raw, toks = default_provider_call("gemini_flash", "sys", "usr", http_client=client)
     assert toks == 321
     assert "gemini-3.5-flash-lite:generateContent" in seen_urls[0]
+    assert "key=" not in seen_urls[0]
+    assert seen_headers[0].get("x-goog-api-key") == "test-gemini-placeholder"
+    assert "authorization" not in {k.lower() for k in seen_headers[0]}
     gen_cfg = seen_bodies[0]["generationConfig"]
     for forbidden_key in ("temperature", "top_p", "topP", "top_k", "topK", "thinking_budget", "thinkingBudget"):
         assert forbidden_key not in gen_cfg

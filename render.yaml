@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: compliance-shield-patchgate
+    runtime: python
+    plan: free
+    healthCheckPath: /health
+    buildCommand: pip install --upgrade pip && pip install . pytest
+    startCommand: uvicorn patchgate.api:create_app --factory --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.15"
+      - key: PATCHGATE_LIVE_GITHUB
+        value: "0"
+      - key: PATCHGATE_CHECKPOINT_DB
+        value: "/tmp/patchgate_checkpoints.sqlite"
+      - key: PATCHGATE_HMAC_SECRET
+        generateValue: true
+      - key: PATCHGATE_ADMIN_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false

@@ -97,8 +97,8 @@ PatchGate extends ComplianceShield's `cortex-compliance` MCP server with 6 Pydan
 
 | Tier | Trigger | Behavior | Safety Guarantee |
 | :--- | :--- | :--- | :--- |
-| **Tier 1: Fast Structured** | Default Attempt 1 & single-hunk rules | Groq (`openai/gpt-oss-120b`) or Gemini Flash (`gemini-3.5-flash-lite`) with strict JSON schema output | Every candidate hunk passes the Deterministic Wall before execution. |
-| **Tier 2: Reasoning Escalation** | Attempt `>= 2` after pytest regression or multi-caller failure | Escalates to Gemini (`gemini-3.8-flash`) or OpenRouter reasoning model with compact `PatchAttemptDigest` (`<= 1,500` chars) | Reserves reasoning tokens strictly for multi-step failures. |
+| **Tier 1: Fast Structured** | Default Attempt 1 & single-hunk rules | Groq (`openai/gpt-oss-120b`, fallback `qwen/qwen3.8-27b`) or Gemini Fast (`gemini-3.5-flash-lite`) with strict JSON schema output | Every candidate hunk passes the Deterministic Wall before execution. |
+| **Tier 2: Reasoning Escalation** | Attempt `>= 2` after pytest regression or multi-caller failure | Escalates to Gemini Reasoning (`gemini-3-flash-preview`) or OpenRouter (`nvidia/nemotron-3-ultra-550b-a55b:free`) with compact `PatchAttemptDigest` (`<= 1,500` chars) | Reserves reasoning tokens strictly for multi-step failures. |
 | **Tier 3: Tolerant + Templates** | Provider rate-limit or JSON schema drift | Tolerant JSON sanitizer/parser + deterministic micro-fix templates (`yaml.safe_load`, parameterized SQL, `httpx` timeouts, `subprocess` `shell=False`, SHA-256) | Survives API outages on mechanical SAST rules. |
 | **Tier 4: Fail-Closed Escalation** | All providers unavailable or budget/attempts exhausted | Tears down worktree, persists checkpoint, emits diagnostic report (`status="escalated"`) | Never pushes unverified code or bypasses HITL. |
 
@@ -144,9 +144,22 @@ uvicorn patchgate.api:create_app --factory --reload
 ```
 
 **HITL API Endpoints:**
-- `POST /patchgate/runs` — Start a remediation run from a `FindingInput` payload.
-- `GET /patchgate/runs/{run_id}` — Inspect checkpoint status and pending `ReviewBundle`.
-- `POST /patchgate/runs/{run_id}/decision` — Approve (`{"approved": true}`) to resume `interrupt()` into `publish_pr`, or reject (`{"approved": false}`) to fail closed.
+- `GET /health` — Render health check (`200 OK`).
+- `POST /patchgate/demo/start` — Public rate-limited (5 req/min/IP) recruiter demo (`{"scenario": "sqli" | "yaml" | "logic_bug"}`), running the live 4-tier LLM cascade when keys are set (or Tier 3 templates offline) and returning `run_id`, `fallback_tier`, `tokens_used`, `ReviewBundle`, and Markdown verification receipt.
+- `POST /patchgate/demo/{run_id}/decision` — Approve (`{"approved": true}`) or reject (`{"approved": false}`) the interrupted demo checkpoint.
+- `POST /patchgate/runs` — Start a remediation run from a `FindingInput` payload *(requires `X-PatchGate-Admin-Key` when `PATCHGATE_ADMIN_KEY` is set)*.
+- `GET /patchgate/runs/{run_id}` — Inspect checkpoint status and pending `ReviewBundle` *(admin-guarded when `PATCHGATE_ADMIN_KEY` is set)*.
+- `POST /patchgate/runs/{run_id}/decision` — Approve (`{"approved": true}`) to resume `interrupt()` into `publish_pr`, or reject (`{"approved": false}`) to fail closed *(admin-guarded when `PATCHGATE_ADMIN_KEY` is set)*.
+
+### 4. Live API Deployment (Render)
+
+Deploy the FastAPI HITL service directly from [render.yaml](render.yaml) on Render's Free Web Service tier:
+
+- **Live Base URL:** `https://compliance-shield-patchgate.onrender.com` *(replace with your Render service URL once deployed)*
+- **Interactive Swagger UI:** `<RENDER_URL>/docs`
+- **Quick Recruiter Walkthrough via `/docs`:**
+  1. Call `POST /patchgate/demo/start` with `{"scenario": "sqli"}` (SAST vulnerability) or `{"scenario": "logic_bug"}` (off-by-one pagination bug with **no** Tier 3 deterministic template) — executes the 10-node LangGraph workflow (running live Tier 1 → Tier 2 → Tier 3 LLM synthesis when keys are configured on Render) up to `hitl_approval_gate` (`status: "awaiting_hitl"`), returning `fallback_tier`, `tokens_used`, unified diff, and verification receipt.
+  2. Copy the returned `run_id` and call `POST /patchgate/demo/{run_id}/decision` with `{"approved": true}` — resumes the SQLite checkpoint with a server-minted HMAC `approval_token`, produces an idempotent dry-run PR result (`patchgate/SEC-SQLI-01` or `patchgate/BUG-PAGINATI`), and cleans up the temporary worktree.
 
 ---
 

@@ -22,27 +22,47 @@ GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
-DEFAULT_GEMINI_FLASH_MODEL = "gemini-3.5-flash-lite"
-DEFAULT_GEMINI_PRO_MODEL = "gemini-3.8-flash"
-DEFAULT_OPENROUTER_MODEL = "deepseek/deepseek-r1"
+DEFAULT_GROQ_FALLBACK_MODEL = "qwen/qwen3.8-27b"
+DEFAULT_GEMINI_FAST_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_REASONING_MODEL = "gemini-3-flash-preview"
+DEFAULT_OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 
-# Blended USD cost per 1M tokens by synthesis tier
+# Backwards-compatible aliases
+DEFAULT_GEMINI_FLASH_MODEL = DEFAULT_GEMINI_FAST_MODEL
+DEFAULT_GEMINI_PRO_MODEL = DEFAULT_GEMINI_REASONING_MODEL
+
+# Blended USD cost per 1M tokens by synthesis tier and model ID
 TIER_USD_PER_1M_TOKENS: dict[str, float] = {
     "tier1_groq": 0.69,
     "tier1_gemini_flash": 0.30,
-    "tier2_gemini_pro": 3.50,
-    "tier2_openrouter": 1.50,
+    "tier2_gemini_pro": 1.25,
+    "tier2_openrouter": 0.00,
     "tier3_tolerant_parser": 0.69,
     "tier3_template": 0.69,
     "tier4_escalate": 0.69,
 }
 
+MODEL_USD_PER_1M_TOKENS: dict[str, float] = {
+    "openai/gpt-oss-120b": 0.69,
+    "qwen/qwen3.8-27b": 0.35,
+    "gemini-3.5-flash-lite": 0.30,
+    "gemini-3-flash-preview": 1.25,
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 0.0,
+}
 
-def estimate_cost_usd(tier_used: str, tokens_used: int) -> float:
-    """Estimate USD cost for a single run from token consumption and active model tier."""
+
+def estimate_cost_usd(
+    tier_used: str,
+    tokens_used: int,
+    model_id: Optional[str] = None,
+) -> float:
+    """Estimate USD cost for a single run from token consumption and active model/tier."""
     if tokens_used <= 0:
         return 0.0
-    rate = TIER_USD_PER_1M_TOKENS.get(tier_used, 0.69)
+    if model_id and model_id in MODEL_USD_PER_1M_TOKENS:
+        rate = MODEL_USD_PER_1M_TOKENS[model_id]
+    else:
+        rate = TIER_USD_PER_1M_TOKENS.get(tier_used, 0.69)
     return round((tokens_used / 1_000_000.0) * rate, 6)
 
 
@@ -197,7 +217,11 @@ def _call_gemini(
     user_prompt: str,
     http_client: Optional[httpx.Client] = None,
 ) -> tuple[str, int]:
-    url = f"{GEMINI_API_BASE}/{model}:generateContent?key={api_key}"
+    url = f"{GEMINI_API_BASE}/{model}:generateContent"
+    headers = {
+        "x-goog-api-key": api_key,
+        "Content-Type": "application/json",
+    }
     payload = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -207,10 +231,10 @@ def _call_gemini(
     }
     try:
         if http_client is not None:
-            resp = http_client.post(url, json=payload, timeout=30.0)
+            resp = http_client.post(url, json=payload, headers=headers, timeout=30.0)
         else:
             with httpx.Client(timeout=30.0) as client:
-                resp = client.post(url, json=payload, timeout=30.0)
+                resp = client.post(url, json=payload, headers=headers, timeout=30.0)
     except Exception as exc:
         raise ProviderError(provider, redact_sensitive_text(f"Network error: {exc}")) from exc
 
@@ -231,28 +255,46 @@ def default_provider_call(
     user_prompt: str,
     http_client: Optional[httpx.Client] = None,
 ) -> tuple[str, int]:
-    """Dispatch an LLM request to Groq, Gemini Flash/Pro, or OpenRouter over httpx."""
+    """Dispatch an LLM request to Groq, Gemini Flash/Reasoning, or OpenRouter over httpx."""
     if provider == "groq":
         key = os.environ.get("GROQ_API_KEY")
         if not key:
             raise ProviderError("groq", "GROQ_API_KEY is not configured")
-        return _call_openai_compatible(
-            provider="groq",
-            url=GROQ_API_URL,
-            api_key=key,
-            model=os.environ.get("PATCHGATE_GROQ_MODEL", DEFAULT_GROQ_MODEL),
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            http_client=http_client,
-        )
+        primary = os.environ.get("PATCHGATE_GROQ_MODEL") or DEFAULT_GROQ_MODEL
+        candidates = [primary]
+        if primary == DEFAULT_GROQ_MODEL and DEFAULT_GROQ_FALLBACK_MODEL not in candidates:
+            candidates.append(DEFAULT_GROQ_FALLBACK_MODEL)
+        last_exc: Optional[Exception] = None
+        for model_id in candidates:
+            try:
+                return _call_openai_compatible(
+                    provider="groq",
+                    url=GROQ_API_URL,
+                    api_key=key,
+                    model=model_id,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    http_client=http_client,
+                )
+            except ProviderError as exc:
+                last_exc = exc
+                if exc.status_code in (401, 403):
+                    raise
+        assert last_exc is not None
+        raise last_exc
     if provider == "gemini_flash":
         key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         if not key:
             raise ProviderError("gemini_flash", "GEMINI_API_KEY is not configured")
+        model_id = (
+            os.environ.get("PATCHGATE_GEMINI_FAST_MODEL")
+            or os.environ.get("PATCHGATE_GEMINI_FLASH_MODEL")
+            or DEFAULT_GEMINI_FAST_MODEL
+        )
         return _call_gemini(
             provider="gemini_flash",
             api_key=key,
-            model=os.environ.get("PATCHGATE_GEMINI_FLASH_MODEL", DEFAULT_GEMINI_FLASH_MODEL),
+            model=model_id,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             http_client=http_client,
@@ -261,10 +303,15 @@ def default_provider_call(
         key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         if not key:
             raise ProviderError("gemini_pro", "GEMINI_API_KEY is not configured")
+        model_id = (
+            os.environ.get("PATCHGATE_GEMINI_REASONING_MODEL")
+            or os.environ.get("PATCHGATE_GEMINI_PRO_MODEL")
+            or DEFAULT_GEMINI_REASONING_MODEL
+        )
         return _call_gemini(
             provider="gemini_pro",
             api_key=key,
-            model=os.environ.get("PATCHGATE_GEMINI_PRO_MODEL", DEFAULT_GEMINI_PRO_MODEL),
+            model=model_id,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             http_client=http_client,
@@ -277,7 +324,7 @@ def default_provider_call(
             provider="openrouter",
             url=OPENROUTER_API_URL,
             api_key=key,
-            model=os.environ.get("PATCHGATE_OPENROUTER_MODEL", DEFAULT_OPENROUTER_MODEL),
+            model=os.environ.get("PATCHGATE_OPENROUTER_MODEL") or DEFAULT_OPENROUTER_MODEL,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             http_client=http_client,

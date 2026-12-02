@@ -7,6 +7,7 @@ import json
 import os
 import sqlite3
 import subprocess
+import tempfile
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -84,7 +85,9 @@ def default_checkpoint_db_path() -> Path:
     env_path = os.environ.get("PATCHGATE_CHECKPOINT_DB")
     if env_path:
         return Path(env_path)
-    return Path(".patchgate_checkpoints.sqlite")
+    if os.name == "nt":
+        return Path(tempfile.gettempdir()) / "patchgate_checkpoints.sqlite"
+    return Path("/tmp/patchgate_checkpoints.sqlite")
 
 
 @contextmanager

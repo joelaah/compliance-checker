@@ -24,7 +24,7 @@ _STUB_PR_REGISTRY: dict[tuple[str, str], PRRes] = {}
 def deterministic_branch_name(finding_id: str) -> str:
     """Build deterministic idempotent branch name `patchgate/<finding_id[:12]>`."""
     raw_prefix = finding_id[:12]
-    safe_prefix = re.sub(r"[^A-Za-z0-9._-]", "-", raw_prefix).strip(".")
+    safe_prefix = re.sub(r"[^A-Za-z0-9._-]", "-", raw_prefix).strip(".").rstrip("-/")
     if not safe_prefix:
         safe_prefix = "finding"
     return f"patchgate/{safe_prefix}"

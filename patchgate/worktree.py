@@ -50,6 +50,28 @@ def _rmtree_windows_safe(path: Path, retries: int = 5, delay_s: float = 0.15) ->
         shutil.rmtree(path, ignore_errors=True)
 
 
+def git_commit_local(repo_dir: str | Path, message: str) -> None:
+    """Commit staged changes with explicit local identity (safe without global ~/.gitconfig)."""
+    repo = Path(repo_dir).resolve()
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "-c",
+            "user.name=PatchGate Bot",
+            "-c",
+            "user.email=patchgate@local",
+            "commit",
+            "-m",
+            message,
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
 def create_worktree(repo_root: str | Path, base_commit: str = "HEAD") -> Path:
     """Create a detached ephemeral git worktree outside `repo_root`."""
     repo = Path(repo_root).resolve()
