@@ -97,8 +97,8 @@ PatchGate extends ComplianceShield's `cortex-compliance` MCP server with 6 Pydan
 
 | Tier | Trigger | Behavior | Safety Guarantee |
 | :--- | :--- | :--- | :--- |
-| **Tier 1: Fast Structured** | Default Attempt 1 & single-hunk rules | Groq (`llama-3.3-70b-versatile`) or Gemini Flash (`gemini-2.5-flash`) with strict JSON schema output | Every candidate hunk passes the Deterministic Wall before execution. |
-| **Tier 2: Reasoning Escalation** | Attempt `>= 2` after pytest regression or multi-caller failure | Escalates to Gemini Pro (`gemini-2.5-pro`) or OpenRouter reasoning model with compact `PatchAttemptDigest` (`<= 1,500` chars) | Reserves reasoning tokens strictly for multi-step failures. |
+| **Tier 1: Fast Structured** | Default Attempt 1 & single-hunk rules | Groq (`openai/gpt-oss-120b`) or Gemini Flash (`gemini-3.5-flash-lite`) with strict JSON schema output | Every candidate hunk passes the Deterministic Wall before execution. |
+| **Tier 2: Reasoning Escalation** | Attempt `>= 2` after pytest regression or multi-caller failure | Escalates to Gemini (`gemini-3.8-flash`) or OpenRouter reasoning model with compact `PatchAttemptDigest` (`<= 1,500` chars) | Reserves reasoning tokens strictly for multi-step failures. |
 | **Tier 3: Tolerant + Templates** | Provider rate-limit or JSON schema drift | Tolerant JSON sanitizer/parser + deterministic micro-fix templates (`yaml.safe_load`, parameterized SQL, `httpx` timeouts, `subprocess` `shell=False`, SHA-256) | Survives API outages on mechanical SAST rules. |
 | **Tier 4: Fail-Closed Escalation** | All providers unavailable or budget/attempts exhausted | Tears down worktree, persists checkpoint, emits diagnostic report (`status="escalated"`) | Never pushes unverified code or bypasses HITL. |
 

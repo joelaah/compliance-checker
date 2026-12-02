@@ -22,7 +22,14 @@ from patchgate.graph import (
     resume_patchgate_run,
     start_patchgate_run,
 )
-from patchgate.llm_cascade import ProviderError, synthesize_with_cascade
+from patchgate.llm_cascade import (
+    DEFAULT_GEMINI_FLASH_MODEL,
+    DEFAULT_GEMINI_PRO_MODEL,
+    DEFAULT_GROQ_MODEL,
+    ProviderError,
+    default_provider_call,
+    synthesize_with_cascade,
+)
 from patchgate.policy_rag import retrieve_policy_with_corrective_gate
 from patchgate.pr_publisher import reset_stub_pr_registry
 from patchgate.schemas import HARD_TOKEN_BUDGET, FindingInput, PatchAttemptDigest
@@ -709,3 +716,33 @@ def test_checkpoint_replay_hashes_identical_across_repeated_runs(vuln_repo: Path
 
     assert hashes[0] == hashes[1]
     assert len(list_worktrees(vuln_repo)) == 1
+
+
+def test_default_model_ids_and_gemini3_payload_omit_temperature(monkeypatch: pytest.MonkeyPatch):
+    assert DEFAULT_GROQ_MODEL == "openai/gpt-oss-120b"
+    assert DEFAULT_GEMINI_FLASH_MODEL == "gemini-3.5-flash-lite"
+    assert DEFAULT_GEMINI_PRO_MODEL == "gemini-3.8-flash"
+
+    seen_bodies: list[dict[str, Any]] = []
+    seen_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_urls.append(str(request.url))
+        seen_bodies.append(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [{"content": {"parts": [{"text": _valid_sqli_proposal_json()}]}}],
+                "usageMetadata": {"totalTokenCount": 321},
+            },
+        )
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-placeholder")
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    raw, toks = default_provider_call("gemini_flash", "sys", "usr", http_client=client)
+    assert toks == 321
+    assert "gemini-3.5-flash-lite:generateContent" in seen_urls[0]
+    gen_cfg = seen_bodies[0]["generationConfig"]
+    for forbidden_key in ("temperature", "top_p", "topP", "top_k", "topK", "thinking_budget", "thinkingBudget"):
+        assert forbidden_key not in gen_cfg
+

@@ -12,6 +12,12 @@ from patchgate.eval_harness import format_eval_summary_table, run_golden_eval
 
 
 def _has_live_llm_key() -> bool:
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(dotenv_path=settings.workspace_root / ".env", override=False)
+    except Exception:
+        pass
     return any(
         bool(os.environ.get(k))
         for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENROUTER_API_KEY")

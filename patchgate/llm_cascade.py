@@ -21,9 +21,9 @@ GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
-DEFAULT_GEMINI_FLASH_MODEL = "gemini-2.5-flash"
-DEFAULT_GEMINI_PRO_MODEL = "gemini-2.5-pro"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_GEMINI_FLASH_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_PRO_MODEL = "gemini-3.8-flash"
 DEFAULT_OPENROUTER_MODEL = "deepseek/deepseek-r1"
 
 # Blended USD cost per 1M tokens by synthesis tier
@@ -202,7 +202,6 @@ def _call_gemini(
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
         "generationConfig": {
-            "temperature": 0.0,
             "responseMimeType": "application/json",
         },
     }
