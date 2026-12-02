@@ -1,8 +1,8 @@
 {
-  "audit_id": "audit-20261202175437-823c0f",
-  "timestamp": "2026-12-02T17:54:37.188199+00:00",
+  "audit_id": "audit-20261202180651-4fb4ca",
+  "timestamp": "2026-12-02T18:06:51.075268+00:00",
   "repo_name": "joelaah/compliance-checker",
-  "commit_sha": "1674bc353451b7d939d424e0a0795f10cd3fd40f",
+  "commit_sha": "29f1e62c0e3727e081fef09d2ae501ebfe0ad7c6",
   "branch": "refs/heads/main",
   "scan_summary": "Cortex-Compliance scan identified 20 potential issue(s). 20 confirmed violation(s), 0 mitigated externally, 0 false positive(s). Compliance Health Score: 0/100.",
   "health_score": 0,
@@ -21,7 +21,7 @@
   "findings": [
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-5eb480",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-f67a1b",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 8,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -37,7 +37,7 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-5eb480",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-f67a1b",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -79,7 +79,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-67e1d1",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-e5d9c5",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 9,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -95,7 +95,7 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-67e1d1",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-e5d9c5",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -137,7 +137,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-6bcf2d",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-a2ec5b",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 10,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -153,7 +153,7 @@
         "good_code": "GoogleFonts.config.allowRuntimeFetching = false;\n// Bundle font assets in pubspec.yaml"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-6bcf2d",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-a2ec5b",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -195,7 +195,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-617d5d",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-31c07f",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/pr_publisher.py",
         "line": 58,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -211,7 +211,7 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-617d5d",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-31c07f",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -253,7 +253,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-82f195",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-9a74e8",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 179,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -269,7 +269,7 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-82f195",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-9a74e8",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -311,7 +311,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-266b06",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-2571a2",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 202,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -327,7 +327,7 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-266b06",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-2571a2",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -369,7 +369,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-509-1f6c10",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-509-c587dc",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
         "line": 509,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -385,7 +385,7 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-509-1f6c10",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-509-c587dc",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -427,7 +427,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-510-12c6db",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-510-1e2693",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
         "line": 510,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -443,7 +443,7 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-510-12c6db",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-510-1e2693",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -485,7 +485,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-511-ea445b",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-511-4136ef",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/llm_cascade.py",
         "line": 511,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -501,7 +501,7 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-511-ea445b",
+        "finding_id": "SEC-CRYPTO-WEAK-llm_cascade.py-511-4136ef",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -543,7 +543,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-266-336344",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-266-e1b62d",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/graph.py",
         "line": 266,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -559,7 +559,7 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-266-336344",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-266-e1b62d",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -601,7 +601,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-b90170",
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-858685",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -617,7 +617,7 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-b90170",
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-858685",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -659,7 +659,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-d29374",
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-4b6140",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -675,7 +675,7 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-d29374",
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-4b6140",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -717,7 +717,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-db.py-4-7ddfd4",
+        "finding_id": "SEC-SQLI-01-db.py-4-6fdc21",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -733,7 +733,7 @@
         "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-db.py-4-7ddfd4",
+        "finding_id": "SEC-SQLI-01-db.py-4-6fdc21",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
@@ -775,7 +775,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-7786b3",
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-9f3287",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -791,7 +791,7 @@
         "good_code": "const hash = await bcrypt.hash(password, 12);"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-7786b3",
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-9f3287",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -833,7 +833,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-931a54",
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-8c3d63",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
         "line": 4,
         "rule_id": "SEC-RCE-EVAL",
@@ -849,7 +849,7 @@
         "good_code": "// Avoid eval! Use safe parser libraries like mathjs or JSON.parse"
       },
       "verdict": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-931a54",
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-8c3d63",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
@@ -891,7 +891,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-bba377",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-fcd127",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-JWT",
@@ -907,7 +907,7 @@
         "good_code": "jwt.sign(payload, process.env.JWT_SIGNING_KEY);"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-bba377",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-fcd127",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: Allows attackers to forge administrative tokens with arbitrary claims and impersonate users.",
@@ -949,7 +949,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-253785",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-d77def",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -965,7 +965,7 @@
         "good_code": "const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-253785",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-d77def",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -1007,7 +1007,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-2fb4ec",
+        "finding_id": "SEC-SQLI-01-sessions.py-4-929c8e",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -1023,7 +1023,7 @@
         "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-2fb4ec",
+        "finding_id": "SEC-SQLI-01-sessions.py-4-929c8e",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
@@ -1065,7 +1065,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-f68c3e",
+        "finding_id": "SEC-XSS-DOM-render.py-7-603f6b",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
         "line": 7,
         "rule_id": "SEC-XSS-DOM",
@@ -1081,7 +1081,7 @@
         "good_code": "container.textContent = userInput; // or use DOMPurify.sanitize(userInput)"
       },
       "verdict": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-f68c3e",
+        "finding_id": "SEC-XSS-DOM-render.py-7-603f6b",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers can inject malicious script tags that hijack sessions or steal cookies.",
@@ -1123,7 +1123,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-73843d",
+        "finding_id": "SEC-SQLI-01-repo.py-4-9b172f",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -1139,7 +1139,7 @@
         "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-73843d",
+        "finding_id": "SEC-SQLI-01-repo.py-4-9b172f",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
