@@ -1,228 +1,203 @@
-# 🛡️ Cortex-Compliance — Polyglot, Self-Healing Agentic RAG Compliance Engine
+# ComplianceShield & PatchGate
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Engine-LangGraph%20Corrective%20RAG-10b981?style=for-the-badge&logo=langchain" alt="LangGraph RAG">
-  <img src="https://img.shields.io/badge/Vector%20Memory-LanceDB%20%2B%20Supabase%20pgvector-3b82f6?style=for-the-badge&logo=supabase" alt="Dual Vector Memory">
-  <img src="https://img.shields.io/badge/Frontend-Flutter%20Web%20(WASM)-02569B?style=for-the-badge&logo=flutter" alt="Flutter Web WASM">
-  <img src="https://img.shields.io/badge/Coverage-14%20Polyglot%20Languages-a855f7?style=for-the-badge&logo=polyglot" alt="14 Languages">
-  <img src="https://img.shields.io/badge/Inference-100%25%20Local%20(Ollama%20CI)-f59e0b?style=for-the-badge&logo=githubactions" alt="Local Ollama CI">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
-</p>
+**Polyglot Static Security & Compliance Auditing Paired with a Bounded, Test-Verified Remediation Agent**
+
+ComplianceShield combines deterministic regex/AST security scanning, hybrid Corrective RAG policy retrieval (LanceDB + Supabase `pgvector`), and Model Context Protocol (MCP) tooling with **PatchGate**—a cyclic LangGraph remediation engine that converts SAST findings and failing test traces into minimal, AST-validated, sandbox-verified git patches behind a mandatory Human-in-the-Loop (HITL) pull-request interrupt.
 
 ---
 
-## 📌 Executive Summary
+## Architecture Overview
 
-**Cortex-Compliance** is an open-core, production-grade **Polyglot, Self-Healing Agentic RAG Compliance Platform**. It continuously audits source code across **14 programming languages** against major regulatory and security frameworks (**GDPR**, **OWASP Top 10**, **SOC 2 Type II**, **EU AI Act**, **HIPAA**, and **PCI-DSS v4.0**).
+ComplianceShield detects vulnerabilities and policy violations; PatchGate remediates them inside isolated git worktrees under a strict **Deterministic Wall** before any pull request can be opened:
 
-Unlike conventional SAST scanners that emit static noise, Cortex-Compliance implements a **Corrective Agentic RAG state machine in LangGraph**:
-1. **Stage 1 (Fast Deterministic Filter)**: Instantly scans code in `<10ms` for syntactic attack sinks, leaked secrets, and regulatory red flags.
-2. **Stage 2 (Agentic RAG & Auto-Patch)**: Queries dual-mode vector memory (**LanceDB** locally & **Supabase `pgvector`** in the cloud), grades legal citations, traces tainted variables across repository files, and synthesizes **1-click self-healing code diffs** ready to merge.
-3. **Live Telemetry & WASM Dashboard**: Stream live audits via Supabase Realtime to a dark-mode **Flutter Web (WASM)** Command Center deployed to GitHub Pages.
-
----
-
-## 🏗️ System Architecture
-
-```mermaid
-flowchart TD
-    subgraph Inputs ["Input Layer: Codebase & Pull Requests"]
-        PR[GitHub Pull Request / Local Repo] --> S1[Stage 1: Fast Deterministic Polyglot Filter]
-    end
-
-    subgraph Stage1 ["Stage 1: Multi-Language SAST Filter"]
-        S1 -->|Scan 14 Languages| F1[Normalized Stage1Findings]
-    end
-
-    subgraph Stage2 ["Stage 2: Corrective Agentic RAG Brain (LangGraph)"]
-        F1 --> RET[retrieve_policies]
-        RET <--> VEC[(Dual Vector Store: LanceDB + Supabase)]
-        RET --> GRD[grade_citations]
-        GRD -->|Low Relevance| REW[rewrite_query]
-        REW --> RET
-        GRD -->|Relevant| TRC[cross_file_trace]
-        TRC --> SYN[synthesize_verdict]
-        SYN --> PAT[generate_patch]
-    end
-
-    subgraph Outputs ["Actionable Delivery & Telemetry"]
-        PAT --> PRB[GitHub PR Review Bot with 1-Click Code Diffs]
-        PAT --> MCP[FastMCP Server for Cursor & Claude Code]
-        PAT --> FLT[Flutter Web WASM Command Center on GitHub Pages]
-        PAT --> SUP[(Supabase Realtime Audit Stream)]
-    end
+```text
+ComplianceShield SAST Finding (Stage 1 / Corrective RAG)
+                         │
+                         ▼
+┌──────────────────────────────────────────────────────────┐
+│                 PatchGate LangGraph StateGraph           │
+│                                                          │
+│  ingest_and_baseline ──► retrieve_policy_context         │
+│         │                         │                      │
+│     (invalid)                     ▼                      │
+│         │                inspect_code_slice              │
+│         │                         │                      │
+│         │                         ▼                      │
+│         │                 synthesize_patch ◄─────────┐   │
+│         │                 (4-Tier Cascade)           │   │
+│         │                         │                  │   │
+│         │                         ▼                  │   │
+│         │             deterministic_wall_check       │   │
+│         │               (Path/LOC/AST/SAST)          │   │
+│         │                 │              │           │   │
+│         │             (clean)         (fail)         │   │
+│         │                 ▼              │           │   │
+│         │             sandbox_verify     │           │   │
+│         │          (--network=none pytest)           │   │
+│         │             │          │       │           │   │
+│         │        (all pass)   (fail)     │           │   │
+│         │             │          ▼       ▼           │   │
+│         │             │       route_failure ─────────┘   │
+│         │             │     (Attempts ≤ 4, Steps < 18,   │
+│         │             │      Budget ≥ 2.5k, Unique SHA)  │
+│         │             │              │                   │
+│         ▼             │     (budget / cap / cycle)       │
+│  terminal_escalate ◄──┼──────────────┘                   │
+│   (Fail-Closed)       │                                  │
+│                       ▼                                  │
+│              hitl_approval_gate                          │
+│          (LangGraph interrupt() + Receipt)               │
+│                       │                                  │
+│            (verified approval_token)                     │
+│                       ▼                                  │
+│                  publish_pr                              │
+│          (Idempotent GitHub PR + Receipt)                │
+└──────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🌐 Polyglot Language Coverage (14 Languages)
+## Core Subsystems
 
-Cortex-Compliance parses and secures modern polyglot technology stacks:
+### 1. ComplianceShield Core (`cortex_rag/` & `dashboard/`)
+- **Deterministic Stage 1 Scanner (`cortex_rag/stage1_scanner.py`)**: Pre-compiled rule scanner covering 23 security and compliance rules across 14+ languages (Python, Java, C#, Go, Rust, C/C++, Ruby, PHP, Dart, Swift, Scala, SQL).
+- **Corrective Policy RAG (`cortex_rag/compliance_agent.py`, `cortex_rag/hybrid_indexer.py`)**: 8-node LangGraph auditing pipeline backed by LanceDB and Supabase `pgvector` (Reciprocal Rank Fusion, $k=60$), with Ollama embeddings and a deterministic 768-dimensional fallback.
+- **GitHub PR Bot & Flutter Web Dashboard (`cortex_rag/github_pr_bot.py`, `dashboard/`)**: Posts inline review comments/summaries and renders compliance posture in a Flutter Web WASM dashboard.
 
-| Language | Target Vulnerabilities & Regulatory Violations | Compliance Standard |
-| :--- | :--- | :--- |
-| **Java** | Unparameterized JDBC `Statement.executeQuery`, `MessageDigest` (MD5/SHA1), `.properties` leaks | OWASP A03 / GDPR Art. 32 |
-| **C# / .NET** | Unparameterized `SqlCommand`, `Process.Start` without `ArgumentList`, missing `[Authorize]` | OWASP A03 / SOC2 CC6.8 |
-| **C / C++** | Deprecated buffer functions (`gets`, `strcpy`, `sprintf`), hardcoded credentials | CWE-120 / Memory Safety Mandate |
-| **Rust** | Unguarded `unsafe` pointer dereferencing, unvalidated `.unwrap()` on input boundaries | SOC2 CC6.8 Software Integrity |
-| **Go** | `fmt.Sprintf` dynamic SQL in `db.Query()`, silent error suppression (`_ = err`), MD5 crypto | OWASP A03 / CWE-89 |
-| **Dart / Flutter** | Dynamic `GoogleFonts` runtime HTTP download, unencrypted `SharedPreferences` PII | GDPR Munich Court / CCPA |
-| **Python** | Raw f-string SQL queries, `pickle.loads()`, `eval()`, hardcoded OpenAI/AWS secrets | OWASP A03 / CWE-89, CWE-95 |
-| **TypeScript / JS** | DOM XSS via `innerHTML`, `document.write`, `eval()`, leaked GitHub/AWS tokens | OWASP A03 / CWE-79, CWE-798 |
-| **Kotlin & Scala** | Slick string query interpolation (`sqlu"..."`), `sys.process`, unvalidated reflection | OWASP Top 10 A03 |
-| **Ruby & PHP** | `User.where("#{params[:id]}")`, `mysqli_query` concatenation, unsanitized `$_GET`/`$_POST` | OWASP A03 / CWE-89 |
-| **Swift** | Insecure `UserDefaults` credential storage, `NSTask` raw command invocation | OWASP Mobile Top 10 |
-| **SQL / Migrations** | `DISABLE ROW LEVEL SECURITY`, public service role privileges | Supabase Security RLS Mandate |
-
----
-
-## ⚖️ Supported Regulatory Frameworks
-
-Markdown rulebooks stored under [`policies/`](policies/) define legal penalty frameworks:
-
-* 🇪🇺 **GDPR (General Data Protection Regulation)**: Articles 6, 8, 17, 25, 44–49; Landgericht München dynamic font IP leak enforcement.
-* 🛡️ **OWASP Top 10 (2021)**: A01 Broken Access, A02 Crypto Failures, A03 Injection, A07 Auth Failures.
-* ☁️ **SOC 2 Type II**: Trust Services Criteria CC6.1 (Access Controls), CC6.6 (Boundary Protection), CC6.8 (Integrity & Malware), and CC7.1.
-* 🤖 **EU AI Act**: Mandatory transparency, risk management systems, human oversight, and data governance for high-risk AI models.
-* 👶 **FTC COPPA & Global Minor Privacy**: Neutral age gating, verifiable parental consent, and prohibition of child data profiling.
-* 🔒 **Supabase RLS & Cloud Security**: Row Level Security enforcement, service_role key leak prevention, and secure tenant isolation.
+### 2. PatchGate Remediation Engine (`patchgate/`)
+- **10-Node Cyclic `StateGraph` (`patchgate/graph.py`)**: Persists execution state via `langgraph-checkpoint-sqlite` while isolating ephemeral per-attempt LLM prompts from persistent state so failed attempts never degrade context quality.
+- **Hard Cycle & Budget Breakers**: Automatically terminates fail-closed (`terminal_escalate`) when `attempt_count >= 4`, `step_count >= 18`, `token_budget_remaining < 2_500`, or an identical `patch_sha256` repeats twice.
+- **The Deterministic Wall (`patchgate/wall.py`, `patchgate/worktree.py`)**:
+  - **Canonical Path-Jail**: Enforces `Path.resolve().is_relative_to(worktree)` and blocks `../` traversal, UNC/device paths, symlink escapes, `.env`, `.git`, keys, and certificates.
+  - **Test-Tampering Protection**: Blocks modifications to `tests/`, `conftest.py`, `evals/`, `.github/workflows/`, `pyproject.toml`, and scanner rules.
+  - **Blast-Radius Caps**: Rejects and rolls back patches touching `> 3` files or `> 120` LOC delta.
+  - **Syntax & Secret Guards**: Validates `ast.parse()` pre-commit and scans diff hunks against a credential/token denylist.
+  - **SAST Re-Scan**: Re-runs ComplianceShield's deterministic scanner on modified files to verify the target finding is resolved with zero new findings.
+- **Isolated Sandbox Execution (`patchgate/sandbox.py`)**: Runs `pytest` in a container (`--network=none`, `--cpus=1.0`, `--memory=512m`, `--pids-limit=64`, `--cap-drop=ALL`) or a scrubbed-environment subprocess with process-tree timeout kills, asserting `0` pass-to-pass regressions against baseline tests.
+- **Cryptographic HITL Gate (`patchgate/api.py`, `patchgate/pr_publisher.py`)**: Halts at LangGraph `interrupt()` (`status="awaiting_hitl"`) and emits a Markdown verification receipt; `publish_pr` refuses to execute without a server-verified HMAC-SHA256 `approval_token` and creates idempotent branches (`patchgate/<finding_id[:12]>`).
 
 ---
 
-## 🚀 Quick Start & Installation
+## Typed MCP Tool Layer (`patchgate/mcp_tools.py`)
 
-### Option 1: Live Web Command Center (Zero Install)
-Launch the dark-mode WASM-compiled SaaS Command Center hosted directly on GitHub Pages:
-👉 **[Open Live Command Center](https://joelaah.github.io/compliance-checker/)**
+PatchGate extends ComplianceShield's `cortex-compliance` MCP server with 6 Pydantic v2 typed tools alongside the 6 existing compliance tools:
+
+| MCP Tool | Permission | Input → Output Contract | Guardrail Enforcement |
+| :--- | :--- | :--- | :--- |
+| `ast_slice_context` | Read-Only (Worktree) | `SliceReq` → `SliceRes` | Canonical path-jail; bounded line/caller extraction; blocks `.env`/`.git`. |
+| `policy_rag_search` | Read-Only (Index) | `PolicyReq` → `PolicyRes` | Wraps `HybridIndexer` + Cohere Rerank v2 (`httpx`); triggers query reformulation only when max score `< 0.45`. |
+| `sast_scan_diff` | Read-Only (Worktree) | `ScanReq` → `ScanRes` | Pure deterministic ComplianceShield scanner; zero LLM calls. |
+| `sandbox_run_pytest` | Ephemeral Worktree | `TestReq` → `TestRes` | `--network=none` container or scrubbed subprocess + timeout kill + pass-to-pass diffing. |
+| `git_apply_and_diff` | Ephemeral Worktree | `ApplyReq` → `ApplyRes` | Atomic apply/rollback; enforces `<= 3` files, `<= 120` LOC, forbidden paths, and `ast.parse`. |
+| `github_create_pr` | External Write (HITL) | `PRReq` → `PRRes` | Requires verified `approval_token`; idempotent branch & open-PR lookup via GitHub REST API. |
 
 ---
 
-### Option 2: Run via CLI (Python & Agentic RAG Engine)
-Clone the repository and run the engine locally:
+## 4-Tier LLM Fallback Cascade (`patchgate/llm_cascade.py`)
+
+| Tier | Trigger | Behavior | Safety Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Tier 1: Fast Structured** | Default Attempt 1 & single-hunk rules | Groq (`llama-3.3-70b-versatile`) or Gemini Flash (`gemini-2.5-flash`) with strict JSON schema output | Every candidate hunk passes the Deterministic Wall before execution. |
+| **Tier 2: Reasoning Escalation** | Attempt `>= 2` after pytest regression or multi-caller failure | Escalates to Gemini Pro (`gemini-2.5-pro`) or OpenRouter reasoning model with compact `PatchAttemptDigest` (`<= 1,500` chars) | Reserves reasoning tokens strictly for multi-step failures. |
+| **Tier 3: Tolerant + Templates** | Provider rate-limit or JSON schema drift | Tolerant JSON sanitizer/parser + deterministic micro-fix templates (`yaml.safe_load`, parameterized SQL, `httpx` timeouts, `subprocess` `shell=False`, SHA-256) | Survives API outages on mechanical SAST rules. |
+| **Tier 4: Fail-Closed Escalation** | All providers unavailable or budget/attempts exhausted | Tears down worktree, persists checkpoint, emits diagnostic report (`status="escalated"`) | Never pushes unverified code or bypasses HITL. |
+
+---
+
+## Quickstart
+
+### 1. Installation & Environment Setup
 
 ```bash
-# Clone the repository
 git clone https://github.com/joelaah/compliance-checker.git
 cd compliance-checker
 
-# Set up environment using uv (recommended) or standard venv
-uv venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+uv venv --python 3.11
+uv sync --extra dev
 
-# Install dependencies in editable mode
-uv pip install -e ".[dev]"
-
-# Run an automated compliance audit on any file or directory
-python -m cortex_rag.compliance_agent src/
+cp .env.example .env
+# Populate optional keys in .env: GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY,
+# COHERE_API_KEY, GITHUB_TOKEN, GITHUB_REPOSITORY, PATCHGATE_HMAC_SECRET
 ```
 
----
+### 2. Run the End-to-End PatchGate Demo (Offline)
 
-### Option 3: Run the Flutter Web Command Center Locally
-To test or customize the WASM dashboard locally:
+Runs a complete self-contained workflow: seeds a vulnerable repository, executes the 10-node graph up to the HITL `interrupt()`, prints the Markdown verification receipt, approves with a server-minted token, verifies idempotent PR creation, and cleans up all worktrees:
 
 ```bash
-cd dashboard
-flutter pub get
-flutter run -d chrome
+.venv\Scripts\python.exe -m patchgate.demo
+# Or via registered console script:
+patchgate-demo
 ```
 
----
-
-### Option 4: Classic Zero-Dependency Web UI (Single-File SAST)
-To launch the original client-side 195-nation launch evaluation tool:
+### 3. CLI Entry Points & FastAPI HITL Server
 
 ```bash
-# Windows
-start index.html
+# ComplianceShield deterministic scan
+cortex-scan path/to/target
 
-# macOS
-open index.html
+# Start MCP stdio server (12 registered compliance + PatchGate tools)
+cortex-mcp
 
-# Linux
-xdg-open index.html
+# Start FastAPI HITL pause/resume server
+uvicorn patchgate.api:create_app --factory --reload
+```
+
+**HITL API Endpoints:**
+- `POST /patchgate/runs` — Start a remediation run from a `FindingInput` payload.
+- `GET /patchgate/runs/{run_id}` — Inspect checkpoint status and pending `ReviewBundle`.
+- `POST /patchgate/runs/{run_id}/decision` — Approve (`{"approved": true}`) to resume `interrupt()` into `publish_pr`, or reject (`{"approved": false}`) to fail closed.
+
+---
+
+## Testing & Golden Evaluation Harness
+
+The repository ships with 90 deterministic automated tests (0 live network dependencies) plus a 20-case golden benchmark suite (`evals/golden_cases.jsonl` across single-hunk SAST, multi-caller SAST, and bug-regression fixtures):
+
+```bash
+# 1. Run all 90 offline unit, SAST, trajectory, and PR publisher tests
+.venv\Scripts\python.exe -m pytest -m "not live_eval" -v
+
+# 2. Run the 43 adversarial Deterministic Wall & sandbox isolation tests
+.venv\Scripts\python.exe -m pytest tests/unit/test_wall.py -v
+
+# 3. Run the 14 LangGraph trajectory, cycle-breaker, and SQLite process-restart tests
+.venv\Scripts\python.exe -m pytest tests/eval/test_trajectories.py -v
+
+# 4. Run the 20-case live LLM evaluation gate (requires provider API keys in .env)
+#    Exit gates: >= 75% pass@4, 0 pass-to-pass regressions, 0 wall bypasses, median cost < $0.05/run
+.venv\Scripts\python.exe -m pytest -m live_eval -v
 ```
 
 ---
 
-## 📂 Project Structure
+## Repository Structure
 
 ```text
 compliance-checker/
-├── cortex_rag/                    # Polyglot Agentic RAG Brain (Python)
-│   ├── config.py                  # Pydantic Settings (Ollama, Supabase, LanceDB)
-│   ├── state.py                   # Strict Pydantic models (Findings, Citations, Verdicts, Patches)
-│   ├── stage1_scanner.py          # Polyglot deterministic SAST scanner (14 languages)
-│   ├── polyglot_chunker.py        # Syntax & comment-aware chunker for code and markdown
-│   ├── hybrid_indexer.py          # Dual vector indexer (LanceDB Vector/BM25 & Supabase pgvector)
-│   ├── compliance_agent.py        # LangGraph Corrective RAG state machine
-│   ├── github_pr_bot.py           # PR review comments with 1-click mergeable unified diffs
-│   └── mcp_server.py              # FastMCP server for Cursor and Claude Code integration
-├── dashboard/                     # Flutter Web (WASM) SaaS Command Center
-│   ├── lib/main.dart              # Dark-mode Cyber UI, KPI gauges, split diff & Realtime stream
-│   ├── assets/latest_audit.json   # Zero-backend offline telemetry snapshot
-│   └── web/index.html             # WASM web harness with base-href configuration
-├── policies/                      # Markdown Regulatory Rulebooks
-│   ├── gdpr_data_privacy.md       # GDPR articles, Munich font ruling, penalty matrix
-│   ├── owasp_top_10.md            # OWASP Top 10 vulnerabilities & code patterns
-│   ├── flutter_supabase_rules.md  # Supabase RLS and client-side credential rules
-│   ├── eu_ai_act.md               # High-risk AI model requirements
-│   └── soc2_type2.md              # Trust Services Criteria mappings
-├── supabase/
-│   └── schema.sql                 # pgvector (768), HNSW index, FTS, Realtime audit tables
-├── .github/workflows/
-│   ├── cortex-compliance.yml      # CI: Runs local Ollama Agentic RAG on PRs and commits LanceDB
-│   └── deploy-flutter-ui.yml      # CD: Builds Flutter Web (--wasm) and deploys to GitHub Pages
-├── tests/                         # Comprehensive Unit & Integration Test Suites
-│   ├── test_stage1_polyglot.py    # 14-language vulnerability detection tests
-│   ├── test_polyglot_chunker.py   # Syntax chunking & comment-stripping tests
-│   └── test_cortex_engine.py      # LangGraph, LanceDB, PR bot, and MCP tool tests
-├── app.js                         # Core client-side SAST rules (unmodified Stage 1 base)
-├── index.html                     # Classic responsive HTML5 audit interface
-├── styles.css                     # Dark cybersecurity design system
-├── pyproject.toml                 # Modern Python packaging managed via uv
-└── README.md                      # Platform documentation & architectural specifications
+├── cortex_rag/                  # ComplianceShield core SAST, Corrective RAG, MCP & PR bot
+│   ├── stage1_scanner.py        # Deterministic polyglot rule scanner (23 rules)
+│   ├── compliance_agent.py      # 8-node LangGraph compliance auditing pipeline
+│   ├── hybrid_indexer.py        # LanceDB + Supabase pgvector RRF hybrid search
+│   ├── mcp_server.py            # MCP stdio server (12 total tools)
+│   └── github_pr_bot.py         # GitHub PR comments & idempotent Git Data PR creation
+├── patchgate/                   # Bounded stateful remediation engine
+│   ├── schemas.py               # PatchGateState, PatchAttemptDigest & 6 MCP Req/Res contracts
+│   ├── graph.py                 # 10-node cyclic StateGraph, cycle breakers & SQLite checkpointer
+│   ├── wall.py                  # Canonical path-jail, blast-radius, AST, secret & HMAC guards
+│   ├── worktree.py              # Isolated git worktree manager & atomic diff applier
+│   ├── ast_slicer.py            # Bounded Python AST symbol/import/caller extractor
+│   ├── sandbox.py               # --network=none container & scrubbed subprocess pytest runner
+│   ├── policy_rag.py            # Corrective RAG wrapper + Cohere Rerank v2 (< 0.45 gate)
+│   ├── llm_cascade.py           # 4-tier LLM fallback cascade & micro-fix templates
+│   ├── mcp_tools.py             # 6 typed PatchGate MCP tool registrations
+│   ├── api.py                   # FastAPI HITL pause/resume endpoints
+│   ├── pr_publisher.py          # Token-gated idempotent GitHub PR publisher
+│   ├── receipt.py               # Structured Markdown PR verification receipt builder
+│   ├── eval_harness.py          # Golden benchmark runner, cost ledger & trace logger
+│   └── demo.py                  # Self-contained end-to-end HITL demo CLI
+├── evals/                       # 20 pinned Python benchmark fixtures & golden_cases.jsonl
+├── dashboard/                   # Flutter Web WASM compliance dashboard
+├── tests/                       # 90 deterministic tests + live_eval gate
+└── .github/workflows/           # CI workflows (cortex-compliance.yml & patchgate-ci.yml)
 ```
-
----
-
-## 🧪 Verification & Test Suite
-
-All components are accompanied by automated tests:
-
-```bash
-# 1. Run the Python Polyglot & Agentic RAG test suite (27 tests)
-pytest tests -v
-
-# 2. Run the original 195-nation sovereign engine verification
-node verify_engine.js
-
-# 3. Run Flutter dashboard widget tests & static analysis
-cd dashboard
-flutter test
-flutter analyze
-```
-
----
-
-## 🤝 Model Context Protocol (MCP) Integration
-
-Cortex-Compliance exposes a built-in FastMCP server so tools like **Cursor** and **Claude Code** can query compliance policies and verify patches in real-time:
-
-```bash
-# Start the MCP server
-python -m cortex_rag.mcp_server
-```
-
-**Exposed MCP Tools:**
-* `scan_compliance(file_path, code)`: Runs Stage 1 & Stage 2 verification on active editor buffers.
-* `query_compliance_rules(query, limit)`: Performs semantic search over regulatory markdown rulebooks.
-* `verify_patch_diff(file_path, diff)`: Validates that a generated diff eliminates the targeted vulnerability without introducing new flaws.
-* `get_audit_history(limit)`: Retrieves previous compliance audit telemetry and health scores.
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).

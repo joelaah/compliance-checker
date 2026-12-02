@@ -1,0 +1,45 @@
+name: PatchGate CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  patchgate-checks:
+    name: Wall, Trajectories & Golden Schema Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install Dependencies
+        run: |
+          uv sync --extra dev
+
+      - name: Run Deterministic Wall & PR Publisher Unit Tests
+        run: |
+          .venv/bin/python -m pytest tests/unit/ -v
+
+      - name: Run LangGraph Trajectory & Replay Eval Tests
+        run: |
+          .venv/bin/python -m pytest tests/eval/test_trajectories.py -v
+
+      - name: Validate Golden Benchmark Schema & Zero-Secret Gate
+        run: |
+          .venv/bin/python -m pytest tests/eval/test_eval_harness_smoke.py -k schema -v

@@ -128,6 +128,9 @@ def _get_mcp_server():
                 pass
         return json.dumps({"status": "NO_PREVIOUS_AUDIT_FOUND"})
 
+    from patchgate.mcp_tools import register_patchgate_tools
+
+    register_patchgate_tools(mcp, indexer=indexer)
     return mcp
 
 

@@ -30,3 +30,13 @@ netforemost_raw.html
 # Agent conversations & local workspace teamwork
 .agents/
 
+# Generated Documents & PDFs
+*.pdf
+ComplianceShield_*.pdf
+
+# PatchGate eval artifacts & local SQLite checkpoints
+evals/results/
+*.db
+*.sqlite*
+.patchgate_checkpoints.sqlite*
+
