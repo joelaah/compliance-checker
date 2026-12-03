@@ -95,17 +95,6 @@ def seed_demo_scenario(
         )
         fail_to_pass = ["tests/test_cfg.py::test_blocks_unsafe_yaml_tag"]
         pass_to_pass = ["tests/test_cfg.py::test_parse_valid_yaml"]
-        finding_input = FindingInput(
-            finding_id="PY-YAML-LOAD-cfg.py-4",
-            file_path="src/cfg.py",
-            line=4,
-            rule_id="PY-YAML-LOAD",
-            title="Unsafe yaml.load deserialization",
-            severity="high",
-            cwe="CWE-502",
-            target_tests=["tests/test_cfg.py"],
-            forbidden_paths=["tests/*", "conftest.py"],
-        )
     else:
         (repo_dir / "src" / "db.py").write_text(
             "import sqlite3\n\n"
@@ -135,14 +124,16 @@ def seed_demo_scenario(
     subprocess.run(["git", "add", "src", "tests"], cwd=repo_dir, check=True, capture_output=True)
     git_commit_local(repo_dir, f"seed {scenario} vulnerability")
 
-    if scenario == "sqli":
-        findings = scan_file(repo_dir / "src" / "db.py")
+    if scenario in ("sqli", "yaml"):
+        rel_src = "src/cfg.py" if scenario == "yaml" else "src/db.py"
+        target_test = "tests/test_cfg.py" if scenario == "yaml" else "tests/test_db.py"
+        findings = scan_file(repo_dir / rel_src)
         if not findings:
-            raise RuntimeError("Expected Stage 1 SAST finding in demo repo.")
-        st1_rel = findings[0].model_copy(update={"file_path": "src/db.py"})
+            raise RuntimeError(f"Expected Stage 1 SAST finding in {scenario} demo repo.")
+        st1_rel = findings[0].model_copy(update={"file_path": rel_src})
         finding_input = FindingInput.from_stage1_finding(
             st1_rel,
-            target_tests=["tests/test_db.py"],
+            target_tests=[target_test],
             forbidden_paths=["tests/*", "conftest.py"],
         )
 

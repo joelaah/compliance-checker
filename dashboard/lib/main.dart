@@ -715,8 +715,10 @@ class _CommandCenterScreenState extends State<CommandCenterScreen> {
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
+                runSpacing: 6,
                 children: [
                   _buildBadge(st1['rule_id'] ?? '', const Color(0xFF3B82F6)),
+                  _buildEngineBadge(st1['engine']),
                   _buildBadge(st1['cwe'] ?? '', const Color(0xFF8B5CF6)),
                   _buildBadge(st1['compliance_control'] ?? '', const Color(0xFFF59E0B)),
                   _buildBadge(verd['status'] ?? '', const Color(0xFF10B981)),
@@ -790,6 +792,16 @@ class _CommandCenterScreenState extends State<CommandCenterScreen> {
         ),
       ],
     );
+  }
+
+  Widget _buildEngineBadge(dynamic rawEngine) {
+    final key = (rawEngine ?? 'regex').toString().toLowerCase();
+    final label = switch (key) {
+      'ast' => 'AST',
+      'regex_fallback' => 'Regex (fallback)',
+      _ => 'Regex',
+    };
+    return _buildBadge(label, const Color(0xFF94A3B8));
   }
 
   Widget _buildBadge(String label, Color color) {

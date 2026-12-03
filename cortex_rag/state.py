@@ -1,7 +1,7 @@
 """Pydantic schemas and LangGraph AgentState definitions for Cortex-Compliance."""
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 from typing_extensions import TypedDict
 from pydantic import BaseModel, Field
 
@@ -38,6 +38,10 @@ class Stage1Finding(BaseModel):
     snippet: str = Field(description="Matching code snippet line or block")
     bad_code: str = Field(default="")
     good_code: str = Field(default="")
+    engine: Literal["ast", "regex", "regex_fallback"] = Field(
+        default="regex",
+        description="Detection engine that produced this finding: ast, regex, or regex_fallback",
+    )
 
 
 class PolicyCitation(BaseModel):

@@ -33,6 +33,7 @@ class FindingInput(BaseModel):
     compliance_control: str = Field(default="")
     snippet: str = Field(default="")
     good_code: str = Field(default="")
+    engine: Literal["ast", "regex", "regex_fallback"] = Field(default="regex")
     target_tests: list[str] = Field(default_factory=list)
     forbidden_paths: list[str] = Field(default_factory=list)
     base_commit: str = Field(default="HEAD", min_length=1)
@@ -67,6 +68,7 @@ class FindingInput(BaseModel):
             compliance_control=finding.compliance_control,
             snippet=finding.snippet,
             good_code=finding.good_code,
+            engine=finding.engine,
             target_tests=target_tests or [],
             forbidden_paths=forbidden_paths or [],
             base_commit=base_commit,
@@ -174,6 +176,7 @@ class ReviewBundle(BaseModel):
     run_id: str
     finding_id: str
     status: Literal["awaiting_hitl", "published", "escalated"]
+    engine: Literal["ast", "regex", "regex_fallback"] = "regex"
     unified_diff: str
     patch_sha256: str
     changed_files: list[str]

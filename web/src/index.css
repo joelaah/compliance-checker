@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  /* Self-Hosted Typography */
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 4-Step Obsidian-Slate Surface Ladder (Never #000000) */
+  --color-canvas: #080A0F;
+  --color-surface-1: #0E121B;
+  --color-surface-2: #141A26;
+  --color-surface-3: #1C2434;
+
+  /* Solid 1px Structural Hairlines (Draw Once) */
+  --color-border-default: #1F293B;
+  --color-border-hover: #2E3C54;
+
+  /* Anti-Halation Ink Hierarchy (APCA |Lc| >= 48 on all surfaces) */
+  --color-ink-primary: #EEF2F6;
+  --color-ink-secondary: #B8C4D6;
+  --color-ink-muted: #91A1B9;
+
+  /* Brand & Action Accents (Security Teal + Signal Sky; Dark Ink on Teal CTA = 10.26:1 AAA) */
+  --color-brand: #2DD4BF;
+  --color-brand-hover: #5EEAD4;
+  --color-ink-on-brand: #041210;
+  --color-accent-sky: #38BDF8;
+
+  /* Semantic Status Roles (Named by Role, Not Hue) */
+  --color-status-verified: #34D399;
+  --color-status-review: #FBBF24;
+  --color-status-critical: #FB7185;
+
+  /* Syntax Highlighting (Verified >= 5.9:1 on surface-1 AND all diff washes) */
+  --color-syn-keyword: #7DD3FC;
+  --color-syn-string: #6EE7B7;
+  --color-syn-func: #C4B5FD;
+  --color-syn-number: #FCD34D;
+  --color-syn-comment: #91A1B9;
+
+  /* Diff Highlight Tokens (Default Semantic Palette) */
+  --color-diff-add-bg: rgba(16, 185, 129, 0.12);
+  --color-diff-add-ink: #34D399;
+  --color-diff-rem-bg: rgba(244, 63, 94, 0.14);
+  --color-diff-rem-ink: #FB7185;
+  --color-diff-hitl-bg: rgba(245, 158, 11, 0.14);
+  --color-diff-hitl-ink: #FBBF24;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Colorblind-Safe Diff Override (Protanopia & Deuteranopia Safe: Sky Blue vs Orange) */
+:root[data-diff-palette="cvd-safe"] {
+  --color-diff-add-bg: rgba(14, 165, 233, 0.14);
+  --color-diff-add-ink: #38BDF8;
+  --color-diff-rem-bg: rgba(249, 115, 22, 0.14);
+  --color-diff-rem-ink: #FB923C;
+}
+
+/* Optional High-Legibility Light Theme ("Sentinel Daylight") */
+:root[data-theme="light"] {
+  --color-canvas: #F6F8FB;
+  --color-surface-1: #FFFFFF;
+  --color-surface-2: #EEF2F7;
+  --color-surface-3: #E2E8F0;
+  --color-border-default: #CBD5E1;
+  --color-border-hover: #94A3B8;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+  --color-brand: #0F766E;
+  --color-brand-hover: #115E59;
+  --color-ink-on-brand: #FFFFFF;
+  --color-accent-sky: #0369A1;
+  --color-status-verified: #047857;
+  --color-status-review: #B45309;
+  --color-status-critical: #BE123C;
+  --color-syn-keyword: #0369A1;
+  --color-syn-string: #047857;
+  --color-syn-func: #6D28D9;
+  --color-syn-number: #B45309;
+  --color-syn-comment: #475569;
+  --color-diff-add-bg: rgba(4, 120, 87, 0.10);
+  --color-diff-add-ink: #047857;
+  --color-diff-rem-bg: rgba(190, 18, 60, 0.10);
+  --color-diff-rem-ink: #BE123C;
+  --color-diff-hitl-bg: rgba(180, 83, 9, 0.10);
+  --color-diff-hitl-ink: #B45309;
+}
+
+:root[data-theme="light"][data-diff-palette="cvd-safe"] {
+  --color-diff-add-bg: rgba(3, 105, 161, 0.10);
+  --color-diff-add-ink: #0369A1;
+  --color-diff-rem-bg: rgba(194, 65, 12, 0.10);
+  --color-diff-rem-ink: #C2410C;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  code, pre, .tabular-metrics {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-sky);
+    outline-offset: 2px;
+  }
+}
+
+/* Pure CSS Masked Architectural Blueprint Grid (Zero JS, Zero Idle CPU) */
+.blueprint-grid-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    radial-gradient(circle, rgba(148, 163, 184, 0.14) 1px, transparent 1.5px);
+  background-size: 40px 40px, 40px 40px, 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* Single Restrained Static Hero Halo */
+.hero-ambient-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at 50% -10%, rgba(45, 212, 191, 0.11), transparent 70%);
+}
+
+/* Chrome-Only Sticky Navbar (Solid Fallback + 84% Worst-Pixel Tint) */
+.nav-chrome {
+  background-color: var(--color-surface-1);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-chrome {
+    background-color: rgba(14, 18, 27, 0.84);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+  :root[data-theme="light"] .nav-chrome {
+    background-color: rgba(255, 255, 255, 0.86);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-chrome {
+    background-color: var(--color-surface-1) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Baseline 2026 CSS Scroll-Driven Reveal (Below the Fold Only) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      animation: sentinel-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+  }
+}
+
+@keyframes sentinel-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -146,9 +146,11 @@ def test_public_recruiter_demo_offline_flow_and_cleanup(
     start_data = start_resp.json()
     assert start_data["status"] == "awaiting_hitl"
     assert start_data["scenario"] == scenario
+    assert start_data["engine"] == "ast"
     assert start_data["fallback_tier"] == "tier3_template"
     assert "## PatchGate Verification Receipt" in start_data["receipt"]
     assert start_data["review_bundle"]["patch_sha256"]
+    assert start_data["review_bundle"]["engine"] == "ast"
 
     run_id = start_data["run_id"]
     demo_dir = Path(app.state.demo_dirs[run_id])

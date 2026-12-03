@@ -128,6 +128,9 @@ def _reset_worktree_files(worktree_path: Path) -> None:
 
 def _build_review_bundle(state: PatchGateState, status: str = "awaiting_hitl") -> ReviewBundle:
     proposal_dict = state.get("candidate_proposal") or {}
+    finding_dict = state.get("finding_payload") or {}
+    raw_engine = str(finding_dict.get("engine", "regex"))
+    engine_val = raw_engine if raw_engine in {"ast", "regex", "regex_fallback"} else "regex"
     step_count = int(state.get("step_count", 0))
     attempt_count = int(state.get("attempt_count", 0))
     remaining = int(state.get("token_budget_remaining", HARD_TOKEN_BUDGET))
@@ -135,6 +138,7 @@ def _build_review_bundle(state: PatchGateState, status: str = "awaiting_hitl") -
         run_id=state["run_id"],
         finding_id=state["finding_id"],
         status=status,  # type: ignore[arg-type]
+        engine=engine_val,  # type: ignore[arg-type]
         unified_diff=state.get("unified_diff", ""),
         patch_sha256=state.get("patch_sha256", ""),
         changed_files=list(state.get("changed_files", [])),

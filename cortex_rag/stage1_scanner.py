@@ -7,11 +7,13 @@ Python, JS/TS, Dart/Flutter, Java, Kotlin, C#/.NET, C/C++, Rust, Go, Ruby, PHP, 
 
 from __future__ import annotations
 
+import ast
 import re
 import sys
+import threading
 import uuid
 from pathlib import Path
-from typing import Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Literal, Optional, Set, Tuple
 
 from cortex_rag.state import SeverityLevel, Stage1Finding
 
@@ -588,6 +590,17 @@ def _test_hardcoded_passwords_and_secrets(line: str, raw_code: str, idx: int, li
     return False
 
 
+def _test_py_yaml_load(line: str, raw_code: str, idx: int, lines: List[str]) -> bool:
+    """Regex fallback for unsafe PyYAML deserialization (PY-YAML-LOAD)."""
+    if re.search(r"\byaml\.unsafe_load(?:_all)?\s*\(", line):
+        return True
+    if re.search(r"\byaml\.load(?:_all)?\s*\(", line):
+        if re.search(r"\b(SafeLoader|CSafeLoader)\b", line):
+            return False
+        return True
+    return False
+
+
 # Master Registry of Polyglot Rules
 RULES: List[RuleDefinition] = [
     RuleDefinition(
@@ -899,6 +912,20 @@ RULES: List[RuleDefinition] = [
         supported_languages=["swift"],
     ),
     RuleDefinition(
+        rule_id="PY-YAML-LOAD",
+        category="Insecure Deserialization",
+        title="Unsafe yaml.load deserialization",
+        severity=SeverityLevel.HIGH,
+        cwe="CWE-502: Deserialization of Untrusted Data",
+        owasp="OWASP Top 10 A08:2021 - Software and Data Integrity Failures",
+        compliance_control="OPS-01",
+        test_fn=_test_py_yaml_load,
+        exploit="Unsafe PyYAML loaders can instantiate arbitrary Python objects via !!python/object tags, leading to Remote Code Execution.",
+        bad_code="return yaml.load(raw, Loader=yaml.Loader)",
+        good_code="return yaml.safe_load(raw)",
+        supported_languages=["python"],
+    ),
+    RuleDefinition(
         rule_id="SEC-SECRET-HARDCODED-CREDENTIALS",
         category="Secret Leak",
         title="Hardcoded Password or Secret in Properties/C/C++ Source",
@@ -915,12 +942,946 @@ RULES: List[RuleDefinition] = [
 ]
 
 
+RULE_BY_ID: Dict[str, RuleDefinition] = {rule.rule_id: rule for rule in RULES}
+
+# Rules upgraded to Python's built-in ast module in Phase 1.
+AST_UPGRADED_PYTHON_RULES: Set[str] = {
+    "SEC-SQLI-01",
+    "SEC-RCE-EVAL",
+    "SEC-CMD-INJECT",
+    "SEC-CRYPTO-WEAK",
+    "PY-YAML-LOAD",
+}
+
+# Rules upgraded to targeted Tree-sitter AST scanning for JS/JSX/TS/TSX in Phase 2.
+AST_UPGRADED_JS_RULES: Set[str] = {
+    "SEC-SQLI-01",
+    "SEC-RCE-EVAL",
+    "SEC-CMD-INJECT",
+    "SEC-XSS-DOM",
+    "SEC-CRYPTO-WEAK",
+}
+
+_SQL_VERB_RE = re.compile(
+    r"(?:\bSELECT\s+[\w\*]+|\bINSERT\s+INTO\b|\bUPDATE\s+[a-zA-Z0-9_]+\s+SET\b|\bDELETE\s+FROM\b|\bDROP\s+TABLE\b|\bALTER\s+TABLE\b|\bCREATE\s+TABLE\b)",
+    re.IGNORECASE,
+)
+_DB_RECEIVER_HINTS: Set[str] = {
+    "cursor", "cur", "db", "conn", "connection", "sqlite", "sql", "tx", "session", "engine", "pool", "repo",
+}
+_SQL_SINK_METHODS: Set[str] = {"execute", "executemany", "executescript", "exec_driver_sql", "raw"}
+_SUBPROCESS_SHELL_SINKS: Set[str] = {"Popen", "call", "run", "check_output", "check_call"}
+_SUBPROCESS_ALWAYS_SHELL: Set[str] = {"getoutput", "getstatusoutput"}
+_SAFE_YAML_LOADERS: Set[str] = {"SafeLoader", "CSafeLoader", "yaml.SafeLoader", "yaml.CSafeLoader"}
+
+
+def _build_finding(
+    rule: RuleDefinition,
+    file_path: str,
+    line_num: int,
+    lines: List[str],
+    engine: Literal["ast", "regex", "regex_fallback"] = "regex",
+) -> Stage1Finding:
+    """Create a Stage1Finding matching the canonical scanner output schema."""
+    clamped = max(1, min(line_num, len(lines))) if lines else 1
+    snippet = lines[clamped - 1].strip() if lines else ""
+    fid = f"{rule.rule_id}-{Path(file_path).name}-{line_num}-{uuid.uuid4().hex[:6]}"
+    return Stage1Finding(
+        finding_id=fid,
+        file_path=file_path,
+        line=line_num,
+        rule_id=rule.rule_id,
+        category=rule.category,
+        title=rule.title,
+        severity=rule.severity,
+        cwe=rule.cwe,
+        owasp=rule.owasp,
+        compliance_control=rule.compliance_control,
+        exploit=rule.exploit,
+        snippet=snippet,
+        bad_code=rule.bad_code,
+        good_code=rule.good_code,
+        engine=engine,
+    )
+
+
+def _get_keyword(call: ast.Call, name: str) -> Optional[ast.AST]:
+    """Return the AST value node for a named keyword argument if present."""
+    for kw in call.keywords:
+        if kw.arg == name:
+            return kw.value
+    return None
+
+
+def _get_arg(call: ast.Call, pos: int, kw_name: str) -> Optional[ast.AST]:
+    """Return positional argument at `pos` or keyword argument `kw_name`."""
+    if len(call.args) > pos:
+        return call.args[pos]
+    return _get_keyword(call, kw_name)
+
+
+def _has_keyword_bool(call: ast.Call, name: str, expected: bool) -> bool:
+    """Return True if keyword `name` is an explicit boolean constant matching `expected`."""
+    val_node = _get_keyword(call, name)
+    return isinstance(val_node, ast.Constant) and val_node.value is expected
+
+
+def _is_constant_str(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and isinstance(node.value, str)
+
+
+def _inspect_string_expr(
+    node: Optional[ast.AST],
+    tainted_sql: Dict[str, bool],
+    const_strs: Dict[str, str],
+) -> Tuple[bool, bool, Optional[str]]:
+    """Inspect an expression and return `(is_dynamic_str, has_sql_verb, const_str)`."""
+    if node is None:
+        return False, False, None
+
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return False, bool(_SQL_VERB_RE.search(node.value)), node.value
+
+    if isinstance(node, ast.Name):
+        if node.id in tainted_sql:
+            return True, tainted_sql[node.id], None
+        if node.id in const_strs:
+            val = const_strs[node.id]
+            return False, bool(_SQL_VERB_RE.search(val)), val
+        return False, False, None
+
+    if isinstance(node, ast.JoinedStr):
+        has_fv = any(isinstance(v, ast.FormattedValue) for v in node.values)
+        parts: List[str] = []
+        sub_sql = False
+        for part in node.values:
+            if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                parts.append(part.value)
+            elif isinstance(part, ast.FormattedValue):
+                parts.append(" x ")
+                _, child_sql, child_const = _inspect_string_expr(part.value, tainted_sql, const_strs)
+                if child_sql:
+                    sub_sql = True
+                if child_const:
+                    parts.append(child_const)
+        joined = "".join(parts)
+        has_sql = sub_sql or bool(_SQL_VERB_RE.search(joined))
+        if not has_fv:
+            return False, has_sql, joined
+        return True, has_sql, None
+
+    if isinstance(node, ast.BinOp):
+        if isinstance(node.op, ast.Add):
+            l_dyn, l_sql, l_const = _inspect_string_expr(node.left, tainted_sql, const_strs)
+            r_dyn, r_sql, r_const = _inspect_string_expr(node.right, tainted_sql, const_strs)
+            if l_const is not None and r_const is not None:
+                combined = l_const + r_const
+                return False, bool(_SQL_VERB_RE.search(combined)), combined
+            is_stringy = l_dyn or r_dyn or l_const is not None or r_const is not None
+            if is_stringy:
+                frag = (l_const if l_const is not None else " x ") + (r_const if r_const is not None else " x ")
+                has_sql = l_sql or r_sql or bool(_SQL_VERB_RE.search(frag))
+                return True, has_sql, None
+            return False, False, None
+
+        if isinstance(node.op, ast.Mod):
+            l_dyn, l_sql, l_const = _inspect_string_expr(node.left, tainted_sql, const_strs)
+            if l_dyn or l_const is not None:
+                return True, l_sql, None
+            return False, False, None
+
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Attribute) and node.func.attr == "format" and (node.args or node.keywords):
+            b_dyn, b_sql, b_const = _inspect_string_expr(node.func.value, tainted_sql, const_strs)
+            if b_dyn or b_const is not None:
+                return True, b_sql, None
+
+    return False, False, None
+
+
+class _PythonAstAnalyzer(ast.NodeVisitor):
+    """Intra-procedural Python AST analyzer for security sinks and YAML deserialization."""
+
+    def __init__(self, file_path: str, lines: List[str]) -> None:
+        self.file_path = file_path
+        self.lines = lines
+        self.aliases: Dict[str, str] = {}
+        self._scope_stack: List[Tuple[Dict[str, bool], Dict[str, str]]] = [({}, {})]
+        self.findings: List[Stage1Finding] = []
+        self._seen: Set[Tuple[str, int]] = set()
+
+    @property
+    def _current_scope(self) -> Tuple[Dict[str, bool], Dict[str, str]]:
+        return self._scope_stack[-1]
+
+    def _emit(self, rule_id: str, line_num: int) -> None:
+        key = (rule_id, line_num)
+        if key in self._seen:
+            return
+        rule = RULE_BY_ID.get(rule_id)
+        if rule is None:
+            return
+        self._seen.add(key)
+        self.findings.append(_build_finding(rule, self.file_path, line_num, self.lines, engine="ast"))
+
+    def _resolve_callee(self, node: ast.AST) -> str:
+        parts: List[str] = []
+        cur = node
+        while isinstance(cur, ast.Attribute):
+            parts.append(cur.attr)
+            cur = cur.value
+        if isinstance(cur, ast.Name):
+            base = self.aliases.get(cur.id, cur.id)
+            parts.append(base)
+            return ".".join(reversed(parts))
+        return ""
+
+    def _is_static_literal(self, node: ast.AST) -> bool:
+        if _is_constant_str(node):
+            return True
+        if isinstance(node, ast.Name):
+            tainted_sql, const_strs = self._current_scope
+            return node.id in const_strs and node.id not in tainted_sql
+        return False
+
+    def visit_Import(self, node: ast.Import) -> None:
+        for alias in node.names:
+            if alias.asname:
+                self.aliases[alias.asname] = alias.name
+            else:
+                top = alias.name.split(".")[0]
+                self.aliases[top] = top
+        self.generic_visit(node)
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        if node.module:
+            for alias in node.names:
+                if alias.name == "*":
+                    continue
+                bound = alias.asname or alias.name
+                self.aliases[bound] = f"{node.module}.{alias.name}"
+        self.generic_visit(node)
+
+    def _visit_scoped(self, node: ast.AST) -> None:
+        self._scope_stack.append(({}, {}))
+        try:
+            self.generic_visit(node)
+        finally:
+            self._scope_stack.pop()
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        self._visit_scoped(node)
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
+        self._visit_scoped(node)
+
+    def visit_ClassDef(self, node: ast.ClassDef) -> None:
+        self._visit_scoped(node)
+
+    def _record_assignment(self, var_name: str, value_node: Optional[ast.AST]) -> None:
+        tainted_sql, const_strs = self._current_scope
+        is_dyn, has_sql, const_val = _inspect_string_expr(value_node, tainted_sql, const_strs)
+        if is_dyn:
+            tainted_sql[var_name] = has_sql
+            const_strs.pop(var_name, None)
+        elif const_val is not None:
+            const_strs[var_name] = const_val
+            tainted_sql.pop(var_name, None)
+        else:
+            tainted_sql.pop(var_name, None)
+            const_strs.pop(var_name, None)
+
+    def visit_Assign(self, node: ast.Assign) -> None:
+        if len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            self._record_assignment(node.targets[0].id, node.value)
+        self.generic_visit(node)
+
+    def visit_AnnAssign(self, node: ast.AnnAssign) -> None:
+        if isinstance(node.target, ast.Name):
+            self._record_assignment(node.target.id, node.value)
+        self.generic_visit(node)
+
+    def visit_AugAssign(self, node: ast.AugAssign) -> None:
+        if isinstance(node.target, ast.Name) and isinstance(node.op, ast.Add):
+            var_name = node.target.id
+            tainted_sql, const_strs = self._current_scope
+            lhs_node = ast.Name(id=var_name, ctx=ast.Load())
+            combined = ast.BinOp(left=lhs_node, op=ast.Add(), right=node.value)
+            is_dyn, has_sql, const_val = _inspect_string_expr(combined, tainted_sql, const_strs)
+            if is_dyn:
+                tainted_sql[var_name] = has_sql
+                const_strs.pop(var_name, None)
+            elif const_val is not None:
+                const_strs[var_name] = const_val
+                tainted_sql.pop(var_name, None)
+        self.generic_visit(node)
+
+    def _check_rce_eval(self, node: ast.Call, callee: str) -> None:
+        if callee in {"eval", "exec", "builtins.eval", "builtins.exec"}:
+            self._emit("SEC-RCE-EVAL", node.lineno)
+        elif callee in {"compile", "builtins.compile"}:
+            src_arg = _get_arg(node, 0, "source")
+            if src_arg is not None and not _is_constant_str(src_arg):
+                self._emit("SEC-RCE-EVAL", node.lineno)
+
+    def _check_cmd_inject(self, node: ast.Call, callee: str) -> None:
+        if callee.startswith("subprocess."):
+            fn = callee.split(".", 1)[1]
+            if fn in _SUBPROCESS_SHELL_SINKS:
+                shell_node = _get_keyword(node, "shell")
+                if isinstance(shell_node, ast.Constant) and bool(shell_node.value):
+                    self._emit("SEC-CMD-INJECT", node.lineno)
+            elif fn in _SUBPROCESS_ALWAYS_SHELL:
+                self._emit("SEC-CMD-INJECT", node.lineno)
+        elif callee in {"os.system", "os.popen"}:
+            cmd_arg = _get_arg(node, 0, "command") or _get_keyword(node, "cmd")
+            if cmd_arg is not None and not self._is_static_literal(cmd_arg):
+                self._emit("SEC-CMD-INJECT", node.lineno)
+
+    def _check_crypto_weak(self, node: ast.Call, callee: str) -> None:
+        if callee in {"hashlib.md5", "hashlib.sha1"}:
+            if not _has_keyword_bool(node, "usedforsecurity", False):
+                self._emit("SEC-CRYPTO-WEAK", node.lineno)
+        elif callee == "hashlib.new":
+            algo_node = _get_arg(node, 0, "name")
+            if (
+                isinstance(algo_node, ast.Constant)
+                and isinstance(algo_node.value, str)
+                and algo_node.value.lower().replace("-", "") in {"md5", "sha1"}
+                and not _has_keyword_bool(node, "usedforsecurity", False)
+            ):
+                self._emit("SEC-CRYPTO-WEAK", node.lineno)
+        elif callee in {
+            "Crypto.Hash.MD5.new",
+            "Crypto.Hash.SHA.new",
+            "Crypto.Hash.SHA1.new",
+            "Cryptodome.Hash.MD5.new",
+            "Cryptodome.Hash.SHA.new",
+            "Cryptodome.Hash.SHA1.new",
+        }:
+            self._emit("SEC-CRYPTO-WEAK", node.lineno)
+
+    def _check_yaml_load(self, node: ast.Call, callee: str) -> None:
+        if callee in {"yaml.unsafe_load", "yaml.unsafe_load_all"}:
+            self._emit("PY-YAML-LOAD", node.lineno)
+        elif callee in {"yaml.load", "yaml.load_all"}:
+            loader_node = _get_arg(node, 1, "Loader")
+            if loader_node is None:
+                self._emit("PY-YAML-LOAD", node.lineno)
+                return
+            resolved_loader = self._resolve_callee(loader_node)
+            loader_leaf = resolved_loader.split(".")[-1] if resolved_loader else ""
+            if resolved_loader not in _SAFE_YAML_LOADERS and loader_leaf not in {"SafeLoader", "CSafeLoader"}:
+                self._emit("PY-YAML-LOAD", node.lineno)
+
+    def _check_sqli(self, node: ast.Call, callee: str) -> None:
+        sink_arg: Optional[ast.AST] = None
+        require_sql_verb = True
+
+        if isinstance(node.func, ast.Attribute):
+            method = node.func.attr
+            receiver_name = self._resolve_callee(node.func.value).lower()
+            receiver_tokens = set(receiver_name.replace("_", ".").split("."))
+            is_db_receiver = bool(receiver_tokens & _DB_RECEIVER_HINTS)
+
+            if method in _SQL_SINK_METHODS:
+                sink_arg = _get_arg(node, 0, "sql") or _get_keyword(node, "statement") or _get_keyword(node, "query")
+                require_sql_verb = not is_db_receiver
+            elif method == "query" and is_db_receiver:
+                sink_arg = _get_arg(node, 0, "sql") or _get_keyword(node, "query")
+                require_sql_verb = True
+        elif callee in {"text", "sqlalchemy.text"}:
+            sink_arg = _get_arg(node, 0, "text")
+            require_sql_verb = True
+
+        if sink_arg is not None:
+            tainted_sql, const_strs = self._current_scope
+            is_dyn, has_sql, _ = _inspect_string_expr(sink_arg, tainted_sql, const_strs)
+            if is_dyn and (has_sql or not require_sql_verb):
+                self._emit("SEC-SQLI-01", node.lineno)
+
+    def visit_Call(self, node: ast.Call) -> None:
+        callee = self._resolve_callee(node.func)
+        self._check_rce_eval(node, callee)
+        self._check_cmd_inject(node, callee)
+        self._check_crypto_weak(node, callee)
+        self._check_yaml_load(node, callee)
+        self._check_sqli(node, callee)
+        self.generic_visit(node)
+
+
+def _scan_python_ast(raw_code: str, file_path: str, lines: List[str]) -> Optional[List[Stage1Finding]]:
+    """Parse Python source with stdlib `ast` and return findings, or None on SyntaxError."""
+    try:
+        tree = ast.parse(raw_code, filename=file_path)
+    except (SyntaxError, ValueError, RecursionError):
+        return None
+    analyzer = _PythonAstAnalyzer(file_path=file_path, lines=lines)
+    analyzer.visit(tree)
+    return analyzer.findings
+
+
+# ---------------------------------------------------------------------------
+# Phase 2: Targeted Tree-sitter JS / JSX / TS / TSX AST Engine (Lazy Init)
+# ---------------------------------------------------------------------------
+
+_JS_TS_BASE_QUERY = """
+(import_statement) @import_stmt
+(variable_declarator) @var_decl
+(assignment_expression) @assign_expr
+(augmented_assignment_expression) @aug_assign
+(new_expression) @new_expr
+(call_expression) @call_expr
+"""
+
+_JS_TS_JSX_QUERY = """
+(jsx_attribute (property_identifier) @jsx_attr (#eq? @jsx_attr "dangerouslySetInnerHTML"))
+"""
+
+_JS_SCOPE_NODE_TYPES: Set[str] = {
+    "program",
+    "function_declaration",
+    "function_expression",
+    "arrow_function",
+    "method_definition",
+    "generator_function_declaration",
+    "generator_function",
+}
+
+_TS_WRAPPER_TYPES: Set[str] = {
+    "parenthesized_expression",
+    "as_expression",
+    "type_assertion",
+    "non_null_expression",
+    "satisfies_expression",
+    "await_expression",
+}
+
+_TS_LOCK = threading.Lock()
+_TS_THREAD_LOCAL = threading.local()
+_TS_LOAD_ATTEMPTED = False
+_TS_RUNTIME: Optional[Dict[str, Any]] = None
+
+
+def _get_ts_runtime() -> Optional[Dict[str, Any]]:
+    """Lazily load Tree-sitter JS/TS grammars and compiled queries once per process."""
+    global _TS_LOAD_ATTEMPTED, _TS_RUNTIME
+    if _TS_LOAD_ATTEMPTED:
+        return _TS_RUNTIME
+
+    with _TS_LOCK:
+        if _TS_LOAD_ATTEMPTED:
+            return _TS_RUNTIME
+        _TS_LOAD_ATTEMPTED = True
+        try:
+            import tree_sitter  # type: ignore
+            import tree_sitter_javascript as tsjs  # type: ignore
+            import tree_sitter_typescript as tsts  # type: ignore
+
+            langs = {
+                "js": tree_sitter.Language(tsjs.language()),
+                "ts": tree_sitter.Language(tsts.language_typescript()),
+                "tsx": tree_sitter.Language(tsts.language_tsx()),
+            }
+            runtime: Dict[str, Any] = {
+                "parser_cls": tree_sitter.Parser,
+                "query_cursor_cls": tree_sitter.QueryCursor,
+                "grammars": {},
+            }
+            for key, lang in langs.items():
+                runtime["grammars"][key] = {
+                    "language": lang,
+                    "base_query": tree_sitter.Query(lang, _JS_TS_BASE_QUERY),
+                    "jsx_query": tree_sitter.Query(lang, _JS_TS_JSX_QUERY) if key in ("js", "tsx") else None,
+                }
+            _TS_RUNTIME = runtime
+        except Exception:
+            _TS_RUNTIME = None
+        return _TS_RUNTIME
+
+
+def _get_thread_local_parser(parser_cls: Any, language: Any) -> Any:
+    """Return a thread-local `tree_sitter.Parser` bound to `language` (TSParser is not thread-safe)."""
+    parsers = getattr(_TS_THREAD_LOCAL, "parsers", None)
+    if parsers is None:
+        parsers = {}
+        _TS_THREAD_LOCAL.parsers = parsers
+    cache_key = id(language)
+    parser = parsers.get(cache_key)
+    if parser is None:
+        parser = parser_cls(language)
+        parsers[cache_key] = parser
+    return parser
+
+
+def _node_text(node: Any, source_bytes: bytes) -> str:
+    return source_bytes[node.start_byte : node.end_byte].decode("utf-8", errors="replace")
+
+
+def _unwrap_ts_expr(node: Optional[Any]) -> Optional[Any]:
+    cur = node
+    while cur is not None and cur.type in _TS_WRAPPER_TYPES:
+        inner = cur.child_by_field_name("expression")
+        if inner is not None:
+            cur = inner
+            continue
+        named = [c for c in cur.named_children if c.type not in ("type_identifier", "predefined_type")]
+        if named:
+            cur = named[0]
+        else:
+            break
+    return cur
+
+
+def _ts_string_literal_value(node: Optional[Any], source_bytes: bytes) -> Optional[str]:
+    node = _unwrap_ts_expr(node)
+    if node is None:
+        return None
+    if node.type == "string":
+        raw = _node_text(node, source_bytes)
+        if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ("'", '"'):
+            return raw[1:-1]
+        return raw
+    if node.type == "template_string":
+        if any(c.type == "template_substitution" for c in node.named_children):
+            return None
+        raw = _node_text(node, source_bytes)
+        if len(raw) >= 2 and raw[0] == "`" and raw[-1] == "`":
+            return raw[1:-1]
+        return raw
+    return None
+
+
+def _enclosing_js_scope_id(node: Any) -> int:
+    cur = node.parent
+    while cur is not None:
+        if cur.type in _JS_SCOPE_NODE_TYPES:
+            return int(cur.id)
+        cur = cur.parent
+    return 0
+
+
+def _ts_inspect_string_expr(
+    node: Optional[Any],
+    source_bytes: bytes,
+    tainted_sql: Dict[str, bool],
+    const_strs: Dict[str, str],
+) -> Tuple[bool, bool, Optional[str]]:
+    """Inspect a JS/TS expression and return `(is_dynamic_str, has_sql_verb, const_str)`."""
+    node = _unwrap_ts_expr(node)
+    if node is None:
+        return False, False, None
+
+    lit = _ts_string_literal_value(node, source_bytes)
+    if lit is not None:
+        return False, bool(_SQL_VERB_RE.search(lit)), lit
+
+    if node.type == "identifier":
+        name = _node_text(node, source_bytes)
+        if name in tainted_sql:
+            return True, tainted_sql[name], None
+        if name in const_strs:
+            val = const_strs[name]
+            return False, bool(_SQL_VERB_RE.search(val)), val
+        return False, False, None
+
+    if node.type == "template_string":
+        has_sub = any(c.type == "template_substitution" for c in node.named_children)
+        if not has_sub:
+            raw = _node_text(node, source_bytes)[1:-1]
+            return False, bool(_SQL_VERB_RE.search(raw)), raw
+        parts: List[str] = []
+        sub_sql = False
+        for child in node.named_children:
+            if child.type == "string_fragment":
+                parts.append(_node_text(child, source_bytes))
+            elif child.type == "template_substitution":
+                parts.append(" x ")
+                for inner in child.named_children:
+                    _, c_sql, c_const = _ts_inspect_string_expr(inner, source_bytes, tainted_sql, const_strs)
+                    if c_sql:
+                        sub_sql = True
+                    if c_const:
+                        parts.append(c_const)
+        joined = "".join(parts)
+        return True, (sub_sql or bool(_SQL_VERB_RE.search(joined))), None
+
+    if node.type == "binary_expression":
+        op_node = node.child_by_field_name("operator")
+        if op_node is not None and _node_text(op_node, source_bytes) == "+":
+            left = node.child_by_field_name("left")
+            right = node.child_by_field_name("right")
+            l_dyn, l_sql, l_const = _ts_inspect_string_expr(left, source_bytes, tainted_sql, const_strs)
+            r_dyn, r_sql, r_const = _ts_inspect_string_expr(right, source_bytes, tainted_sql, const_strs)
+            if l_const is not None and r_const is not None:
+                combined = l_const + r_const
+                return False, bool(_SQL_VERB_RE.search(combined)), combined
+            is_stringy = l_dyn or r_dyn or l_const is not None or r_const is not None
+            if is_stringy:
+                frag = (l_const if l_const is not None else " x ") + (r_const if r_const is not None else " x ")
+                has_sql = l_sql or r_sql or bool(_SQL_VERB_RE.search(frag))
+                return True, has_sql, None
+        return False, False, None
+
+    if node.type == "call_expression":
+        fn = _unwrap_ts_expr(node.child_by_field_name("function"))
+        if fn is not None and fn.type == "member_expression":
+            prop = fn.child_by_field_name("property")
+            if prop is not None and _node_text(prop, source_bytes) == "concat":
+                obj = fn.child_by_field_name("object")
+                o_dyn, o_sql, o_const = _ts_inspect_string_expr(obj, source_bytes, tainted_sql, const_strs)
+                if o_dyn or o_const is not None:
+                    args_node = node.child_by_field_name("arguments")
+                    has_arg = bool(args_node and args_node.named_children)
+                    if has_arg:
+                        return True, o_sql, None
+
+    return False, False, None
+
+
+def _ts_call_args(call_node: Any) -> List[Any]:
+    args_node = call_node.child_by_field_name("arguments")
+    if args_node is None:
+        return []
+    return list(args_node.named_children)
+
+
+def _ts_is_require_module(node: Optional[Any], source_bytes: bytes, modules: Set[str]) -> bool:
+    node = _unwrap_ts_expr(node)
+    if node is None or node.type != "call_expression":
+        return False
+    fn = _unwrap_ts_expr(node.child_by_field_name("function"))
+    if fn is None or fn.type != "identifier" or _node_text(fn, source_bytes) != "require":
+        return False
+    args = _ts_call_args(node)
+    if not args:
+        return False
+    mod_name = _ts_string_literal_value(args[0], source_bytes)
+    return mod_name in modules
+
+
+def _ts_is_dynamic_cmd_arg(
+    node: Optional[Any],
+    source_bytes: bytes,
+    tainted_sql: Dict[str, bool],
+    const_strs: Dict[str, str],
+) -> bool:
+    node = _unwrap_ts_expr(node)
+    if node is None:
+        return False
+    if _ts_string_literal_value(node, source_bytes) is not None:
+        return False
+    if node.type == "identifier":
+        name = _node_text(node, source_bytes)
+        if name in const_strs and name not in tainted_sql:
+            return False
+        return True
+    return True
+
+
+def _select_js_grammar_key(file_path: str, file_lang: str) -> str:
+    ext = Path(file_path).suffix.lower()
+    if ext == ".tsx":
+        return "tsx"
+    if ext == ".ts" or file_lang == "typescript":
+        return "ts"
+    return "js"
+
+
+def _run_js_tree_sitter_parse(
+    grammar_entry: Dict[str, Any],
+    source_bytes: bytes,
+) -> Optional[Tuple[Any, List[Tuple[str, Any]]]]:
+    parser = _get_thread_local_parser(grammar_entry["parser_cls"], grammar_entry["language"])
+    base_query = grammar_entry["base_query"]
+    jsx_query = grammar_entry["jsx_query"]
+    query_cursor_cls = grammar_entry["query_cursor_cls"]
+
+    tree = parser.parse(source_bytes)
+    if tree.root_node.has_error:
+        return None
+
+    captured: List[Tuple[str, Any]] = []
+    seen_captures: Set[Tuple[str, int]] = set()
+    for query in (base_query, jsx_query):
+        if query is None:
+            continue
+        cursor = query_cursor_cls(query)
+        raw_caps = cursor.captures(tree.root_node)
+        for cap_name, nodes in raw_caps.items():
+            for node in nodes:
+                sig = (cap_name, int(node.id))
+                if sig not in seen_captures:
+                    seen_captures.add(sig)
+                    captured.append((cap_name, node))
+
+    captured.sort(key=lambda item: (item[1].start_point.row, item[1].start_point.column, item[0]))
+    return tree, captured
+
+
+def _scan_js_ast(
+    raw_code: str,
+    file_path: str,
+    lines: List[str],
+    file_lang: str,
+) -> Optional[List[Stage1Finding]]:
+    """Parse JS/JSX/TS/TSX with Tree-sitter and run AST sink/XSS/SQLi/Crypto checks."""
+    runtime = _get_ts_runtime()
+    if runtime is None:
+        return None
+
+    source_bytes = raw_code.encode("utf-8", errors="replace")
+    grammar_key = _select_js_grammar_key(file_path, file_lang)
+    grammar_bundle = runtime["grammars"].get(grammar_key)
+    if grammar_bundle is None:
+        return None
+
+    bundle_with_cursor = {
+        **grammar_bundle,
+        "parser_cls": runtime["parser_cls"],
+        "query_cursor_cls": runtime["query_cursor_cls"],
+    }
+    parsed = _run_js_tree_sitter_parse(bundle_with_cursor, source_bytes)
+    if parsed is None and file_lang == "unknown" and grammar_key == "js":
+        # Inline snippets may be TS or TSX; try TSX grammar if JS parse had errors.
+        tsx_bundle = runtime["grammars"].get("tsx")
+        if tsx_bundle is not None:
+            parsed = _run_js_tree_sitter_parse(
+                {
+                    **tsx_bundle,
+                    "parser_cls": runtime["parser_cls"],
+                    "query_cursor_cls": runtime["query_cursor_cls"],
+                },
+                source_bytes,
+            )
+    if parsed is None:
+        return None
+
+    _, captured = parsed
+    cp_namespaces: Set[str] = {"child_process"}
+    cp_exec_funcs: Set[str] = set()
+    crypto_namespaces: Set[str] = {"crypto"}
+    crypto_create_hash_funcs: Set[str] = set()
+
+    tainted_by_scope: Dict[int, Dict[str, bool]] = {}
+    consts_by_scope: Dict[int, Dict[str, str]] = {}
+
+    findings: List[Stage1Finding] = []
+    seen_hits: Set[Tuple[str, int]] = set()
+
+    def _emit_js(rule_id: str, node: Any) -> None:
+        line_num = int(node.start_point.row) + 1
+        key = (rule_id, line_num)
+        if key in seen_hits:
+            return
+        rule = RULE_BY_ID.get(rule_id)
+        if rule is None:
+            return
+        seen_hits.add(key)
+        findings.append(_build_finding(rule, file_path, line_num, lines, engine="ast"))
+
+    def _scope_dicts(node: Any) -> Tuple[Dict[str, bool], Dict[str, str]]:
+        sid = _enclosing_js_scope_id(node)
+        return tainted_by_scope.setdefault(sid, {}), consts_by_scope.setdefault(sid, {})
+
+    def _update_var(var_name: str, val_node: Optional[Any], scope_node: Any) -> None:
+        tainted, consts = _scope_dicts(scope_node)
+        is_dyn, has_sql, const_val = _ts_inspect_string_expr(val_node, source_bytes, tainted, consts)
+        if is_dyn:
+            tainted[var_name] = has_sql
+            consts.pop(var_name, None)
+        elif const_val is not None:
+            consts[var_name] = const_val
+            tainted.pop(var_name, None)
+        else:
+            tainted.pop(var_name, None)
+            consts.pop(var_name, None)
+
+    for cap_name, node in captured:
+        if cap_name == "import_stmt":
+            src_node = node.child_by_field_name("source")
+            mod = _ts_string_literal_value(src_node, source_bytes)
+            if mod in {"child_process", "node:child_process", "crypto", "node:crypto"}:
+                is_cp = mod.endswith("child_process")
+                clause = next((c for c in node.named_children if c.type == "import_clause"), None)
+                if clause is not None:
+                    for ch in clause.named_children:
+                        if ch.type == "identifier":
+                            (cp_namespaces if is_cp else crypto_namespaces).add(_node_text(ch, source_bytes))
+                        elif ch.type == "namespace_import":
+                            ident = next((x for x in ch.named_children if x.type == "identifier"), None)
+                            if ident is not None:
+                                (cp_namespaces if is_cp else crypto_namespaces).add(_node_text(ident, source_bytes))
+                        elif ch.type == "named_imports":
+                            for spec in ch.named_children:
+                                if spec.type != "import_specifier":
+                                    continue
+                                orig_node = spec.child_by_field_name("name")
+                                alias_node = spec.child_by_field_name("alias")
+                                if orig_node is None:
+                                    continue
+                                orig = _node_text(orig_node, source_bytes)
+                                bound = _node_text(alias_node, source_bytes) if alias_node else orig
+                                if is_cp and orig in {"exec", "execSync"}:
+                                    cp_exec_funcs.add(bound)
+                                elif (not is_cp) and orig == "createHash":
+                                    crypto_create_hash_funcs.add(bound)
+
+        elif cap_name == "var_decl":
+            name_node = node.child_by_field_name("name")
+            val_node = _unwrap_ts_expr(node.child_by_field_name("value"))
+            if name_node is not None and val_node is not None:
+                if _ts_is_require_module(val_node, source_bytes, {"child_process", "node:child_process"}):
+                    if name_node.type == "identifier":
+                        cp_namespaces.add(_node_text(name_node, source_bytes))
+                    elif name_node.type == "object_pattern":
+                        for item in name_node.named_children:
+                            if item.type == "shorthand_property_identifier_pattern":
+                                n = _node_text(item, source_bytes)
+                                if n in {"exec", "execSync"}:
+                                    cp_exec_funcs.add(n)
+                            elif item.type == "pair_pattern":
+                                k = item.child_by_field_name("key")
+                                v = item.child_by_field_name("value")
+                                if k is not None and v is not None and v.type == "identifier":
+                                    if _node_text(k, source_bytes) in {"exec", "execSync"}:
+                                        cp_exec_funcs.add(_node_text(v, source_bytes))
+                    continue
+                if _ts_is_require_module(val_node, source_bytes, {"crypto", "node:crypto"}):
+                    if name_node.type == "identifier":
+                        crypto_namespaces.add(_node_text(name_node, source_bytes))
+                    elif name_node.type == "object_pattern":
+                        for item in name_node.named_children:
+                            if item.type == "shorthand_property_identifier_pattern" and _node_text(item, source_bytes) == "createHash":
+                                crypto_create_hash_funcs.add("createHash")
+                            elif item.type == "pair_pattern":
+                                k = item.child_by_field_name("key")
+                                v = item.child_by_field_name("value")
+                                if k is not None and v is not None and v.type == "identifier" and _node_text(k, source_bytes) == "createHash":
+                                    crypto_create_hash_funcs.add(_node_text(v, source_bytes))
+                    continue
+                if val_node.type == "member_expression":
+                    obj = val_node.child_by_field_name("object")
+                    prop = val_node.child_by_field_name("property")
+                    if name_node.type == "identifier" and prop is not None:
+                        prop_name = _node_text(prop, source_bytes)
+                        if _ts_is_require_module(obj, source_bytes, {"child_process", "node:child_process"}) and prop_name in {"exec", "execSync"}:
+                            cp_exec_funcs.add(_node_text(name_node, source_bytes))
+                        elif _ts_is_require_module(obj, source_bytes, {"crypto", "node:crypto"}) and prop_name == "createHash":
+                            crypto_create_hash_funcs.add(_node_text(name_node, source_bytes))
+
+            if name_node is not None and name_node.type == "identifier":
+                _update_var(_node_text(name_node, source_bytes), val_node, node)
+
+        elif cap_name == "assign_expr":
+            left = _unwrap_ts_expr(node.child_by_field_name("left"))
+            right = node.child_by_field_name("right")
+            if left is not None and left.type == "member_expression":
+                prop = left.child_by_field_name("property")
+                if prop is not None and _node_text(prop, source_bytes) in {"innerHTML", "outerHTML"}:
+                    _emit_js("SEC-XSS-DOM", node)
+            elif left is not None and left.type == "identifier":
+                _update_var(_node_text(left, source_bytes), right, node)
+
+        elif cap_name == "aug_assign":
+            op_node = node.child_by_field_name("operator")
+            left = _unwrap_ts_expr(node.child_by_field_name("left"))
+            right = node.child_by_field_name("right")
+            if op_node is not None and _node_text(op_node, source_bytes) == "+=" and left is not None and left.type == "identifier":
+                var_name = _node_text(left, source_bytes)
+                tainted, consts = _scope_dicts(node)
+                l_dyn, l_sql, l_const = _ts_inspect_string_expr(left, source_bytes, tainted, consts)
+                r_dyn, r_sql, r_const = _ts_inspect_string_expr(right, source_bytes, tainted, consts)
+                if l_const is not None and r_const is not None:
+                    consts[var_name] = l_const + r_const
+                    tainted.pop(var_name, None)
+                elif l_dyn or r_dyn or l_const is not None or r_const is not None:
+                    frag = (l_const if l_const is not None else " x ") + (r_const if r_const is not None else " x ")
+                    tainted[var_name] = l_sql or r_sql or bool(_SQL_VERB_RE.search(frag))
+                    consts.pop(var_name, None)
+
+        elif cap_name == "jsx_attr":
+            _emit_js("SEC-XSS-DOM", node)
+
+        elif cap_name == "new_expr":
+            ctor = _unwrap_ts_expr(node.child_by_field_name("constructor"))
+            if ctor is not None and ctor.type == "identifier" and _node_text(ctor, source_bytes) == "Function":
+                _emit_js("SEC-RCE-EVAL", node)
+
+        elif cap_name == "call_expr":
+            fn = _unwrap_ts_expr(node.child_by_field_name("function"))
+            if fn is None:
+                continue
+            args = _ts_call_args(node)
+            arg0 = _unwrap_ts_expr(args[0]) if args else None
+            tainted, consts = _scope_dicts(node)
+
+            if fn.type == "identifier":
+                fn_name = _node_text(fn, source_bytes)
+                if fn_name == "eval":
+                    _emit_js("SEC-RCE-EVAL", node)
+                elif fn_name in {"setTimeout", "setInterval"} and arg0 is not None:
+                    a_dyn, _, a_const = _ts_inspect_string_expr(arg0, source_bytes, tainted, consts)
+                    if a_dyn or a_const is not None:
+                        _emit_js("SEC-RCE-EVAL", node)
+                elif fn_name in cp_exec_funcs and arg0 is not None:
+                    if _ts_is_dynamic_cmd_arg(arg0, source_bytes, tainted, consts):
+                        _emit_js("SEC-CMD-INJECT", node)
+                elif fn_name in crypto_create_hash_funcs and arg0 is not None:
+                    algo = _ts_string_literal_value(arg0, source_bytes)
+                    if algo is not None and algo.lower() in {"md5", "sha1"}:
+                        _emit_js("SEC-CRYPTO-WEAK", node)
+
+            elif fn.type == "member_expression":
+                obj = _unwrap_ts_expr(fn.child_by_field_name("object"))
+                prop = fn.child_by_field_name("property")
+                if obj is None or prop is None:
+                    continue
+                prop_name = _node_text(prop, source_bytes)
+                obj_name = _node_text(obj, source_bytes) if obj.type == "identifier" else ""
+
+                # SEC-RCE-EVAL: window.setTimeout("...", ...) / globalThis.setInterval("...", ...)
+                if obj_name in {"window", "globalThis", "self"} and prop_name in {"setTimeout", "setInterval"} and arg0 is not None:
+                    a_dyn, _, a_const = _ts_inspect_string_expr(arg0, source_bytes, tainted, consts)
+                    if a_dyn or a_const is not None:
+                        _emit_js("SEC-RCE-EVAL", node)
+
+                # SEC-XSS-DOM: document.write(...) / document.writeln(...)
+                if obj_name == "document" and prop_name in {"write", "writeln"}:
+                    _emit_js("SEC-XSS-DOM", node)
+
+                # SEC-CMD-INJECT: child_process.exec(...) / cp.execSync(...) / require("child_process").exec(...)
+                if prop_name in {"exec", "execSync"} and (
+                    obj_name in cp_namespaces
+                    or _ts_is_require_module(obj, source_bytes, {"child_process", "node:child_process"})
+                ):
+                    if arg0 is not None and _ts_is_dynamic_cmd_arg(arg0, source_bytes, tainted, consts):
+                        _emit_js("SEC-CMD-INJECT", node)
+
+                # SEC-CRYPTO-WEAK: crypto.createHash("md5" | "sha1")
+                if prop_name == "createHash" and (
+                    obj_name in crypto_namespaces
+                    or _ts_is_require_module(obj, source_bytes, {"crypto", "node:crypto"})
+                ):
+                    algo = _ts_string_literal_value(arg0, source_bytes)
+                    if algo is not None and algo.lower() in {"md5", "sha1"}:
+                        _emit_js("SEC-CRYPTO-WEAK", node)
+
+                # SEC-SQLI-01: .query(...) / .execute(...) / .raw(...)
+                if prop_name in {"query", "execute", "raw"} and arg0 is not None:
+                    is_dyn, has_sql, _ = _ts_inspect_string_expr(arg0, source_bytes, tainted, consts)
+                    if is_dyn and has_sql:
+                        _emit_js("SEC-SQLI-01", node)
+
+    return findings
+
+
 def _detect_file_language(file_path: str) -> str:
     """Identify language from file extension for rule scoping."""
     ext = Path(file_path).suffix.lower()
     mapping = {
-        ".py": "python", ".js": "javascript", ".jsx": "javascript", ".ts": "typescript", ".tsx": "typescript",
-        ".mjs": "javascript", ".dart": "dart", ".java": "java", ".kt": "kotlin", ".kts": "kotlin",
+        ".py": "python", ".pyi": "python", ".js": "javascript", ".jsx": "javascript", ".ts": "typescript", ".tsx": "typescript",
+        ".mjs": "javascript", ".cjs": "javascript", ".dart": "dart", ".java": "java", ".kt": "kotlin", ".kts": "kotlin",
         ".cs": "csharp", ".c": "c", ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".h": "c", ".hpp": "cpp",
         ".rs": "rust", ".go": "go", ".rb": "ruby", ".php": "php", ".swift": "swift", ".scala": "scala",
         ".sql": "sql", ".html": "html", ".properties": "properties", ".env": "env",
@@ -929,10 +1890,41 @@ def _detect_file_language(file_path: str) -> str:
 
 
 def scan_code_string(raw_code: str, file_path: str = "inline_code") -> List[Stage1Finding]:
-    """Scan a code string line by line and return structured Stage1Findings."""
+    """Scan code using a hybrid Python AST + Tree-sitter JS/TS AST + polyglot Regex strategy."""
     findings: List[Stage1Finding] = []
+    seen_keys: Set[Tuple[str, int]] = set()
     lines = raw_code.split("\n")
     file_lang = _detect_file_language(file_path)
+    ast_handled_rules: Set[str] = set()
+    syntax_fallback_rules: Set[str] = set()
+
+    if file_lang in ("python", "unknown"):
+        ast_hits = _scan_python_ast(raw_code, file_path, lines)
+        if ast_hits is not None:
+            for finding in ast_hits:
+                key = (finding.rule_id, finding.line)
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    findings.append(finding)
+            if file_lang == "python":
+                # Bypass regex equivalents only for explicit .py/.pyi files where AST succeeded;
+                # inline_code ("unknown") preserves polyglot regex checks and deduplicates by (rule_id, line).
+                ast_handled_rules = AST_UPGRADED_PYTHON_RULES
+        elif file_lang == "python":
+            syntax_fallback_rules = AST_UPGRADED_PYTHON_RULES
+
+    if file_lang in ("javascript", "typescript", "unknown"):
+        js_hits = _scan_js_ast(raw_code, file_path, lines, file_lang=file_lang)
+        if js_hits is not None:
+            for finding in js_hits:
+                key = (finding.rule_id, finding.line)
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    findings.append(finding)
+            if file_lang in ("javascript", "typescript"):
+                ast_handled_rules = AST_UPGRADED_JS_RULES
+        elif file_lang in ("javascript", "typescript"):
+            syntax_fallback_rules = AST_UPGRADED_JS_RULES
 
     for idx, line_text in enumerate(lines):
         line_num = idx + 1
@@ -945,36 +1937,27 @@ def scan_code_string(raw_code: str, file_path: str = "inline_code") -> List[Stag
             continue
 
         for rule in RULES:
+            if rule.rule_id in ast_handled_rules:
+                continue
             # Language scope filter
             if file_lang != "unknown" and "polyglot" not in rule.supported_languages and file_lang not in rule.supported_languages:
                 continue
             try:
                 if rule.test_fn(line_text, raw_code, idx, lines):
-                    # Deduplicate line + rule_id
-                    already = any(f.line == line_num and f.rule_id == rule.rule_id for f in findings)
-                    if not already:
-                        fid = f"{rule.rule_id}-{Path(file_path).name}-{line_num}-{uuid.uuid4().hex[:6]}"
-                        findings.append(
-                            Stage1Finding(
-                                finding_id=fid,
-                                file_path=file_path,
-                                line=line_num,
-                                rule_id=rule.rule_id,
-                                category=rule.category,
-                                title=rule.title,
-                                severity=rule.severity,
-                                cwe=rule.cwe,
-                                owasp=rule.owasp,
-                                compliance_control=rule.compliance_control,
-                                exploit=rule.exploit,
-                                snippet=trimmed,
-                                bad_code=rule.bad_code,
-                                good_code=rule.good_code,
-                            )
+                    key = (rule.rule_id, line_num)
+                    if key not in seen_keys:
+                        seen_keys.add(key)
+                        engine_kind: Literal["ast", "regex", "regex_fallback"] = (
+                            "regex_fallback"
+                            if rule.rule_id in syntax_fallback_rules
+                            else "regex"
                         )
+                        findings.append(_build_finding(rule, file_path, line_num, lines, engine=engine_kind))
             except Exception:
                 continue
 
+    rule_order = {r.rule_id: idx for idx, r in enumerate(RULES)}
+    findings.sort(key=lambda f: (f.line, rule_order.get(f.rule_id, len(RULES))))
     return findings
 
 
@@ -998,7 +1981,7 @@ def scan_directory(dir_path: Path, extensions: Optional[List[str]] = None) -> Li
 
     if extensions is None:
         extensions = [
-            ".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".dart",
+            ".py", ".pyi", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".dart",
             ".java", ".kt", ".kts", ".cs", ".c", ".cpp", ".cc", ".cxx", ".h", ".hpp",
             ".rs", ".go", ".rb", ".php", ".swift", ".scala",
             ".sql", ".html", ".htm", ".css", ".yaml", ".yml", ".json", ".properties",

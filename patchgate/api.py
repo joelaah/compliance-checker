@@ -34,6 +34,13 @@ from patchgate.worktree import _rmtree_windows_safe
 DEFAULT_CORS_ORIGINS: list[str] = [
     "https://joelaah.github.io",
     "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
@@ -99,6 +106,7 @@ class RunStatusResponse(BaseModel):
     run_id: str
     finding_id: str
     status: Literal["running", "awaiting_hitl", "published", "escalated"]
+    engine: Literal["ast", "regex", "regex_fallback"] = "regex"
     review_bundle: Optional[ReviewBundle] = None
     pr_result: Optional[dict[str, Any]] = None
     escalation_reason: Optional[str] = None
@@ -112,6 +120,7 @@ class DemoStartResponse(BaseModel):
     finding_id: str
     scenario: Literal["sqli", "yaml", "logic_bug"]
     status: Literal["running", "awaiting_hitl", "published", "escalated"]
+    engine: Literal["ast", "regex", "regex_fallback"] = "regex"
     fallback_tier: str = ""
     tokens_used: int = 0
     review_bundle: Optional[ReviewBundle] = None
@@ -156,10 +165,13 @@ def _to_response(state: dict[str, Any]) -> RunStatusResponse:
     bundle_data = state.get("review_bundle")
     bundle = ReviewBundle.model_validate(bundle_data) if isinstance(bundle_data, dict) else None
     esc = state.get("escalation_reason")
+    raw_engine = str((state.get("finding_payload") or {}).get("engine") or (bundle.engine if bundle else "regex"))
+    engine_val = raw_engine if raw_engine in {"ast", "regex", "regex_fallback"} else "regex"
     return RunStatusResponse(
         run_id=state["run_id"],
         finding_id=state.get("finding_id", ""),
         status=state["status"],
+        engine=engine_val,  # type: ignore[arg-type]
         review_bundle=bundle,
         pr_result=state.get("pr_result"),
         escalation_reason=redact_sensitive_text(str(esc)) if esc else None,
@@ -329,6 +341,7 @@ def start_public_demo(
             finding_id=finding_input.finding_id,
             scenario=payload.scenario,
             status=state["status"],
+            engine=finding_input.engine,
             fallback_tier=str(bundle.token_ledger.get("tier_used", "")),
             tokens_used=int(bundle.token_ledger.get("tokens_used", 0)),
             review_bundle=bundle,

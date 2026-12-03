@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-diff-palette="semantic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComplianceShield &amp; PatchGate | Sentinel Blueprint Workbench</title>
+    <meta
+      name="description"
+      content="Polyglot deterministic SAST, hybrid Corrective RAG policy verification, and PatchGate bounded LangGraph remediation behind an HMAC Human-in-the-Loop gate."
+    />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var savedTheme = localStorage.getItem('cs_theme') || 'dark';
+          var resolved =
+            savedTheme === 'system'
+              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+              : savedTheme;
+          root.setAttribute('data-theme', resolved === 'light' ? 'light' : 'dark');
+          root.setAttribute('data-theme-pref', savedTheme);
+          var diffPal = localStorage.getItem('cs_diff_palette') || 'semantic';
+          root.setAttribute('data-diff-palette', diffPal === 'cvd-safe' ? 'cvd-safe' : 'semantic');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

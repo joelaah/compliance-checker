@@ -49,6 +49,7 @@ def _get_mcp_server():
                 "category": f.category,
                 "cwe": f.cwe,
                 "owasp": f.owasp,
+                "engine": f.engine,
                 "snippet": f.snippet,
                 "recommended_fix": f.good_code,
                 "citations": [{"policy": c.policy_title, "section": c.section_or_article, "risk": c.legal_risk} for c in citations],
