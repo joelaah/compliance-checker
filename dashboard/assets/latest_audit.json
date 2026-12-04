@@ -1,8 +1,8 @@
 {
-  "audit_id": "audit-20261203082433-cca806",
-  "timestamp": "2026-12-03T08:24:33.298033+00:00",
+  "audit_id": "audit-20261204184232-82d738",
+  "timestamp": "2026-12-04T18:42:32.977365+00:00",
   "repo_name": "joelaah/compliance-checker",
-  "commit_sha": "8642536b8c95b4dad07a12a72e71672b3a82b582",
+  "commit_sha": "62e244bf028bdc6a398aa499505d9705317c9006",
   "branch": "refs/heads/main",
   "scan_summary": "Cortex-Compliance scan identified 24 potential issue(s). 24 confirmed violation(s), 0 mitigated externally, 0 false positive(s). Compliance Health Score: 0/100.",
   "health_score": 0,
@@ -21,7 +21,7 @@
   "findings": [
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-79fae2",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-4c6e14",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 8,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -38,7 +38,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-79fae2",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-4c6e14",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -80,7 +80,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-8740a4",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-140a1b",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 9,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -97,7 +97,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-8740a4",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-140a1b",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -139,7 +139,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-c6b64f",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-7ad0f2",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 10,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -156,7 +156,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-c6b64f",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-7ad0f2",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -198,7 +198,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-42391a",
+        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-1acb31",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 233,
         "rule_id": "SEC-PRIV-SESSION-REPLAY",
@@ -215,7 +215,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-42391a",
+        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-1acb31",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-08. Exploit: Session capture violates state wiretap laws (PA, FL, CA CIPA: $1,000\u2013$5,000 per visitor).",
@@ -257,7 +257,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-b00837",
+        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-42f254",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 236,
         "rule_id": "SEC-SECRET-AWS",
@@ -274,7 +274,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-b00837",
+        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-42f254",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Automated crawlers scan public repositories. Leaked AWS keys grant unauthorized cloud infrastructure access.",
@@ -316,7 +316,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-3ef529",
+        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-a0c366",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 239,
         "rule_id": "SEC-SECRET-DB",
@@ -333,7 +333,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-3ef529",
+        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-a0c366",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-02. Exploit: Exposure of database connection credentials allows external attackers to dump production tables directly.",
@@ -375,7 +375,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-5de0a4",
+        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-245745",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 241,
         "rule_id": "SEC-SUPABASE-SERVICE-KEY",
@@ -392,7 +392,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-5de0a4",
+        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-245745",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Service role keys bypass all Supabase Row Level Security (RLS) rules, granting full unrestricted DB access.",
@@ -434,7 +434,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-1f9323",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-28a431",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 242,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -451,7 +451,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-1f9323",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-28a431",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -493,7 +493,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-9c5718",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-aaabd3",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/pr_publisher.py",
         "line": 58,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -510,7 +510,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-9c5718",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-aaabd3",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -552,7 +552,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-d1f6ba",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-3a51ad",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 179,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -569,7 +569,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-d1f6ba",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-3a51ad",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -611,7 +611,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-d855a4",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-82dcac",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 202,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -628,7 +628,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-d855a4",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-82dcac",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -670,7 +670,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-eefa3d",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-952a62",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/graph.py",
         "line": 270,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -687,7 +687,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-eefa3d",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-952a62",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -729,7 +729,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-3e6e95",
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-d49263",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -746,7 +746,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-3e6e95",
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-d49263",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -788,7 +788,7 @@
     },
     {
       "stage1": {
-        "finding_id": "PY-YAML-LOAD-cfg.py-4-10ae9a",
+        "finding_id": "PY-YAML-LOAD-cfg.py-4-96ad44",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py",
         "line": 4,
         "rule_id": "PY-YAML-LOAD",
@@ -805,7 +805,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "PY-YAML-LOAD-cfg.py-4-10ae9a",
+        "finding_id": "PY-YAML-LOAD-cfg.py-4-96ad44",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Unsafe PyYAML loaders can instantiate arbitrary Python objects via !!python/object tags, leading to Remote Code Execution.",
@@ -847,7 +847,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-d87c05",
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-e84e79",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -864,7 +864,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-d87c05",
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-e84e79",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -906,7 +906,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-db.py-4-74f311",
+        "finding_id": "SEC-SQLI-01-db.py-4-606580",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -923,7 +923,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-db.py-4-74f311",
+        "finding_id": "SEC-SQLI-01-db.py-4-606580",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
@@ -965,7 +965,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CMD-INJECT-runner.py-5-f91f64",
+        "finding_id": "SEC-CMD-INJECT-runner.py-5-685994",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_04_subprocess_shell_true/src/runner.py",
         "line": 5,
         "rule_id": "SEC-CMD-INJECT",
@@ -982,7 +982,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-CMD-INJECT-runner.py-5-f91f64",
+        "finding_id": "SEC-CMD-INJECT-runner.py-5-685994",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers append command separators (; or |) to execute arbitrary host commands.",
@@ -1024,7 +1024,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-168c81",
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-20ce6a",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
         "line": 4,
         "rule_id": "SEC-CRYPTO-WEAK",
@@ -1041,7 +1041,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-168c81",
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-20ce6a",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
@@ -1083,7 +1083,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-ee849b",
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-d124df",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
         "line": 4,
         "rule_id": "SEC-RCE-EVAL",
@@ -1100,7 +1100,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-ee849b",
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-d124df",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
@@ -1142,7 +1142,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-880a09",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-07cda4",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-JWT",
@@ -1159,7 +1159,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-880a09",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-07cda4",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: Allows attackers to forge administrative tokens with arbitrary claims and impersonate users.",
@@ -1201,7 +1201,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-186e18",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-78e70a",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -1218,7 +1218,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-186e18",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-78e70a",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -1260,7 +1260,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-54bd70",
+        "finding_id": "SEC-SQLI-01-sessions.py-4-f51749",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -1277,7 +1277,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-54bd70",
+        "finding_id": "SEC-SQLI-01-sessions.py-4-f51749",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
@@ -1319,7 +1319,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-8e5c17",
+        "finding_id": "SEC-XSS-DOM-render.py-7-3a890f",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
         "line": 7,
         "rule_id": "SEC-XSS-DOM",
@@ -1336,7 +1336,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-8e5c17",
+        "finding_id": "SEC-XSS-DOM-render.py-7-3a890f",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers can inject malicious script tags that hijack sessions or steal cookies.",
@@ -1378,7 +1378,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-2c2780",
+        "finding_id": "SEC-SQLI-01-repo.py-4-777833",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
         "line": 4,
         "rule_id": "SEC-SQLI-01",
@@ -1395,7 +1395,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-2c2780",
+        "finding_id": "SEC-SQLI-01-repo.py-4-777833",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
