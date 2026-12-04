@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hmac
+import inspect
 import os
 import tempfile
 import threading
@@ -426,10 +427,21 @@ def create_app(
     demo_rate_window_s: float = 60.0,
 ) -> FastAPI:
     """Create a production-safe FastAPI app hosting PatchGate's HITL & demo routes."""
+    # Disable FastAPI >=0.142 native OpenTelemetry hooks so an incompatible
+    # opentelemetry-api._logs.get_logger signature cannot break ASGI requests.
+    fastapi_kwargs: dict[str, Any] = {}
+    if "telemetry" in inspect.signature(FastAPI.__init__).parameters:
+        fastapi_kwargs["telemetry"] = {
+            "tracing": False,
+            "metrics": False,
+            "logs": False,
+            "auto_configure": False,
+        }
     app = FastAPI(
         title="ComplianceShield PatchGate API",
         version="0.1.0",
         description="Bounded LangGraph remediation agent behind a mandatory HITL PR interrupt.",
+        **fastapi_kwargs,
     )
     db_path = Path(checkpoint_db) if checkpoint_db else default_checkpoint_db_path()
     app.state.checkpoint_db = db_path

@@ -370,3 +370,25 @@ def test_render_yaml_parses_cleanly_with_no_hardcoded_secrets():
     for secret_key in ("GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "COHERE_API_KEY"):
         assert env_map[secret_key].get("sync") is False
         assert "value" not in env_map[secret_key]
+
+
+def test_native_telemetry_disabled_avoids_otel_get_logger_mismatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Ensure FastAPI native OTel never breaks requests when opentelemetry._logs.get_logger changes."""
+    from opentelemetry import _logs
+
+    def strict_get_logger(name: str):
+        raise AssertionError(f"Unexpected _logs.get_logger call for {name}")
+
+    monkeypatch.setattr(_logs, "get_logger", strict_get_logger)
+    monkeypatch.setattr(_logs, "get_logger_provider", lambda: object())
+
+    app = create_app(checkpoint_db=tmp_path / "otel_guard.sqlite")
+    if hasattr(app, "_native_telemetry"):
+        assert app._native_telemetry.enabled() is False
+
+    client = TestClient(app)
+    assert client.get("/health").status_code == 200
+    assert client.get("/").status_code == 200
+
