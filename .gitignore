@@ -40,3 +40,6 @@ evals/results/
 *.sqlite*
 .patchgate_checkpoints.sqlite*
 
+
+# Local LanceDB vector store
+.lancedb/
