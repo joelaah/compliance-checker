@@ -5,7 +5,7 @@ description = "Polyglot, Self-Healing Agentic RAG Compliance Engine"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
-    { name = "Cortex-Compliance Team", email = "security@cortexcompliance.dev" }
+    { name = "Joel Lalruatkima", email = "joelapachuau64@gmail.com" }
 ]
 license = { text = "MIT" }
 dependencies = [

@@ -55,6 +55,14 @@ ComplianceShield SAST Finding (Stage 1 / Corrective RAG)
 └──────────────────────────────────────────────────────────┘
 ```
 
+### Web & UI Surfaces
+
+| Directory / Files | Stack | Deployment / Role |
+| :--- | :--- | :--- |
+| `web/` | React 19, Vite, TypeScript, Tailwind CSS | Primary interactive landing page and PatchGate recruiter showcase deployed to GitHub Pages via `.github/workflows/deploy.yml`. |
+| `dashboard/` | Flutter Web (WASM) | Compliance posture Command Center built and deployed via `.github/workflows/deploy-flutter-ui.yml`. |
+| `index.html`, `app.js`, `styles.css`, `USER_GUIDE.md` | Standalone HTML / ES6 JS | Legacy zero-build static rule browser & country-matrix calculator (verified by root `check_ids.js`, `test_catalog.js`, and `verify_engine.js`). |
+
 ---
 
 ## Core Subsystems
@@ -165,16 +173,16 @@ Deploy the FastAPI HITL service directly from [render.yaml](render.yaml) on Rend
 
 ## Testing & Golden Evaluation Harness
 
-The repository ships with 90 deterministic automated tests (0 live network dependencies) plus a 20-case golden benchmark suite (`evals/golden_cases.jsonl` across single-hunk SAST, multi-caller SAST, and bug-regression fixtures):
+The repository ships with **118** deterministic offline automated tests (0 live network dependencies) plus a 20-case golden benchmark suite (`evals/golden_cases.jsonl` across single-hunk SAST, multi-caller SAST, and bug-regression fixtures):
 
 ```bash
-# 1. Run all 90 offline unit, SAST, trajectory, and PR publisher tests
+# 1. Run all 118 offline unit, SAST, trajectory, and PR publisher tests
 .venv\Scripts\python.exe -m pytest -m "not live_eval" -v
 
-# 2. Run the 43 adversarial Deterministic Wall & sandbox isolation tests
+# 2. Run the Deterministic Wall & sandbox isolation tests
 .venv\Scripts\python.exe -m pytest tests/unit/test_wall.py -v
 
-# 3. Run the 14 LangGraph trajectory, cycle-breaker, and SQLite process-restart tests
+# 3. Run the LangGraph trajectory, cycle-breaker, and SQLite process-restart tests
 .venv\Scripts\python.exe -m pytest tests/eval/test_trajectories.py -v
 
 # 4. Run the 20-case live LLM evaluation gate (requires provider API keys in .env)
@@ -211,6 +219,6 @@ compliance-checker/
 │   └── demo.py                  # Self-contained end-to-end HITL demo CLI
 ├── evals/                       # 20 pinned Python benchmark fixtures & golden_cases.jsonl
 ├── dashboard/                   # Flutter Web WASM compliance dashboard
-├── tests/                       # 90 deterministic tests + live_eval gate
+├── tests/                       # 118 deterministic offline tests + live_eval gate
 └── .github/workflows/           # CI workflows (cortex-compliance.yml & patchgate-ci.yml)
 ```

@@ -1,6 +1,7 @@
 const fs = require('fs');
-const appJs = fs.readFileSync('D:/compliance-checker/app.js', 'utf8');
-const html = fs.readFileSync('D:/compliance-checker/index.html', 'utf8');
+const path = require('path');
+const appJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
 // Check all button/input IDs in HTML to see if they are referenced in app.js
 const idRegex = /id=["']([a-zA-Z0-9_-]+)["']/g;

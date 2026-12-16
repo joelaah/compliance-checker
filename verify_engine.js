@@ -3,7 +3,8 @@ const fs = require('fs');
 const assert = require('assert');
 
 // Load app.js by extracting variables or simulating DOM
-const appJsContent = fs.readFileSync('D:/compliance-checker/app.js', 'utf8');
+const path = require('path');
+const appJsContent = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 
 // Create sandbox to execute data structures from app.js
 const sandbox = {
