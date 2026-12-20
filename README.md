@@ -163,8 +163,8 @@ uvicorn patchgate.api:create_app --factory --reload
 
 Deploy the FastAPI HITL service directly from [render.yaml](render.yaml) on Render's Free Web Service tier:
 
-- **Live Base URL:** `https://compliance-shield-patchgate.onrender.com` *(replace with your Render service URL once deployed)*
-- **Interactive Swagger UI:** `<RENDER_URL>/docs`
+- **Status / Deployment:** Ready to deploy via [render.yaml](render.yaml) (no public Render instance is currently live; run locally with `uvicorn patchgate.api:app --reload` or deploy to Render to expose `/docs`).
+- **Interactive Swagger UI:** `<YOUR_RENDER_OR_LOCAL_URL>/docs`
 - **Quick Recruiter Walkthrough via `/docs`:**
   1. Call `POST /patchgate/demo/start` with `{"scenario": "sqli"}` (SAST vulnerability) or `{"scenario": "logic_bug"}` (off-by-one pagination bug with **no** Tier 3 deterministic template) — executes the 10-node LangGraph workflow (running live Tier 1 → Tier 2 → Tier 3 LLM synthesis when keys are configured on Render) up to `hitl_approval_gate` (`status: "awaiting_hitl"`), returning `fallback_tier`, `tokens_used`, unified diff, and verification receipt.
   2. Copy the returned `run_id` and call `POST /patchgate/demo/{run_id}/decision` with `{"approved": true}` — resumes the SQLite checkpoint with a server-minted HMAC `approval_token`, produces an idempotent dry-run PR result (`patchgate/SEC-SQLI-01` or `patchgate/BUG-PAGINATI`), and cleans up the temporary worktree.
