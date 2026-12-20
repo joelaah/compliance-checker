@@ -15,7 +15,7 @@ dashboard/.dart_tool/
 dashboard/build/
 dashboard/.flutter-plugins*
 
-# Security, Environment & Secrets (MANDATORY)
+# Security, Environment & Secrets
 .env
 *.env
 *.env.*
@@ -25,21 +25,13 @@ dashboard/.flutter-plugins*
 *.key
 *.secret
 *.credentials
-*_raw.html
-
-# Local workspace files
-.agents/
 
 # Generated Documents & PDFs
 *.pdf
-ComplianceShield_*.pdf
 
-# PatchGate eval artifacts & local SQLite checkpoints
+# Eval artifacts & local vector/checkpoint stores
 evals/results/
 *.db
 *.sqlite*
 .patchgate_checkpoints.sqlite*
-
-
-# Local LanceDB vector store
 .lancedb/
