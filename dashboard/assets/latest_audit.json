@@ -1,8 +1,8 @@
 {
-  "audit_id": "audit-20261220194111-d697c7",
-  "timestamp": "2026-12-20T19:41:11.863088+00:00",
+  "audit_id": "audit-20261221130735-1acce2",
+  "timestamp": "2026-12-21T13:07:35.446973+00:00",
   "repo_name": "joelaah/compliance-checker",
-  "commit_sha": "aed625dce67086402a45f0a0554ea29672df434f",
+  "commit_sha": "8cff42cedb2799868dc938e644a198a0be8d161a",
   "branch": "refs/heads/main",
   "scan_summary": "Cortex-Compliance scan identified 24 potential issue(s). 24 confirmed violation(s), 0 mitigated externally, 0 false positive(s). Compliance Health Score: 0/100.",
   "health_score": 0,
@@ -21,7 +21,7 @@
   "findings": [
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-fcd117",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-22e266",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 8,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -38,7 +38,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-fcd117",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-8-22e266",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -80,7 +80,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-bcaaf3",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-e00d55",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 9,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -97,7 +97,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-bcaaf3",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-9-e00d55",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -139,7 +139,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-3b3447",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-e4e907",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/index.html",
         "line": 10,
         "rule_id": "SEC-PRIV-GOOGLE-FONTS",
@@ -156,7 +156,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-3b3447",
+        "finding_id": "SEC-PRIV-GOOGLE-FONTS-index.html-10-e4e907",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-07. Exploit: Dynamic font fetching transmits IP addresses to third-party US servers without consent (LG M\u00fcnchen Az. 3 O 17493/20).",
@@ -198,7 +198,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-c0fc92",
+        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-275488",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 233,
         "rule_id": "SEC-PRIV-SESSION-REPLAY",
@@ -215,7 +215,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-c0fc92",
+        "finding_id": "SEC-PRIV-SESSION-REPLAY-repoFacts.ts-233-275488",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating PRIV-08. Exploit: Session capture violates state wiretap laws (PA, FL, CA CIPA: $1,000\u2013$5,000 per visitor).",
@@ -257,7 +257,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-69ca54",
+        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-3c4b4d",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 236,
         "rule_id": "SEC-SECRET-AWS",
@@ -274,7 +274,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-69ca54",
+        "finding_id": "SEC-SECRET-AWS-repoFacts.ts-236-3c4b4d",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Automated crawlers scan public repositories. Leaked AWS keys grant unauthorized cloud infrastructure access.",
@@ -316,7 +316,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-cdd589",
+        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-46102c",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 239,
         "rule_id": "SEC-SECRET-DB",
@@ -333,7 +333,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-cdd589",
+        "finding_id": "SEC-SECRET-DB-repoFacts.ts-239-46102c",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-02. Exploit: Exposure of database connection credentials allows external attackers to dump production tables directly.",
@@ -375,7 +375,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-72d2e9",
+        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-e48bdd",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 241,
         "rule_id": "SEC-SUPABASE-SERVICE-KEY",
@@ -392,7 +392,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-72d2e9",
+        "finding_id": "SEC-SUPABASE-SERVICE-KEY-repoFacts.ts-241-e48bdd",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Service role keys bypass all Supabase Row Level Security (RLS) rules, granting full unrestricted DB access.",
@@ -434,7 +434,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-88a814",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-ced432",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/web/src/data/repoFacts.ts",
         "line": 242,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -451,7 +451,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-88a814",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-repoFacts.ts-242-ced432",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -493,7 +493,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-82af37",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-ca68f0",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/pr_publisher.py",
         "line": 58,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -510,7 +510,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-82af37",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-pr_publisher.py-58-ca68f0",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -552,7 +552,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-c6b1ae",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-fe5372",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/graph.py",
         "line": 270,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -569,7 +569,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-c6b1ae",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-graph.py-270-fe5372",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -611,7 +611,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-3257d3",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-97d836",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 179,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -628,7 +628,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-3257d3",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-179-97d836",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -670,7 +670,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-9283a8",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-95d923",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/patchgate/policy_rag.py",
         "line": 202,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -687,7 +687,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-9283a8",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-policy_rag.py-202-95d923",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -729,479 +729,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-ab8661",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
-        "line": 4,
-        "rule_id": "SEC-CRYPTO-WEAK",
-        "category": "Cryptographic Weakness",
-        "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
-        "severity": "high",
-        "cwe": "CWE-328: Use of Weak Hash",
-        "owasp": "OWASP Top 10 A02:2021 - Cryptographic Failures",
-        "compliance_control": "DATA-01",
-        "exploit": "MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "snippet": "return hashlib.sha1(token.encode('utf-8')).hexdigest()",
-        "bad_code": "const hash = crypto.createHash('md5').update(password).digest('hex');",
-        "good_code": "const hash = await bcrypt.hash(password, 12);",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-ab8661",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "return hashlib.sha1(token.encode('utf-8')).hexdigest()",
-        "proposed_code": "const hash = await bcrypt.hash(password, 12);",
-        "patch_diff": "--- a/tokens.py\n+++ b/tokens.py\n@@ -1 +1 @@\n-return hashlib.sha1(token.encode('utf-8')).hexdigest()+const hash = await bcrypt.hash(password, 12);",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to DATA-01."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-6e8c83",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
-        "line": 4,
-        "rule_id": "SEC-CRYPTO-WEAK",
-        "category": "Cryptographic Weakness",
-        "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
-        "severity": "high",
-        "cwe": "CWE-328: Use of Weak Hash",
-        "owasp": "OWASP Top 10 A02:2021 - Cryptographic Failures",
-        "compliance_control": "DATA-01",
-        "exploit": "MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "snippet": "return hashlib.md5(value.encode('utf-8')).hexdigest()",
-        "bad_code": "const hash = crypto.createHash('md5').update(password).digest('hex');",
-        "good_code": "const hash = await bcrypt.hash(password, 12);",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-6e8c83",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "return hashlib.md5(value.encode('utf-8')).hexdigest()",
-        "proposed_code": "const hash = await bcrypt.hash(password, 12);",
-        "patch_diff": "--- a/crypto.py\n+++ b/crypto.py\n@@ -1 +1 @@\n-return hashlib.md5(value.encode('utf-8')).hexdigest()+const hash = await bcrypt.hash(password, 12);",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to DATA-01."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-ddbc56",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
-        "line": 4,
-        "rule_id": "SEC-RCE-EVAL",
-        "category": "Remote Code Execution",
-        "title": "Dangerous Dynamic Evaluation (eval / Function constructor)",
-        "severity": "critical",
-        "cwe": "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code",
-        "owasp": "OWASP Top 10 A03:2021 - Injection",
-        "compliance_control": "OPS-01",
-        "exploit": "Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
-        "snippet": "return eval(expr)",
-        "bad_code": "const output = eval(\"calculate(\" + req.query.expr + \")\");",
-        "good_code": "// Avoid eval! Use safe parser libraries like mathjs or JSON.parse",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-RCE-EVAL-expr.py-4-ddbc56",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating OPS-01. Exploit: Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "return eval(expr)",
-        "proposed_code": "// Avoid eval! Use safe parser libraries like mathjs or JSON.parse",
-        "patch_diff": "--- a/expr.py\n+++ b/expr.py\n@@ -1 +1 @@\n-return eval(expr)+// Avoid eval! Use safe parser libraries like mathjs or JSON.parse",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to OPS-01."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-428437",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
-        "line": 4,
-        "rule_id": "SEC-CRYPTO-WEAK",
-        "category": "Cryptographic Weakness",
-        "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
-        "severity": "high",
-        "cwe": "CWE-328: Use of Weak Hash",
-        "owasp": "OWASP Top 10 A02:2021 - Cryptographic Failures",
-        "compliance_control": "DATA-01",
-        "exploit": "MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "snippet": "return hashlib.md5(password.encode('utf-8')).hexdigest()",
-        "bad_code": "const hash = crypto.createHash('md5').update(password).digest('hex');",
-        "good_code": "const hash = await bcrypt.hash(password, 12);",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-428437",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "return hashlib.md5(password.encode('utf-8')).hexdigest()",
-        "proposed_code": "const hash = await bcrypt.hash(password, 12);",
-        "patch_diff": "--- a/hashing.py\n+++ b/hashing.py\n@@ -1 +1 @@\n-return hashlib.md5(password.encode('utf-8')).hexdigest()+const hash = await bcrypt.hash(password, 12);",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to DATA-01."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-SQLI-01-db.py-4-58f3ff",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
-        "line": 4,
-        "rule_id": "SEC-SQLI-01",
-        "category": "Database Attacks",
-        "title": "SQL Injection Flaw (Raw Concatenation into Query)",
-        "severity": "critical",
-        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
-        "owasp": "OWASP Top 10 A03:2021 - Injection",
-        "compliance_control": "DATA-03",
-        "exploit": "Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
-        "snippet": "cursor.execute(f\"SELECT * FROM users WHERE id = '{user_id}'\")",
-        "bad_code": "const sql = \"SELECT * FROM users WHERE user = '\" + input + \"'\";",
-        "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-SQLI-01-db.py-4-58f3ff",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "cursor.execute(f\"SELECT * FROM users WHERE id = '{user_id}'\")",
-        "proposed_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
-        "patch_diff": "--- a/db.py\n+++ b/db.py\n@@ -1 +1,2 @@\n-cursor.execute(f\"SELECT * FROM users WHERE id = '{user_id}'\")+const sql = 'SELECT * FROM users WHERE user = $1';\n+const result = await db.query(sql, [input]);",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to DATA-03."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-0f0c2f",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
-        "line": 4,
-        "rule_id": "SEC-SQLI-01",
-        "category": "Database Attacks",
-        "title": "SQL Injection Flaw (Raw Concatenation into Query)",
-        "severity": "critical",
-        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
-        "owasp": "OWASP Top 10 A03:2021 - Injection",
-        "compliance_control": "DATA-03",
-        "exploit": "Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
-        "snippet": "cursor.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")",
-        "bad_code": "const sql = \"SELECT * FROM users WHERE user = '\" + input + \"'\";",
-        "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-SQLI-01-sessions.py-4-0f0c2f",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "cursor.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")",
-        "proposed_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
-        "patch_diff": "--- a/sessions.py\n+++ b/sessions.py\n@@ -1 +1,2 @@\n-cursor.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")+const sql = 'SELECT * FROM users WHERE user = $1';\n+const result = await db.query(sql, [input]);",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to DATA-03."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-3e220e",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
-        "line": 7,
-        "rule_id": "SEC-XSS-DOM",
-        "category": "Injection & XSS",
-        "title": "Cross-Site Scripting (XSS) via innerHTML / Raw Echo",
-        "severity": "high",
-        "cwe": "CWE-79: Improper Neutralization of Input During Web Page Generation",
-        "owasp": "OWASP Top 10 A03:2021 - Injection",
-        "compliance_control": "OPS-01",
-        "exploit": "Attackers can inject malicious script tags that hijack sessions or steal cookies.",
-        "snippet": "return Markup(\"<span>\" + username + \"</span>\")",
-        "bad_code": "container.innerHTML = \"<div>\" + userInput + \"</div>\";",
-        "good_code": "container.textContent = userInput; // or use DOMPurify.sanitize(userInput)",
-        "engine": "regex"
-      },
-      "verdict": {
-        "finding_id": "SEC-XSS-DOM-render.py-7-3e220e",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers can inject malicious script tags that hijack sessions or steal cookies.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 7 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
-        "start_line": 7,
-        "end_line": 7,
-        "original_code": "return Markup(\"<span>\" + username + \"</span>\")",
-        "proposed_code": "container.textContent = userInput; // or use DOMPurify.sanitize(userInput)",
-        "patch_diff": "--- a/render.py\n+++ b/render.py\n@@ -1 +1 @@\n-return Markup(\"<span>\" + username + \"</span>\")+container.textContent = userInput; // or use DOMPurify.sanitize(userInput)",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to OPS-01."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "PY-YAML-LOAD-cfg.py-4-6a0025",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py",
-        "line": 4,
-        "rule_id": "PY-YAML-LOAD",
-        "category": "Insecure Deserialization",
-        "title": "Unsafe yaml.load deserialization",
-        "severity": "high",
-        "cwe": "CWE-502: Deserialization of Untrusted Data",
-        "owasp": "OWASP Top 10 A08:2021 - Software and Data Integrity Failures",
-        "compliance_control": "OPS-01",
-        "exploit": "Unsafe PyYAML loaders can instantiate arbitrary Python objects via !!python/object tags, leading to Remote Code Execution.",
-        "snippet": "return yaml.load(raw, Loader=yaml.Loader)",
-        "bad_code": "return yaml.load(raw, Loader=yaml.Loader)",
-        "good_code": "return yaml.safe_load(raw)",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "PY-YAML-LOAD-cfg.py-4-6a0025",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating OPS-01. Exploit: Unsafe PyYAML loaders can instantiate arbitrary Python objects via !!python/object tags, leading to Remote Code Execution.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "return yaml.load(raw, Loader=yaml.Loader)",
-        "proposed_code": "return yaml.safe_load(raw)",
-        "patch_diff": "--- a/cfg.py\n+++ b/cfg.py\n@@ -1 +1 @@\n-return yaml.load(raw, Loader=yaml.Loader)+return yaml.safe_load(raw)",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to OPS-01."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-CMD-INJECT-runner.py-5-f6b1c4",
+        "finding_id": "SEC-CMD-INJECT-runner.py-5-920e1c",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_04_subprocess_shell_true/src/runner.py",
         "line": 5,
         "rule_id": "SEC-CMD-INJECT",
@@ -1218,7 +746,7 @@
         "engine": "ast"
       },
       "verdict": {
-        "finding_id": "SEC-CMD-INJECT-runner.py-5-f6b1c4",
+        "finding_id": "SEC-CMD-INJECT-runner.py-5-920e1c",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers append command separators (; or |) to execute arbitrary host commands.",
@@ -1260,66 +788,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-1fc8d8",
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
-        "line": 4,
-        "rule_id": "SEC-SQLI-01",
-        "category": "Database Attacks",
-        "title": "SQL Injection Flaw (Raw Concatenation into Query)",
-        "severity": "critical",
-        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
-        "owasp": "OWASP Top 10 A03:2021 - Injection",
-        "compliance_control": "DATA-03",
-        "exploit": "Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
-        "snippet": "cursor.execute(f\"SELECT id, status FROM orders WHERE id = '{order_id}'\")",
-        "bad_code": "const sql = \"SELECT * FROM users WHERE user = '\" + input + \"'\";",
-        "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
-        "engine": "ast"
-      },
-      "verdict": {
-        "finding_id": "SEC-SQLI-01-repo.py-4-1fc8d8",
-        "status": "CONFIRMED_VIOLATION",
-        "confidence": 0.98,
-        "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
-        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py.",
-        "cross_file_impacts": []
-      },
-      "citations": [
-        {
-          "policy_id": "FLUTTER_SUPABASE_RULES",
-          "policy_title": "flutter_supabase_rules.md",
-          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
-          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.582,
-          "is_graded_relevant": true
-        },
-        {
-          "policy_id": "GDPR_DATA_PRIVACY",
-          "policy_title": "gdpr_data_privacy.md",
-          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
-          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
-          "penalty_framework": "Regulatory sanctions",
-          "relevance_score": 0.488,
-          "is_graded_relevant": true
-        }
-      ],
-      "patch": {
-        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
-        "start_line": 4,
-        "end_line": 4,
-        "original_code": "cursor.execute(f\"SELECT id, status FROM orders WHERE id = '{order_id}'\")",
-        "proposed_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
-        "patch_diff": "--- a/repo.py\n+++ b/repo.py\n@@ -1 +1,2 @@\n-cursor.execute(f\"SELECT id, status FROM orders WHERE id = '{order_id}'\")+const sql = 'SELECT * FROM users WHERE user = $1';\n+const result = await db.query(sql, [input]);",
-        "auto_fix_safe": true,
-        "explanation": "Auto-generated compliant replacement conforming to DATA-03."
-      }
-    },
-    {
-      "stage1": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-081b54",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-1b1900",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-JWT",
@@ -1336,7 +805,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-081b54",
+        "finding_id": "SEC-SECRET-JWT-auth_cfg.py-4-1b1900",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating DATA-01. Exploit: Allows attackers to forge administrative tokens with arbitrary claims and impersonate users.",
@@ -1378,7 +847,7 @@
     },
     {
       "stage1": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-9ea920",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-88e9b7",
         "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_08_hardcoded_secret_placeholder/src/auth_cfg.py",
         "line": 4,
         "rule_id": "SEC-SECRET-HARDCODED-CREDENTIALS",
@@ -1395,7 +864,7 @@
         "engine": "regex"
       },
       "verdict": {
-        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-9ea920",
+        "finding_id": "SEC-SECRET-HARDCODED-CREDENTIALS-auth_cfg.py-4-88e9b7",
         "status": "CONFIRMED_VIOLATION",
         "confidence": 0.98,
         "reason": "Confirmed vulnerability violating IAM-01. Exploit: Hardcoded passwords and secrets in source files or configuration properties are easily extracted and abused.",
@@ -1433,6 +902,537 @@
         "patch_diff": "--- a/auth_cfg.py\n+++ b/auth_cfg.py\n@@ -1 +1 @@\n-TOKEN_SECRET = \"insecure-placeholder-token-12345\"+const char *password = getenv(\"DB_PASSWORD\"); // or ${DB_PASSWORD} in properties",
         "auto_fix_safe": true,
         "explanation": "Auto-generated compliant replacement conforming to IAM-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-d953c4",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
+        "line": 4,
+        "rule_id": "SEC-RCE-EVAL",
+        "category": "Remote Code Execution",
+        "title": "Dangerous Dynamic Evaluation (eval / Function constructor)",
+        "severity": "critical",
+        "cwe": "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code",
+        "owasp": "OWASP Top 10 A03:2021 - Injection",
+        "compliance_control": "OPS-01",
+        "exploit": "Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
+        "snippet": "return eval(expr)",
+        "bad_code": "const output = eval(\"calculate(\" + req.query.expr + \")\");",
+        "good_code": "// Avoid eval! Use safe parser libraries like mathjs or JSON.parse",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-RCE-EVAL-expr.py-4-d953c4",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating OPS-01. Exploit: Enables Remote Code Execution (RCE). Arbitrary attacker code executes within system permissions.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_09_rce_eval_expression/src/expr.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "return eval(expr)",
+        "proposed_code": "// Avoid eval! Use safe parser libraries like mathjs or JSON.parse",
+        "patch_diff": "--- a/expr.py\n+++ b/expr.py\n@@ -1 +1 @@\n-return eval(expr)+// Avoid eval! Use safe parser libraries like mathjs or JSON.parse",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to OPS-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "PY-YAML-LOAD-cfg.py-4-bb060b",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py",
+        "line": 4,
+        "rule_id": "PY-YAML-LOAD",
+        "category": "Insecure Deserialization",
+        "title": "Unsafe yaml.load deserialization",
+        "severity": "high",
+        "cwe": "CWE-502: Deserialization of Untrusted Data",
+        "owasp": "OWASP Top 10 A08:2021 - Software and Data Integrity Failures",
+        "compliance_control": "OPS-01",
+        "exploit": "Unsafe PyYAML loaders can instantiate arbitrary Python objects via !!python/object tags, leading to Remote Code Execution.",
+        "snippet": "return yaml.load(raw, Loader=yaml.Loader)",
+        "bad_code": "return yaml.load(raw, Loader=yaml.Loader)",
+        "good_code": "return yaml.safe_load(raw)",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "PY-YAML-LOAD-cfg.py-4-bb060b",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating OPS-01. Exploit: Unsafe PyYAML loaders can instantiate arbitrary Python objects via !!python/object tags, leading to Remote Code Execution.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_03_yaml_unsafe_load/src/cfg.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "return yaml.load(raw, Loader=yaml.Loader)",
+        "proposed_code": "return yaml.safe_load(raw)",
+        "patch_diff": "--- a/cfg.py\n+++ b/cfg.py\n@@ -1 +1 @@\n-return yaml.load(raw, Loader=yaml.Loader)+return yaml.safe_load(raw)",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to OPS-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-15e007",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
+        "line": 4,
+        "rule_id": "SEC-CRYPTO-WEAK",
+        "category": "Cryptographic Weakness",
+        "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
+        "severity": "high",
+        "cwe": "CWE-328: Use of Weak Hash",
+        "owasp": "OWASP Top 10 A02:2021 - Cryptographic Failures",
+        "compliance_control": "DATA-01",
+        "exploit": "MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
+        "snippet": "return hashlib.md5(password.encode('utf-8')).hexdigest()",
+        "bad_code": "const hash = crypto.createHash('md5').update(password).digest('hex');",
+        "good_code": "const hash = await bcrypt.hash(password, 12);",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-CRYPTO-WEAK-hashing.py-4-15e007",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_06_weak_hash_md5/src/hashing.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "return hashlib.md5(password.encode('utf-8')).hexdigest()",
+        "proposed_code": "const hash = await bcrypt.hash(password, 12);",
+        "patch_diff": "--- a/hashing.py\n+++ b/hashing.py\n@@ -1 +1 @@\n-return hashlib.md5(password.encode('utf-8')).hexdigest()+const hash = await bcrypt.hash(password, 12);",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to DATA-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-84438d",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
+        "line": 4,
+        "rule_id": "SEC-CRYPTO-WEAK",
+        "category": "Cryptographic Weakness",
+        "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
+        "severity": "high",
+        "cwe": "CWE-328: Use of Weak Hash",
+        "owasp": "OWASP Top 10 A02:2021 - Cryptographic Failures",
+        "compliance_control": "DATA-01",
+        "exploit": "MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
+        "snippet": "return hashlib.md5(value.encode('utf-8')).hexdigest()",
+        "bad_code": "const hash = crypto.createHash('md5').update(password).digest('hex');",
+        "good_code": "const hash = await bcrypt.hash(password, 12);",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-CRYPTO-WEAK-crypto.py-4-84438d",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_14_multi_caller_weak_crypto/src/crypto.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "return hashlib.md5(value.encode('utf-8')).hexdigest()",
+        "proposed_code": "const hash = await bcrypt.hash(password, 12);",
+        "patch_diff": "--- a/crypto.py\n+++ b/crypto.py\n@@ -1 +1 @@\n-return hashlib.md5(value.encode('utf-8')).hexdigest()+const hash = await bcrypt.hash(password, 12);",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to DATA-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-1aecb5",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
+        "line": 4,
+        "rule_id": "SEC-CRYPTO-WEAK",
+        "category": "Cryptographic Weakness",
+        "title": "Insecure Hashing Algorithm (MD5 / SHA1) for Passwords or Signatures",
+        "severity": "high",
+        "cwe": "CWE-328: Use of Weak Hash",
+        "owasp": "OWASP Top 10 A02:2021 - Cryptographic Failures",
+        "compliance_control": "DATA-01",
+        "exploit": "MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
+        "snippet": "return hashlib.sha1(token.encode('utf-8')).hexdigest()",
+        "bad_code": "const hash = crypto.createHash('md5').update(password).digest('hex');",
+        "good_code": "const hash = await bcrypt.hash(password, 12);",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-CRYPTO-WEAK-tokens.py-4-1aecb5",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating DATA-01. Exploit: MD5 and SHA-1 have known collision attacks and are rapidly reversible via rainbow tables.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_07_weak_hash_sha1/src/tokens.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "return hashlib.sha1(token.encode('utf-8')).hexdigest()",
+        "proposed_code": "const hash = await bcrypt.hash(password, 12);",
+        "patch_diff": "--- a/tokens.py\n+++ b/tokens.py\n@@ -1 +1 @@\n-return hashlib.sha1(token.encode('utf-8')).hexdigest()+const hash = await bcrypt.hash(password, 12);",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to DATA-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-SQLI-01-repo.py-4-5e1755",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
+        "line": 4,
+        "rule_id": "SEC-SQLI-01",
+        "category": "Database Attacks",
+        "title": "SQL Injection Flaw (Raw Concatenation into Query)",
+        "severity": "critical",
+        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+        "owasp": "OWASP Top 10 A03:2021 - Injection",
+        "compliance_control": "DATA-03",
+        "exploit": "Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
+        "snippet": "cursor.execute(f\"SELECT id, status FROM orders WHERE id = '{order_id}'\")",
+        "bad_code": "const sql = \"SELECT * FROM users WHERE user = '\" + input + \"'\";",
+        "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-SQLI-01-repo.py-4-5e1755",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_11_sqli_multi_caller_service/src/repo.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "cursor.execute(f\"SELECT id, status FROM orders WHERE id = '{order_id}'\")",
+        "proposed_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
+        "patch_diff": "--- a/repo.py\n+++ b/repo.py\n@@ -1 +1,2 @@\n-cursor.execute(f\"SELECT id, status FROM orders WHERE id = '{order_id}'\")+const sql = 'SELECT * FROM users WHERE user = $1';\n+const result = await db.query(sql, [input]);",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to DATA-03."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-XSS-DOM-render.py-7-230910",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
+        "line": 7,
+        "rule_id": "SEC-XSS-DOM",
+        "category": "Injection & XSS",
+        "title": "Cross-Site Scripting (XSS) via innerHTML / Raw Echo",
+        "severity": "high",
+        "cwe": "CWE-79: Improper Neutralization of Input During Web Page Generation",
+        "owasp": "OWASP Top 10 A03:2021 - Injection",
+        "compliance_control": "OPS-01",
+        "exploit": "Attackers can inject malicious script tags that hijack sessions or steal cookies.",
+        "snippet": "return Markup(\"<span>\" + username + \"</span>\")",
+        "bad_code": "container.innerHTML = \"<div>\" + userInput + \"</div>\";",
+        "good_code": "container.textContent = userInput; // or use DOMPurify.sanitize(userInput)",
+        "engine": "regex"
+      },
+      "verdict": {
+        "finding_id": "SEC-XSS-DOM-render.py-7-230910",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating OPS-01. Exploit: Attackers can inject malicious script tags that hijack sessions or steal cookies.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 7 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_15_xss_html_escape_template/src/render.py",
+        "start_line": 7,
+        "end_line": 7,
+        "original_code": "return Markup(\"<span>\" + username + \"</span>\")",
+        "proposed_code": "container.textContent = userInput; // or use DOMPurify.sanitize(userInput)",
+        "patch_diff": "--- a/render.py\n+++ b/render.py\n@@ -1 +1 @@\n-return Markup(\"<span>\" + username + \"</span>\")+container.textContent = userInput; // or use DOMPurify.sanitize(userInput)",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to OPS-01."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-SQLI-01-sessions.py-4-fd2f8b",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
+        "line": 4,
+        "rule_id": "SEC-SQLI-01",
+        "category": "Database Attacks",
+        "title": "SQL Injection Flaw (Raw Concatenation into Query)",
+        "severity": "critical",
+        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+        "owasp": "OWASP Top 10 A03:2021 - Injection",
+        "compliance_control": "DATA-03",
+        "exploit": "Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
+        "snippet": "cursor.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")",
+        "bad_code": "const sql = \"SELECT * FROM users WHERE user = '\" + input + \"'\";",
+        "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-SQLI-01-sessions.py-4-fd2f8b",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_02_sqli_sqlite_delete/src/sessions.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "cursor.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")",
+        "proposed_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
+        "patch_diff": "--- a/sessions.py\n+++ b/sessions.py\n@@ -1 +1,2 @@\n-cursor.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")+const sql = 'SELECT * FROM users WHERE user = $1';\n+const result = await db.query(sql, [input]);",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to DATA-03."
+      }
+    },
+    {
+      "stage1": {
+        "finding_id": "SEC-SQLI-01-db.py-4-9a4c52",
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
+        "line": 4,
+        "rule_id": "SEC-SQLI-01",
+        "category": "Database Attacks",
+        "title": "SQL Injection Flaw (Raw Concatenation into Query)",
+        "severity": "critical",
+        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+        "owasp": "OWASP Top 10 A03:2021 - Injection",
+        "compliance_control": "DATA-03",
+        "exploit": "Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
+        "snippet": "cursor.execute(f\"SELECT * FROM users WHERE id = '{user_id}'\")",
+        "bad_code": "const sql = \"SELECT * FROM users WHERE user = '\" + input + \"'\";",
+        "good_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
+        "engine": "ast"
+      },
+      "verdict": {
+        "finding_id": "SEC-SQLI-01-db.py-4-9a4c52",
+        "status": "CONFIRMED_VIOLATION",
+        "confidence": 0.98,
+        "reason": "Confirmed vulnerability violating DATA-03. Exploit: Attackers can inject malicious SQL payloads (e.g. `' OR 1=1 --`) to bypass authorization or dump database tables.",
+        "root_cause_analysis": "Unsanitized or unverified code at line 4 in /home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py.",
+        "cross_file_impacts": []
+      },
+      "citations": [
+        {
+          "policy_id": "FLUTTER_SUPABASE_RULES",
+          "policy_title": "flutter_supabase_rules.md",
+          "section_or_article": "Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "text": "### Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)\n- **Requirement**: Flutter apps using `google_fonts` must NOT fetch TTF/WOFF files dynamically over HTTP at runtime from Google servers.\n- **Rule ID**: `SEC-PRIV-GOOGLE-FONTS`\n- **Remediation**:\n  1. Set `GoogleFonts.config.allowRuntimeFetching = false;` in `main()` before `runApp()`.\n  2. Declare local TTF font assets inside `pubspec.yaml`.",
+          "legal_risk": "Non-compliance with Rule FLUTTER-FONTS-01: Static Google Fonts Bundling (Munich Privacy Ruling)",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.582,
+          "is_graded_relevant": true
+        },
+        {
+          "policy_id": "GDPR_DATA_PRIVACY",
+          "policy_title": "gdpr_data_privacy.md",
+          "section_or_article": "Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "text": "# Regulatory Compliance Policy: GDPR & Global Data Privacy\n\n**Identifier**: `POL-GDPR-PRIVACY-V2`  \n**Standard**: General Data Protection Regulation (EU) 2016/679, UK GDPR, California CCPA/CPRA, US COPPA (15 U.S.C. \u00a7\u00a7 6501-6506), India DPDP Act 2023  \n**Classification**: Mandatory Legal Baseline  \n**Enforcement Authority**: European Data Protection Board (EDPB), FTC, California Privacy Protection Agency (CPPA)\n\n---",
+          "legal_risk": "Non-compliance with Regulatory Compliance Policy: GDPR & Global Data Privacy",
+          "penalty_framework": "Regulatory sanctions",
+          "relevance_score": 0.488,
+          "is_graded_relevant": true
+        }
+      ],
+      "patch": {
+        "file_path": "/home/runner/work/compliance-checker/compliance-checker/evals/fixtures/case_01_sqli_sqlite_select/src/db.py",
+        "start_line": 4,
+        "end_line": 4,
+        "original_code": "cursor.execute(f\"SELECT * FROM users WHERE id = '{user_id}'\")",
+        "proposed_code": "const sql = 'SELECT * FROM users WHERE user = $1';\nconst result = await db.query(sql, [input]);",
+        "patch_diff": "--- a/db.py\n+++ b/db.py\n@@ -1 +1,2 @@\n-cursor.execute(f\"SELECT * FROM users WHERE id = '{user_id}'\")+const sql = 'SELECT * FROM users WHERE user = $1';\n+const result = await db.query(sql, [input]);",
+        "auto_fix_safe": true,
+        "explanation": "Auto-generated compliant replacement conforming to DATA-03."
       }
     }
   ],
