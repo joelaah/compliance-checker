@@ -22,6 +22,7 @@ from langgraph.types import Command, interrupt
 from cortex_rag.hybrid_indexer import HybridIndexer
 from patchgate.ast_slicer import ast_slice_context
 from patchgate.llm_cascade import ProviderCallFn, synthesize_with_cascade
+from patchgate.mcp_tools import sast_scan_diff
 from patchgate.policy_rag import retrieve_policy_with_corrective_gate
 from patchgate.pr_publisher import deterministic_branch_name, github_create_pr
 from patchgate.receipt import build_pr_verification_receipt
@@ -39,7 +40,6 @@ from patchgate.schemas import (
     SliceReq,
     TestReq,
 )
-from patchgate.mcp_tools import sast_scan_diff
 from patchgate.wall import (
     WallViolation,
     check_budget_and_termination,
@@ -355,7 +355,7 @@ def build_patchgate_graph(
             }
 
         fallback_hash = hashlib.sha256(
-            f"tier4-fail:{next_attempt}:{cascade_res.error}".encode("utf-8")
+            f"tier4-fail:{next_attempt}:{cascade_res.error}".encode()
         ).hexdigest()
         return {
             "attempt_count": next_attempt,
@@ -537,7 +537,7 @@ def build_patchgate_graph(
         )
         prior_history = list(state.get("attempt_history", []))
         current_sha = state.get("last_patch_sha256") or hashlib.sha256(
-            f"attempt-{state.get('attempt_count', 1)}".encode("utf-8")
+            f"attempt-{state.get('attempt_count', 1)}".encode()
         ).hexdigest()
         failure_stage = state.get("last_failure_stage") or "wall"
         digest = PatchAttemptDigest(

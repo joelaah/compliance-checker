@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import re
 from typing import Callable, Optional
@@ -111,8 +112,10 @@ def cohere_rerank(
                 if items:
                     items.sort(key=lambda x: x.score, reverse=True)
                     return items[:bounded_top_k], "cohere"
-        except Exception:
-            pass
+        except (OSError, RuntimeError, ValueError, TypeError, httpx.HTTPError) as exc:
+            logging.getLogger(__name__).warning(
+                "Cohere rerank failed; falling back to local policy scoring: %s", exc
+            )
 
     scored_items = [
         PolicyChunkItem(

@@ -17,7 +17,6 @@ from typing import Any, Callable, Dict, List, Literal, Optional, Set, Tuple
 
 from cortex_rag.state import SeverityLevel, Stage1Finding
 
-
 RuleTestFn = Callable[[str, str, int, List[str]], bool]
 
 
@@ -1994,13 +1993,13 @@ def scan_directory(dir_path: Path, extensions: Optional[List[str]] = None) -> Li
 
     findings: List[Stage1Finding] = []
     for root, dirs, files in os.walk(dir_path):
-        def should_ignore_dir(d: str) -> bool:
+        def should_ignore_dir(d: str, current_root: str = root) -> bool:
             if d in ignored_dirs or d.startswith("."):
                 return True
             try:
-                rel_dir = (Path(root) / d).relative_to(dir_path).as_posix()
+                rel_dir = (Path(current_root) / d).relative_to(dir_path).as_posix()
             except ValueError:
-                rel_dir = (Path(root) / d).as_posix()
+                rel_dir = (Path(current_root) / d).as_posix()
             return any(
                 ig == rel_dir or rel_dir.startswith(f"{ig}/") or f"/{ig}/" in f"/{rel_dir}/"
                 for ig in ignored_dirs

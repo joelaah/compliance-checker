@@ -32,13 +32,13 @@ jobs:
         run: |
           uv sync --extra dev
 
-      - name: Lint PatchGate with Ruff
+      - name: Lint PatchGate & Cortex-RAG with Ruff
         run: |
-          .venv/bin/python -m ruff check patchgate/ --select F,E9
+          .venv/bin/python -m ruff check patchgate/ cortex_rag/
 
-      - name: Type-check PatchGate with Mypy
+      - name: Type-check PatchGate & Cortex-RAG with Mypy
         run: |
-          .venv/bin/python -m mypy patchgate/ --ignore-missing-imports --follow-imports=silent
+          .venv/bin/python -m mypy patchgate/ cortex_rag/ --ignore-missing-imports
 
       - name: Run Deterministic Wall & PR Publisher Unit Tests
         run: |

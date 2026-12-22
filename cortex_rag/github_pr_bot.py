@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import os
 import re
 import sys
@@ -18,7 +19,9 @@ from typing import Any, Dict, Iterator, List, Optional
 import httpx
 
 from cortex_rag.config import settings
-from cortex_rag.state import AuditFinding, ComplianceReport, SeverityLevel, VerdictStatus
+from cortex_rag.state import AuditFinding, ComplianceReport, SeverityLevel
+
+logger = logging.getLogger(__name__)
 
 
 class GitHubPRBot:
@@ -36,12 +39,12 @@ class GitHubPRBot:
         pt = finding.patch
 
         sev_badge = {
-            SeverityLevel.CRITICAL: "🚨 **CRITICAL VULNERABILITY**",
-            SeverityLevel.HIGH: "⚠️ **HIGH SEVERITY**",
-            SeverityLevel.MEDIUM: "🟡 **MEDIUM SEVERITY**",
-            SeverityLevel.LOW: "ℹ️ **LOW SEVERITY**",
-            SeverityLevel.INFO: "💡 **INFORMATIONAL**",
-        }.get(st1.severity, "⚠️ **COMPLIANCE ALERT**")
+            SeverityLevel.CRITICAL: "**[CRITICAL] CRITICAL VULNERABILITY**",
+            SeverityLevel.HIGH: "**[HIGH] HIGH SEVERITY**",
+            SeverityLevel.MEDIUM: "**[MEDIUM] MEDIUM SEVERITY**",
+            SeverityLevel.LOW: "**[LOW] LOW SEVERITY**",
+            SeverityLevel.INFO: "**[INFO] INFORMATIONAL**",
+        }.get(st1.severity, "**[ALERT] COMPLIANCE ALERT**")
 
         lines = [
             f"### {sev_badge}: {st1.title}",
@@ -57,7 +60,7 @@ class GitHubPRBot:
         # Citations Table
         if finding.citations:
             lines.extend([
-                "#### ⚖️ Regulatory Legal Liabilities",
+                "#### Regulatory Legal Liabilities",
                 "| Authority & Policy | Article / Clause | Statutory Penalties / Risks |",
                 "| :--- | :--- | :--- |",
             ])
@@ -68,7 +71,7 @@ class GitHubPRBot:
         # 1-Click Code Suggestion
         if pt and pt.proposed_code:
             lines.extend([
-                "#### 🛠️ Self-Healing Auto-Patch (1-Click Apply)",
+                "#### Self-Healing Auto-Patch (1-Click Apply)",
                 "```suggestion",
                 pt.proposed_code.strip(),
                 "```",
@@ -80,22 +83,22 @@ class GitHubPRBot:
 
     def format_summary_comment(self, report: ComplianceReport) -> str:
         """Generate high-level markdown summary for the PR / Issue."""
-        health_icon = "🟢" if report.health_score >= 85 else ("🟡" if report.health_score >= 60 else "🔴")
+        health_tag = "[HEALTHY]" if report.health_score >= 85 else ("[WARN]" if report.health_score >= 60 else "[CRITICAL]")
 
         lines = [
-            f"## {health_icon} Cortex-Compliance Audit Report",
+            f"## {health_tag} Cortex-Compliance Audit Report",
             f"**Audit ID**: `{report.audit_id}` | **Score**: **{report.health_score}/100**",
             "",
             "| Metric | Count | Status |",
             "| :--- | :--- | :--- |",
             f"| Total Findings | {report.total_findings} | Analyzed |",
-            f"| Confirmed Violations | {report.confirmed_violations} | ❌ Action Required |",
-            f"| Mitigated Externally | {report.mitigated_count} | ✅ Verified |",
-            f"| False Positives | {report.false_positives} | 🛡️ Suppressed |",
+            f"| Confirmed Violations | {report.confirmed_violations} | Action Required |",
+            f"| Mitigated Externally | {report.mitigated_count} | Verified |",
+            f"| False Positives | {report.false_positives} | Suppressed |",
             "",
             f"**Summary**: {report.scan_summary}",
             "",
-            "### 📋 Detailed Finding Log",
+            "### Detailed Finding Log",
             "| Rule | File | Severity | Verdict | Status |",
             "| :--- | :--- | :--- | :--- | :--- |",
         ]
@@ -104,7 +107,7 @@ class GitHubPRBot:
             st1 = f.stage1
             verd = f.verdict
             v_status = verd.status.value if verd else "PENDING"
-            lines.append(f"| `{st1.rule_id}` | `{Path(st1.file_path).name}:{st1.line}` | `{st1.severity.value}` | `{v_status}` | {'🛠️ Patch Ready' if f.patch else 'Review'} |")
+            lines.append(f"| `{st1.rule_id}` | `{Path(st1.file_path).name}:{st1.line}` | `{st1.severity.value}` | `{v_status}` | {'Patch Ready' if f.patch else 'Review'} |")
 
         lines.extend([
             "",
@@ -424,8 +427,8 @@ def main() -> None:
             if pr_num:
                 bot.post_pr_summary(pr_num, report)
                 return
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError, httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
+            logger.warning("Failed to post PR summary from event payload %s: %s", event_path, exc)
 
     # Fallback: print formatted summary to stdout
     print(summary_md)

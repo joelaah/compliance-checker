@@ -7,14 +7,13 @@ scan code in real-time, retrieve regulatory citations, and verify auto-patches.
 from __future__ import annotations
 
 import json
-import sys
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+import logging
 
 from cortex_rag.config import settings
 from cortex_rag.hybrid_indexer import HybridIndexer
-from cortex_rag.stage1_scanner import RULES, scan_code_string
-from cortex_rag.state import ComplianceReport
+from cortex_rag.stage1_scanner import scan_code_string
+
+logger = logging.getLogger(__name__)
 
 
 def _get_mcp_server():
@@ -125,8 +124,8 @@ def _get_mcp_server():
                     "confirmed_violations": data.get("confirmed_violations"),
                     "summary": data.get("scan_summary"),
                 }, indent=2)
-            except Exception:
-                pass
+            except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+                logger.warning("Failed to read audit history from %s: %s", out_path, exc)
         return json.dumps({"status": "NO_PREVIOUS_AUDIT_FOUND"})
 
     from patchgate.mcp_tools import register_patchgate_tools

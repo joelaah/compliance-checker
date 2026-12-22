@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import re
 import shutil
@@ -127,11 +128,11 @@ def _kill_process_tree(proc: subprocess.Popen[str]) -> None:
             import signal
 
             os.killpg(os.getpgid(proc.pid), signal.SIGKILL)  # type: ignore[attr-defined]
-    except Exception:
+    except (OSError, subprocess.SubprocessError) as exc:
         try:
             proc.kill()
-        except Exception:
-            pass
+        except OSError as kill_exc:
+            logging.getLogger(__name__).debug("Fallback proc.kill failed (%s): %s", exc, kill_exc)
 
 
 def _parse_pytest_output(stdout: str) -> tuple[list[str], list[str]]:
@@ -169,9 +170,7 @@ def _compute_regressions(
     passed_set = set(passed_ids)
     failed_set = set(failed_ids)
     for test_id in baseline_passed:
-        if test_id in failed_set:
-            regressions.append(test_id)
-        elif returncode != 0 and test_id not in passed_set:
+        if test_id in failed_set or returncode != 0 and test_id not in passed_set:
             regressions.append(test_id)
     return regressions
 

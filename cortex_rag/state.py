@@ -2,8 +2,9 @@
 
 from enum import Enum
 from typing import Any, Dict, List, Literal, Optional
-from typing_extensions import TypedDict
+
 from pydantic import BaseModel, Field
+from typing_extensions import TypedDict
 
 
 class SeverityLevel(str, Enum):

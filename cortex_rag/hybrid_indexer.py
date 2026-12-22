@@ -12,11 +12,11 @@ Dual-target persistence:
 
 from __future__ import annotations
 
-import json
+import hashlib
+import logging
 import math
 import os
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -25,10 +25,9 @@ import httpx
 
 from cortex_rag.config import settings
 from cortex_rag.polyglot_chunker import CodeChunk, PolyglotChunker
-from cortex_rag.state import AuditFinding, ComplianceReport, PolicyCitation
+from cortex_rag.state import ComplianceReport, PolicyCitation
 
-
-import hashlib
+logger = logging.getLogger(__name__)
 
 
 def compute_deterministic_embedding(text: str, dim: int = 768) -> List[float]:
@@ -189,7 +188,7 @@ class HybridIndexer:
         try:
             from supabase import create_client  # type: ignore
 
-            key = settings.supabase_service_role_key or settings.supabase_key
+            key = settings.supabase_service_role_key or settings.supabase_key or ""
             self.supabase_client = create_client(settings.supabase_url, key)
         except Exception:
             self.supabase_client = None
@@ -229,10 +228,6 @@ class HybridIndexer:
         for p in target_dir.glob("*.md"):
             chunks = self.chunker.chunk_file(p)
             for chk in chunks:
-                # Extract metadata from text
-                lines = chk.content.split("\n")
-                first_line = lines[0] if lines else chk.symbol_name
-
                 # Extract penalty info if mentioned
                 penalty_match = re.search(r"(\$|€|£|₹|penalty|fine|damages)[^\.\n]*", chk.content, re.IGNORECASE)
                 penalty_info = penalty_match.group(0).strip() if penalty_match else "Regulatory sanctions"
@@ -258,8 +253,8 @@ class HybridIndexer:
             try:
                 tbl_name = "compliance_policies"
                 self.lancedb_client.create_table(tbl_name, data=policy_records, mode="overwrite")
-            except Exception:
-                pass
+            except (OSError, RuntimeError, ValueError, TypeError) as exc:
+                logger.warning("LanceDB policy sync failed; falling back to in-memory store: %s", exc)
 
         # Sync to Supabase pgvector if available
         if self.supabase_client and policy_records:
@@ -277,8 +272,8 @@ class HybridIndexer:
                     if emb:
                         payload["embedding"] = emb
                     self.supabase_client.table("compliance_policies").insert(payload).execute()
-            except Exception:
-                pass
+            except (OSError, RuntimeError, ValueError, TypeError, httpx.HTTPError) as exc:
+                logger.warning("Supabase pgvector policy sync failed; continuing with fallback: %s", exc)
 
         return indexed_count
 
@@ -324,9 +319,9 @@ class HybridIndexer:
                         {"query_text": query, "query_embedding": emb, "match_count": top_k},
                     ).execute()
                     if res.data:
-                        citations: List[PolicyCitation] = []
+                        sb_citations: List[PolicyCitation] = []
                         for row in res.data:
-                            citations.append(
+                            sb_citations.append(
                                 PolicyCitation(
                                     policy_id=row["policy_id"],
                                     policy_title=row["title"],
@@ -338,9 +333,9 @@ class HybridIndexer:
                                     is_graded_relevant=True,
                                 )
                             )
-                        return citations
-            except Exception:
-                pass
+                        return sb_citations
+            except (KeyError, OSError, RuntimeError, ValueError, TypeError, httpx.HTTPError) as exc:
+                logger.warning("Supabase policy RPC query failed; falling back to LanceDB: %s", exc)
 
         # 2. LanceDB Vector Search
         if self.lancedb_client and _has_lancedb_table(self.lancedb_client, "compliance_policies"):
@@ -349,11 +344,11 @@ class HybridIndexer:
                 tbl = self.lancedb_client.open_table("compliance_policies")
                 hits = tbl.search(q_vec).limit(top_k).to_list()
                 if hits:
-                    citations: List[PolicyCitation] = []
+                    lance_citations: List[PolicyCitation] = []
                     for hit in hits:
                         dist = float(hit.get("_distance", 0.5))
                         score = max(0.1, min(1.0, 1.0 - (dist / 2.0)))
-                        citations.append(
+                        lance_citations.append(
                             PolicyCitation(
                                 policy_id=hit.get("policy_id", "POL-LANCE"),
                                 policy_title=hit.get("title", ""),
@@ -365,10 +360,10 @@ class HybridIndexer:
                                 is_graded_relevant=score >= 0.25,
                             )
                         )
-                    if citations:
-                        return citations
-            except Exception:
-                pass
+                    if lance_citations:
+                        return lance_citations
+            except (KeyError, OSError, RuntimeError, ValueError, TypeError) as exc:
+                logger.warning("LanceDB policy search failed; falling back to in-memory store: %s", exc)
 
         # 3. Fallback in-memory engine (reliable, zero external dependency)
         return self.fallback.query_policies(query, top_k=top_k)

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from typing import Any, Literal, Optional
-from typing_extensions import NotRequired, TypedDict
 
 from pydantic import BaseModel, Field, field_validator, model_validator
+from typing_extensions import NotRequired, TypedDict
 
 from cortex_rag.state import Stage1Finding
 
@@ -53,7 +53,7 @@ class FindingInput(BaseModel):
         target_tests: Optional[list[str]] = None,
         forbidden_paths: Optional[list[str]] = None,
         base_commit: str = "HEAD",
-    ) -> "FindingInput":
+    ) -> FindingInput:
         """Adapt a ComplianceShield Stage1Finding into a validated FindingInput."""
         return cls(
             finding_id=finding.finding_id,
@@ -86,7 +86,7 @@ class FileEdit(BaseModel):
     expected_original: Optional[str] = Field(default=None)
 
     @model_validator(mode="after")
-    def _check_line_range(self) -> "FileEdit":
+    def _check_line_range(self) -> FileEdit:
         if self.end_line < self.start_line:
             raise ValueError("end_line must be >= start_line")
         return self

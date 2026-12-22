@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import difflib
 import gc
+import logging
 import os
 import shutil
 import stat
@@ -219,6 +220,8 @@ def git_apply_and_diff(req: ApplyReq) -> ApplyRes:
         for path_obj, orig_text in originals.items():
             try:
                 path_obj.write_text(orig_text, encoding="utf-8")
-            except OSError:
-                pass
+            except OSError as restore_exc:
+                logging.getLogger(__name__).warning(
+                    "Failed to roll back %s during patch error recovery: %s", path_obj, restore_exc
+                )
         return ApplyRes(applied=False, error=str(exc))

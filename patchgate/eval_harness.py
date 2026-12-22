@@ -31,6 +31,7 @@ from patchgate.schemas import FindingInput, TestReq
 from patchgate.wall import is_forbidden_edit_path, redact_sensitive_text
 from patchgate.worktree import _rmtree_windows_safe
 
+
 class GoldenCase(BaseModel):
     """Single pinned benchmark record from `evals/golden_cases.jsonl`."""
 

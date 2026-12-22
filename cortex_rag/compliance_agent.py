@@ -13,12 +13,11 @@ import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from cortex_rag.config import settings
 from cortex_rag.hybrid_indexer import HybridIndexer
-from cortex_rag.polyglot_chunker import PolyglotChunker
-from cortex_rag.stage1_scanner import RULES, scan_code_string, scan_directory, scan_file
+from cortex_rag.stage1_scanner import scan_directory, scan_file
 from cortex_rag.state import (
     AgentState,
     AgentVerdict,
@@ -476,7 +475,8 @@ class ComplianceAgentPipeline:
                 state = self.synthesize_verdict_node(state)
                 state = self.generate_patch_node(state)
             state = self.compile_report_node(state)
-            return ComplianceReport(**state["final_report"])
+            final_report = state.get("final_report") or {}
+            return ComplianceReport(**final_report)
 
 
 def cli_main() -> None:

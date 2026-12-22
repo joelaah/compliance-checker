@@ -11,7 +11,7 @@ import re
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List
 
 
 @dataclass
@@ -307,7 +307,7 @@ class PolyglotChunker:
             nonlocal buffer, start_line, current_symbol, current_type, current_header
             content_str = "\n".join(buffer).strip()
             if content_str:
-                comment_lines = sum(1 for l in buffer if is_comment_line(l, language))
+                comment_lines = sum(1 for ln in buffer if is_comment_line(ln, language))
                 code_lines = len(buffer) - comment_lines
                 chunks.append(
                     CodeChunk(
@@ -323,7 +323,7 @@ class PolyglotChunker:
                         metadata={
                             "language": language,
                             "has_comments": str(comment_lines > 0),
-                            "comment_lines": str(comment_line_count) if "comment_line_count" in locals() else str(comment_lines),
+                            "comment_lines": str(comment_lines),
                             "code_lines": str(code_lines),
                         },
                     )
@@ -332,7 +332,6 @@ class PolyglotChunker:
 
         for idx, line in enumerate(lines):
             line_num = idx + 1
-            trimmed = line.strip()
 
             # Track multi-line comment state
             if "/*" in line and "*/" not in line:
