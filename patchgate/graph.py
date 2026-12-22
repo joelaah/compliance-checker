@@ -33,7 +33,6 @@ from patchgate.schemas import (
     FindingInput,
     PatchAttemptDigest,
     PatchGateState,
-    PatchProposal,
     PRReq,
     ReviewBundle,
     ScanReq,
@@ -44,7 +43,6 @@ from patchgate.mcp_tools import sast_scan_diff
 from patchgate.wall import (
     WallViolation,
     check_budget_and_termination,
-    compute_patch_sha256,
     consume_budget,
     is_duplicate_patch_hash,
     redact_sensitive_text,

@@ -40,7 +40,7 @@ def _rmtree_windows_safe(path: Path, retries: int = 5, delay_s: float = 0.15) ->
         return
     for attempt in range(retries):
         try:
-            shutil.rmtree(path, onerror=_handle_remove_readonly)
+            shutil.rmtree(path, onerror=_handle_remove_readonly)  # type: ignore[arg-type]
             if not path.exists():
                 return
         except OSError:

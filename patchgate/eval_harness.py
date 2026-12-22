@@ -10,7 +10,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Literal, Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -23,7 +23,6 @@ from patchgate.graph import (
     start_patchgate_run,
 )
 from patchgate.llm_cascade import (
-    TIER_USD_PER_1M_TOKENS,
     ProviderCallFn,
     estimate_cost_usd,
 )

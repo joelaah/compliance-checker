@@ -14,7 +14,7 @@ from patchgate.sandbox import run_sandbox_pytest
 from patchgate.schemas import (
     ApplyReq,
     ApplyRes,
-    PolicyChunkItem,
+    FileEdit,
     PolicyReq,
     PolicyRes,
     PRReq,
@@ -141,7 +141,7 @@ def register_patchgate_tools(
         """Apply bounded, AST-validated edits inside an ephemeral worktree and return unified diff."""
         req = ApplyReq(
             worktree_path=worktree_path,
-            edits=edits,
+            edits=[FileEdit.model_validate(e) for e in edits],
             forbidden_paths=forbidden_paths or [],
         )
         res: ApplyRes = git_apply_and_diff(req)

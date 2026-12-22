@@ -64,8 +64,10 @@ def _find_target_span(
     if target_symbol:
         for node in candidates:
             if getattr(node, "name", None) == target_symbol:
-                start = max(1, int(node.lineno))
-                end = min(total_lines, int(node.end_lineno or node.lineno))
+                n_start = int(getattr(node, "lineno", 1))
+                n_end = int(getattr(node, "end_lineno", None) or n_start)
+                start = max(1, n_start)
+                end = min(total_lines, n_end)
                 if end - start + 1 > max_lines:
                     end = start + max_lines - 1
                 return start, end, target_symbol
@@ -75,12 +77,20 @@ def _find_target_span(
         enclosing = [
             n
             for n in candidates
-            if int(n.lineno) <= target_line <= int(n.end_lineno or n.lineno)
+            if int(getattr(n, "lineno", 0))
+            <= target_line
+            <= int(getattr(n, "end_lineno", None) or getattr(n, "lineno", 0))
         ]
         if enclosing:
-            best = min(enclosing, key=lambda n: int(n.end_lineno or n.lineno) - int(n.lineno))
-            start = max(1, int(best.lineno))
-            end = min(total_lines, int(best.end_lineno or best.lineno))
+            best = min(
+                enclosing,
+                key=lambda n: int(getattr(n, "end_lineno", None) or getattr(n, "lineno", 0))
+                - int(getattr(n, "lineno", 0)),
+            )
+            b_start = int(getattr(best, "lineno", 1))
+            b_end = int(getattr(best, "end_lineno", None) or b_start)
+            start = max(1, b_start)
+            end = min(total_lines, b_end)
             if end - start + 1 > max_lines:
                 half = max_lines // 2
                 start = max(start, target_line - half)

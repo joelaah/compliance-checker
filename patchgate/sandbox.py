@@ -126,7 +126,7 @@ def _kill_process_tree(proc: subprocess.Popen[str]) -> None:
         else:
             import signal
 
-            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)  # type: ignore[attr-defined]
     except Exception:
         try:
             proc.kill()
