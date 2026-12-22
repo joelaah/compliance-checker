@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pull-requests: write
   issues: write
 
@@ -84,19 +84,6 @@ jobs:
         run: |
           source .venv/bin/activate
           python -m cortex_rag.github_pr_bot dashboard/assets/latest_audit.json
-
-      - name: Commit Updated Audit Snapshot
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dashboard/assets/latest_audit.json || true
-          if git diff --staged --quiet; then
-            echo "No telemetry changes to commit."
-          else
-            git commit -m "chore(compliance): sync latest audit telemetry [skip ci]"
-            git push origin main
-          fi
 
       - name: Upload Audit Telemetry Artifact
         uses: actions/upload-artifact@v4

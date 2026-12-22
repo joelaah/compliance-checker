@@ -14,6 +14,8 @@ from typing import Optional
 from patchgate.schemas import TestReq, TestRes
 from patchgate.wall import WallViolation, resolve_safe_path
 
+logger = logging.getLogger(__name__)
+
 DEFAULT_CONTAINER_IMAGE = os.environ.get("PATCHGATE_SANDBOX_IMAGE", "python:3.11-slim")
 
 # Sensitive host variables that must never enter the test sandbox.
@@ -109,7 +111,8 @@ def detect_container_runtime() -> Optional[str]:
             )
             if probe.returncode == 0:
                 return candidate
-        except Exception:
+        except (OSError, subprocess.SubprocessError) as exc:
+            logger.debug("Container runtime probe failed for %s: %s", candidate, exc)
             continue
     return None
 
@@ -132,7 +135,7 @@ def _kill_process_tree(proc: subprocess.Popen[str]) -> None:
         try:
             proc.kill()
         except OSError as kill_exc:
-            logging.getLogger(__name__).debug("Fallback proc.kill failed (%s): %s", exc, kill_exc)
+            logger.debug("Fallback proc.kill failed (%s): %s", exc, kill_exc)
 
 
 def _parse_pytest_output(stdout: str) -> tuple[list[str], list[str]]:
@@ -243,7 +246,8 @@ def run_sandbox_pytest(req: TestReq) -> TestRes:
         _kill_process_tree(proc)
         try:
             stdout, stderr = proc.communicate(timeout=3)
-        except Exception:
+        except (OSError, subprocess.SubprocessError) as exc:
+            logger.debug("Post-timeout sandbox communicate failed: %s", exc)
             stdout, stderr = "", ""
         tail = (stderr or stdout or "")[-1500:]
         return TestRes(

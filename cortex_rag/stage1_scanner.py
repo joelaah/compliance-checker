@@ -8,6 +8,7 @@ Python, JS/TS, Dart/Flutter, Java, Kotlin, C#/.NET, C/C++, Rust, Go, Ruby, PHP, 
 from __future__ import annotations
 
 import ast
+import logging
 import re
 import sys
 import threading
@@ -16,6 +17,8 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Literal, Optional, Set, Tuple
 
 from cortex_rag.state import SeverityLevel, Stage1Finding
+
+logger = logging.getLogger(__name__)
 
 RuleTestFn = Callable[[str, str, int, List[str]], bool]
 
@@ -1394,7 +1397,8 @@ def _get_ts_runtime() -> Optional[Dict[str, Any]]:
                     "jsx_query": tree_sitter.Query(lang, _JS_TS_JSX_QUERY) if key in ("js", "tsx") else None,
                 }
             _TS_RUNTIME = runtime
-        except Exception:
+        except (ImportError, OSError, RuntimeError, TypeError, ValueError) as exc:
+            logger.warning("Tree-sitter runtime unavailable; falling back to regex: %s", exc)
             _TS_RUNTIME = None
         return _TS_RUNTIME
 
@@ -1952,7 +1956,8 @@ def scan_code_string(raw_code: str, file_path: str = "inline_code") -> List[Stag
                             else "regex"
                         )
                         findings.append(_build_finding(rule, file_path, line_num, lines, engine=engine_kind))
-            except Exception:
+            except (AttributeError, IndexError, KeyError, re.error, TypeError, ValueError) as exc:
+                logger.debug("Skipping rule %s at %s:%d due to error: %s", rule.rule_id, file_path, line_num, exc)
                 continue
 
     rule_order = {r.rule_id: idx for idx, r in enumerate(RULES)}

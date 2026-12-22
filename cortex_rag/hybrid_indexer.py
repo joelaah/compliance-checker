@@ -54,7 +54,8 @@ def _has_lancedb_table(client: Any, table_name: str) -> bool:
     try:
         client.open_table(table_name)
         return True
-    except Exception:
+    except (OSError, RuntimeError, ValueError, TypeError, KeyError) as exc:
+        logger.debug("LanceDB table %r not openable: %s", table_name, exc)
         return False
 
 
@@ -178,7 +179,8 @@ class HybridIndexer:
             db_path = settings.get_absolute_path(settings.lancedb_path)
             db_path.mkdir(parents=True, exist_ok=True)
             self.lancedb_client = lancedb.connect(str(db_path))
-        except Exception:
+        except (ImportError, OSError, RuntimeError, ValueError, TypeError) as exc:
+            logger.warning("LanceDB unavailable; continuing with fallback engine: %s", exc)
             self.lancedb_client = None
 
     def _init_supabase(self) -> None:
@@ -190,7 +192,8 @@ class HybridIndexer:
 
             key = settings.supabase_service_role_key or settings.supabase_key or ""
             self.supabase_client = create_client(settings.supabase_url, key)
-        except Exception:
+        except (ImportError, OSError, RuntimeError, ValueError, TypeError) as exc:
+            logger.warning("Supabase client unavailable; continuing with fallback engine: %s", exc)
             self.supabase_client = None
 
     def get_ollama_embedding(self, text: str) -> Optional[List[float]]:
@@ -205,7 +208,8 @@ class HybridIndexer:
                 if res.status_code == 200:
                     self._ollama_available = True
                     return res.json().get("embedding")
-        except Exception:
+        except (httpx.HTTPError, OSError, ValueError, TypeError) as exc:
+            logger.debug("Ollama embedding endpoint unavailable; using deterministic fallback: %s", exc)
             self._ollama_available = False
         return None
 
@@ -398,7 +402,8 @@ class HybridIndexer:
                 else:
                     self.lancedb_client.create_table(tbl_name, data=record)
                 lancedb_synced = True
-            except Exception:
+            except (OSError, RuntimeError, ValueError, TypeError, KeyError) as exc:
+                logger.warning("LanceDB audit telemetry sync failed: %s", exc)
                 lancedb_synced = False
 
         # Supabase Realtime Sync
@@ -444,7 +449,8 @@ class HybridIndexer:
                     self.supabase_client.table("compliance_findings").insert(finding_row).execute()
 
                 supabase_synced = True
-            except Exception:
+            except (OSError, RuntimeError, ValueError, TypeError, KeyError, httpx.HTTPError) as exc:
+                logger.warning("Supabase audit telemetry sync failed: %s", exc)
                 supabase_synced = False
 
         return lancedb_synced, supabase_synced

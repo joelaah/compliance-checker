@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import logging
 import os
 from pathlib import Path
 from typing import Optional
 
 from patchgate.schemas import SliceReq, SliceRes
 from patchgate.wall import BLOCKED_SENSITIVE_NAMES, resolve_safe_path
+
+logger = logging.getLogger(__name__)
 
 _IGNORED_CALLER_DIRS = {
     ".git",
@@ -123,7 +126,8 @@ def _find_python_callers(
                 rel = fpath.resolve().relative_to(worktree_root.resolve()).as_posix()
                 src = fpath.read_text(encoding="utf-8", errors="replace")
                 tree = ast.parse(src, filename=rel)
-            except Exception:
+            except (OSError, SyntaxError, ValueError) as exc:
+                logger.debug("Skipping unparseable file %s during caller scan: %s", fpath, exc)
                 continue
             src_lines = src.splitlines()
             for node in ast.walk(tree):

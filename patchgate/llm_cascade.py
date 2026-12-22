@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import shlex
 from typing import Any, Callable, Literal, Optional
 
 import httpx
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from patchgate.schemas import FileEdit, PatchAttemptDigest, PatchProposal
 from patchgate.wall import redact_sensitive_text
+
+logger = logging.getLogger(__name__)
 
 ProviderCallFn = Callable[[str, str, str], tuple[str, int]]
 # Signature: (provider_name, system_prompt, user_prompt) -> (raw_text, tokens_used)
@@ -362,7 +365,8 @@ def parse_tolerant_patch_proposal(
     candidate = _strip_code_fences(raw_text)
     try:
         obj = json.loads(candidate)
-    except Exception:
+    except json.JSONDecodeError as exc:
+        logger.debug("Tolerant parser could not decode JSON: %s", exc)
         return None
 
     if not isinstance(obj, dict):
@@ -401,7 +405,8 @@ def parse_tolerant_patch_proposal(
         try:
             start_int = int(start_val)
             end_int = max(start_int, int(end_val))
-        except Exception:
+        except (TypeError, ValueError) as exc:
+            logger.debug("Skipping edit with invalid line bounds (%r, %r): %s", start_val, end_val, exc)
             continue
         normalized_edits.append(
             {
@@ -423,7 +428,8 @@ def parse_tolerant_patch_proposal(
     )
     try:
         confidence = float(obj.get("confidence", 0.7))
-    except Exception:
+    except (TypeError, ValueError) as exc:
+        logger.debug("Defaulting invalid confidence value %r: %s", obj.get("confidence"), exc)
         confidence = 0.7
     confidence = max(0.0, min(1.0, confidence))
 
@@ -434,7 +440,8 @@ def parse_tolerant_patch_proposal(
             rule_id=str(obj.get("rule_id") or rule_id),
             confidence=confidence,
         )
-    except Exception:
+    except (ValidationError, TypeError, ValueError) as exc:
+        logger.debug("Tolerant parser failed PatchProposal validation: %s", exc)
         return None
 
 

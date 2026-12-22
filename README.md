@@ -56,17 +56,16 @@ Totals: `24` rules (`5` Tree-sitter JS/TS AST, `5` Python `ast`, `6` AST-backed 
 
 - **Targeted AST coverage:** Only `5` JS/TS rules use Tree-sitter and `5` Python rules use stdlib `ast`. The remaining `18` rules are regex-only, with higher false-positive/false-negative rates than full taint analysis.
 - **No hosted public backend:** `render.yaml` defines FastAPI deployment, but no public Render instance is live; run `uvicorn patchgate.api:create_app --factory --reload` locally.
-- **Windows local eval-harness timeout:** Running the full `-m "not live_eval"` suite locally hit a thread-pool timeout inside `eval_harness` on Windows; the 90-test `patchgate-ci.yml` gate runs cleanly on Linux CI.
+- **Windows local eval-harness timeout:** Running the full `-m "not live_eval"` suite locally hit a thread-pool timeout inside `eval_harness` on Windows; the 117-test `patchgate-ci.yml` gate runs cleanly on Linux CI.
 - **LLM keys required for synthesis:** Without `GROQ_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY`, PatchGate falls back to deterministic templates for a narrow subset of mechanical rules and fails closed otherwise.
-- **Legacy root UI:** Root `index.html`, `app.js`, and `styles.css` are a standalone legacy static UI separate from `web/` (React/Vite) and `dashboard/` (Flutter Web).
 
 ## Verification
 
-- **GitHub Actions `patchgate-ci.yml` (executed on Linux CI):** `90` tests passing (`tests/unit/`: `74`, `tests/eval/test_trajectories.py`: `15`, `tests/eval/test_eval_harness_smoke.py -k schema`: `1`).
-- **Local targeted runs:** AST & wall subset (`tests/unit/test_stage1_js_ast.py`, `test_stage1_python_ast.py`, `test_wall.py`): `59 passed in 36.71s`; scanner & RAG tests (`tests/test_cortex_engine.py`, `test_polyglot_chunker.py`, `test_stage1_polyglot.py`): `27 passed in 14.84s`.
+- **GitHub Actions `patchgate-ci.yml` (executed on Linux CI):** `117` tests passing (`tests/unit/`: `74`, `tests/test_cortex_engine.py` + `tests/test_polyglot_chunker.py` + `tests/test_stage1_polyglot.py`: `27`, `tests/eval/test_trajectories.py`: `15`, `tests/eval/test_eval_harness_smoke.py -k schema`: `1`).
+- **Local targeted runs:** AST & wall subset (`tests/unit/test_stage1_js_ast.py`, `test_stage1_python_ast.py`, `test_wall.py`): `59 passed in 36.71s`; scanner & RAG tests (`tests/test_cortex_engine.py`, `test_polyglot_chunker.py`, `test_stage1_polyglot.py`): `27 passed in 23.66s`.
 - **Offline collected count:** `118/119` tests collected under `-m "not live_eval"` (`1` `live_eval` deselected).
 
 ```bash
-.venv/bin/python -m pytest tests/unit/ tests/eval/test_trajectories.py -v
+.venv/bin/python -m pytest tests/unit/ tests/test_cortex_engine.py tests/test_polyglot_chunker.py tests/test_stage1_polyglot.py tests/eval/test_trajectories.py -v
 .venv/bin/python -m pytest tests/eval/test_eval_harness_smoke.py -k schema -v
 ```
