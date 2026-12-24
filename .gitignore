@@ -10,11 +10,6 @@ __pycache__/
 .vscode/
 .idea/
 
-# Flutter / Dart
-dashboard/.dart_tool/
-dashboard/build/
-dashboard/.flutter-plugins*
-
 # Security, Environment & Secrets
 .env
 *.env

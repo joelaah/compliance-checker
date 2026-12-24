@@ -30,9 +30,8 @@ export function Footer({
             </span>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-ink-muted">
-            Deterministic AST/SAST wall in <code>patchgate/wall.py</code>, Corrective RAG in{' '}
-            <code>cortex_rag/</code>, and Flutter Web WASM dashboard preserved in{' '}
-            <code>dashboard/</code>.
+            Deterministic AST/SAST wall in <code>patchgate/wall.py</code> and Corrective RAG in{' '}
+            <code>cortex_rag/</code>.
           </p>
         </div>
 

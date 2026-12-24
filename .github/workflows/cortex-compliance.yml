@@ -1,12 +1,9 @@
 name: Cortex-Compliance Agentic RAG
 
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-  issues:
-    types: [opened, edited]
+  schedule:
+    # Weekly audit run (not on every push to main)
+    - cron: "0 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -72,21 +69,12 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          mkdir -p evals/results
           source .venv/bin/activate
           python -m cortex_rag.compliance_agent
-
-      - name: Post 1-Click Code Patches & Regulatory Review
-        if: github.event_name == 'pull_request'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
-        run: |
-          source .venv/bin/activate
-          python -m cortex_rag.github_pr_bot dashboard/assets/latest_audit.json
 
       - name: Upload Audit Telemetry Artifact
         uses: actions/upload-artifact@v4
         with:
           name: latest-compliance-audit
-          path: dashboard/assets/latest_audit.json
+          path: evals/results/latest_audit.json

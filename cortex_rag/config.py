@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     workspace_root: Path = Path(__file__).resolve().parent.parent
     lancedb_path: Path = Path(".lancedb")
     policies_dir: Path = Path("policies")
-    audit_output_path: Path = Path("dashboard/assets/latest_audit.json")
+    audit_output_path: Path = Path("evals/results/latest_audit.json")
 
     # GitHub Actions Telemetry
     github_token: Optional[str] = None

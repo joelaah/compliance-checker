@@ -7,14 +7,16 @@ Python, JS/TS, Dart/Flutter, Java, Kotlin, C#/.NET, C/C++, Rust, Go, Ruby, PHP, 
 
 from __future__ import annotations
 
+import argparse
 import ast
+import fnmatch
 import logging
 import re
 import sys
 import threading
 import uuid
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Literal, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Set, Tuple
 
 from cortex_rag.state import SeverityLevel, Stage1Finding
 
@@ -1965,11 +1967,68 @@ def scan_code_string(raw_code: str, file_path: str = "inline_code") -> List[Stag
     return findings
 
 
-def scan_file(file_path: Path) -> List[Stage1Finding]:
-    """Scan an individual file from disk."""
-    if file_path.name in ("stage1_scanner.py", "app.js", "latest_audit.json", "verify_engine.js", "check_ids.js"):
+DEFAULT_IGNORED_DIRS: Set[str] = {
+    ".git",
+    "node_modules",
+    ".dart_tool",
+    "build",
+    ".venv",
+    "__pycache__",
+    ".lancedb",
+    ".pytest_cache",
+    "tests",
+    "test",
+    "policies",
+    "docs",
+}
+
+DEFAULT_EXCLUDE_GLOBS: Tuple[str, ...] = (
+    "stage1_scanner.py",
+    "*/stage1_scanner.py",
+    "latest_audit.json",
+    "*/latest_audit.json",
+)
+
+
+def _load_cortexignore(root_dir: Path) -> List[str]:
+    """Load optional .cortexignore glob patterns from root_dir."""
+    ignore_file = root_dir / ".cortexignore"
+    if not ignore_file.is_file():
         return []
-    if file_path.name.startswith(("test_", "verify_", "check_")):
+    patterns: List[str] = []
+    try:
+        for raw_line in ignore_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw_line.strip()
+            if line and not line.startswith("#"):
+                patterns.append(line)
+    except OSError as exc:
+        logger.debug("Unable to read %s: %s", ignore_file, exc)
+    return patterns
+
+
+def _matches_exclude(file_path: Path, patterns: Sequence[str], base_dir: Optional[Path] = None) -> bool:
+    """Return True if file_path matches any exclude glob pattern."""
+    if not patterns:
+        return False
+    name = file_path.name
+    if base_dir is not None:
+        try:
+            rel_posix = file_path.relative_to(base_dir).as_posix()
+        except ValueError:
+            rel_posix = file_path.as_posix()
+    else:
+        rel_posix = file_path.as_posix()
+
+    for pat in patterns:
+        norm = pat.replace("\\", "/")
+        if fnmatch.fnmatch(name, norm) or fnmatch.fnmatch(rel_posix, norm):
+            return True
+    return False
+
+
+def scan_file(file_path: Path, exclude: Optional[Sequence[str]] = None) -> List[Stage1Finding]:
+    """Scan an individual file from disk unless excluded by explicit globs."""
+    if exclude and _matches_exclude(file_path, exclude):
         return []
     try:
         content = file_path.read_text(encoding="utf-8", errors="replace")
@@ -1979,7 +2038,11 @@ def scan_file(file_path: Path) -> List[Stage1Finding]:
         return []
 
 
-def scan_directory(dir_path: Path, extensions: Optional[List[str]] = None) -> List[Stage1Finding]:
+def scan_directory(
+    dir_path: Path,
+    extensions: Optional[List[str]] = None,
+    exclude: Optional[Sequence[str]] = None,
+) -> List[Stage1Finding]:
     """Scan an entire directory recursively across all supported polyglot languages."""
     import os
 
@@ -1991,10 +2054,11 @@ def scan_directory(dir_path: Path, extensions: Optional[List[str]] = None) -> Li
             ".sql", ".html", ".htm", ".css", ".yaml", ".yml", ".json", ".properties",
         ]
     ext_set = set(extensions)
-    ignored_dirs = {
-        ".git", "node_modules", ".dart_tool", "build", ".venv", "__pycache__",
-        ".lancedb", ".pytest_cache", "tests", "test", "dashboard/assets", "policies", "docs"
-    }
+    ignored_dirs = DEFAULT_IGNORED_DIRS
+    exclude_patterns: List[str] = list(DEFAULT_EXCLUDE_GLOBS)
+    exclude_patterns.extend(_load_cortexignore(dir_path))
+    if exclude:
+        exclude_patterns.extend(exclude)
 
     findings: List[Stage1Finding] = []
     for root, dirs, files in os.walk(dir_path):
@@ -2012,14 +2076,9 @@ def scan_directory(dir_path: Path, extensions: Optional[List[str]] = None) -> Li
 
         dirs[:] = [d for d in dirs if not should_ignore_dir(d)]
         for f in files:
-            # Exclude scanner rule catalogs and test suites from self-scanning
-            if f == "stage1_scanner.py" or f.endswith("stage1_scanner.py"):
-                continue
-            if f in ("app.js", "latest_audit.json", "verify_engine.js", "check_ids.js"):
-                continue
-            if f.startswith(("test_", "verify_", "check_")):
-                continue
             p = Path(root) / f
+            if _matches_exclude(p, exclude_patterns, base_dir=dir_path):
+                continue
             if p.suffix.lower() in ext_set:
                 findings.extend(scan_file(p))
     return findings
@@ -2027,12 +2086,20 @@ def scan_directory(dir_path: Path, extensions: Optional[List[str]] = None) -> Li
 
 def main() -> None:
     """CLI Entrypoint for Stage 1 Scanner."""
-    target = sys.argv[1] if len(sys.argv) > 1 else "."
-    target_path = Path(target)
+    parser = argparse.ArgumentParser(description="Stage 1 Polyglot Deterministic SAST Scanner")
+    parser.add_argument("target", nargs="?", default=".", help="File or directory to scan")
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        help="Glob pattern to exclude (repeatable); also loads .cortexignore from target dir",
+    )
+    args = parser.parse_args()
+    target_path = Path(args.target)
     if target_path.is_file():
-        findings = scan_file(target_path)
+        findings = scan_file(target_path, exclude=args.exclude)
     else:
-        findings = scan_directory(target_path)
+        findings = scan_directory(target_path, exclude=args.exclude)
 
     print(f"[*] Stage 1 Polyglot Scanner completed. Found {len(findings)} potential violations.")
     for f in findings:
