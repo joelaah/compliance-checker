@@ -1,6 +1,5 @@
 import type { DemoScenarioKey } from '../types/patchgate';
 
-export const DEFAULT_RENDER_URL = 'https://compliance-checker-rl3g.onrender.com';
 export const LOCAL_FASTAPI_URL = 'http://127.0.0.1:8000';
 export const GITHUB_REPO_URL = 'https://github.com/joelaah/compliance-checker';
 
@@ -239,11 +238,12 @@ export const STAGE1_POLYGLOT_RULES: PolyglotRuleItem[] = [
   { id: 'SEC-SECRET-DB', sev: 'CRITICAL', cwe: 'CWE-798', control: 'DATA-02', title: 'Hardcoded Database URI with Embedded Password', langs: ['polyglot'], sample: 'postgres://admin:P@ssw0rd@prod-db.internal:5432/main' },
   { id: 'SEC-SECRET-JWT', sev: 'HIGH', cwe: 'CWE-321', control: 'DATA-01', title: 'Hardcoded JWT Secret or Private Key', langs: ['polyglot'], sample: 'jwt.sign(payload, "my_static_secret_key_12345");' },
   { id: 'SEC-SUPABASE-SERVICE-KEY', sev: 'CRITICAL', cwe: 'CWE-798', control: 'IAM-01', title: 'Exposed Supabase Service Role Key in Client App', langs: ['polyglot'], sample: 'SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOi..."' },
+  { id: 'PY-YAML-LOAD', sev: 'HIGH', cwe: 'CWE-502', control: 'OPS-01', title: 'Unsafe yaml.load deserialization', langs: ['python'], sample: 'yaml.load(raw, Loader=yaml.Loader)' },
   { id: 'SEC-SECRET-HARDCODED-CREDENTIALS', sev: 'CRITICAL', cwe: 'CWE-798', control: 'IAM-01', title: 'Hardcoded Password in C/C++ or .properties/.env', langs: ['c/cpp', 'java', 'polyglot'], sample: 'char *password = "admin123";' },
 ];
 
 export const POLYGLOT_LANGUAGES = [
-  { id: 'all', label: 'All (23)' },
+  { id: 'all', label: 'All (24)' },
   { id: 'python', label: 'Python' },
   { id: 'javascript', label: 'JS' },
   { id: 'typescript', label: 'TS' },
@@ -385,9 +385,9 @@ export const ENGINEERING_TRADEOFFS = [
       'Bundling @fontsource-variable/ibm-plex-sans and @fontsource-variable/jetbrains-mono locally eliminates external fonts.googleapis.com IP egress (SEC-PRIV-GOOGLE-FONTS / LG München Az. 3 O 17493/20), yielding 0 Stage 1 violations on built HTML.',
   },
   {
-    title: 'Instant Simulated Preview vs. Render Cold Starts',
+    title: 'Offline Sandbox vs. Local FastAPI Backend',
     detail:
-      'Render free-tier instances sleep after 15m of inactivity (20–45s wake). The UI fires a non-blocking GET /health warm-up while offering an explicit Instant Simulated Preview (N/A metrics) so reviewers never stall.',
+      'No public hosted backend is deployed. The workbench defaults cleanly to Instant Simulated Preview (N/A live metrics) with zero failing network calls; point it to Local :8000 to execute live PatchGate worktrees.',
   },
 ];
 
@@ -395,7 +395,7 @@ export const API_ENDPOINTS = [
   {
     method: 'GET' as const,
     path: '/health',
-    desc: 'Render liveness check returning status, live_llm_configured, live_github_enabled, and checkpoint_db.',
+    desc: 'FastAPI liveness check returning status, live_llm_configured, live_github_enabled, and checkpoint_db.',
   },
   {
     method: 'POST' as const,

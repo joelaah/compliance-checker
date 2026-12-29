@@ -76,15 +76,21 @@ export function CoverageAndApiSection({ apiBaseUrl }: CoverageAndApiSectionProps
             </h2>
           </div>
 
-          <a
-            href={`${apiBaseUrl}/docs`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-border-default bg-surface-1 px-3.5 py-2 text-xs font-semibold text-ink-primary transition hover:border-border-hover hover:bg-surface-2"
-          >
-            <span>Open Swagger /docs</span>
-            <ExternalLink className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-          </a>
+          {apiBaseUrl ? (
+            <a
+              href={`${apiBaseUrl}/docs`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-border-default bg-surface-1 px-3.5 py-2 text-xs font-semibold text-ink-primary transition hover:border-border-hover hover:bg-surface-2"
+            >
+              <span>Open Swagger /docs</span>
+              <ExternalLink className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+            </a>
+          ) : (
+            <code className="rounded-md border border-border-default bg-surface-1 px-3 py-2 text-[11px] text-ink-secondary">
+              uvicorn patchgate.api:create_app --factory --port 8000
+            </code>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

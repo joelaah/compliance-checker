@@ -4,13 +4,15 @@ import { HeroSection } from './components/HeroSection';
 import { ArchitectureBento } from './components/ArchitectureBento';
 import { CoverageAndApiSection } from './components/CoverageAndApiSection';
 import { Footer, type ThemePreference } from './components/Footer';
-import { DEFAULT_RENDER_URL, LOCAL_FASTAPI_URL } from './data/repoFacts';
+import { LOCAL_FASTAPI_URL } from './data/repoFacts';
 import type { HealthResponse } from './types/patchgate';
 
 function resolveInitialApiBase(): string {
   try {
     const saved = localStorage.getItem('patchgate_api_base');
-    if (saved) return saved.replace(/\/+$/, '');
+    if (saved && !saved.includes('compliance-checker-rl3g.onrender.com')) {
+      return saved.replace(/\/+$/, '');
+    }
     if (
       (window.location.hostname === '127.0.0.1' ||
         window.location.hostname === 'localhost') &&
@@ -21,7 +23,7 @@ function resolveInitialApiBase(): string {
   } catch {
     // Ignore storage errors
   }
-  return DEFAULT_RENDER_URL;
+  return '';
 }
 
 function getInitialThemePref(): ThemePreference {
@@ -44,10 +46,10 @@ function getInitialCvdSafe(): boolean {
 
 export function App() {
   const [apiBaseUrl, setApiBaseUrl] = useState<string>(resolveInitialApiBase);
-  const [healthState, setHealthState] = useState<HealthState>('waking');
+  const [healthState, setHealthState] = useState<HealthState>('offline');
   const [healthElapsed, setHealthElapsed] = useState<number | null>(null);
   const [healthDetail, setHealthDetail] = useState<string>(
-    `Warming ${apiBaseUrl}/health...`
+    'Offline sandbox mode (no hosted public backend). Run local FastAPI at :8000 or use Instant Simulated Preview.'
   );
   const [themePref, setThemePref] = useState<ThemePreference>(getInitialThemePref);
   const [cvdSafe, setCvdSafe] = useState<boolean>(getInitialCvdSafe);
@@ -99,6 +101,14 @@ export function App() {
   );
 
   const pingHealth = useCallback(async (targetUrl: string) => {
+    if (!targetUrl) {
+      setHealthState('offline');
+      setHealthElapsed(null);
+      setHealthDetail(
+        'Offline sandbox mode (no hosted public backend). Run local FastAPI at :8000 or use Instant Simulated Preview.'
+      );
+      return;
+    }
     setHealthState('waking');
     setHealthElapsed(null);
     setHealthDetail(`Checking ${targetUrl}/health...`);
@@ -108,7 +118,7 @@ export function App() {
     const wakeDelay = window.setTimeout(() => {
       sec = 1;
       setHealthElapsed(1);
-      setHealthDetail(`Waking Render server (${targetUrl}/health)...`);
+      setHealthDetail(`Waiting for backend (${targetUrl}/health)...`);
       elapsedTimer = window.setInterval(() => {
         sec += 1;
         setHealthElapsed(sec);

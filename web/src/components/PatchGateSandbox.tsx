@@ -16,7 +16,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
-  DEFAULT_RENDER_URL,
   LOCAL_FASTAPI_URL,
   PATCHGATE_SCENARIOS,
 } from '../data/repoFacts';
@@ -226,6 +225,12 @@ export function PatchGateSandbox({
   const runLiveScan = async () => {
     if (isScanning) return;
     resetRun();
+    if (!apiBaseUrl) {
+      activateSimulatedPreview(
+        'Offline sandbox mode active (no hosted public backend).'
+      );
+      return;
+    }
     setIsScanning(true);
     setRunStatus('RUNNING');
     setStageIndex(1);
@@ -237,17 +242,17 @@ export function PatchGateSandbox({
     const wakeDelay = window.setTimeout(() => {
       setColdStartSeconds(2);
       if (!isLocal) {
-        onHealthUpdate('waking', 'Waking Render Server...');
+        onHealthUpdate('waking', 'Connecting to backend...');
       }
       setBannerState({
         role: 'review',
-        badge: isLocal ? 'SANDBOX ACTIVE' : 'WAKING RENDER SERVER',
+        badge: isLocal ? 'SANDBOX ACTIVE' : 'CONNECTING',
         title: isLocal
           ? 'Executing LangGraph + Sandboxed Pytest...'
-          : 'Waking Render Free Tier Container...',
+          : 'Waiting for Configured Backend...',
         message: isLocal
           ? 'Running temp git worktree, AST slicing, and isolated pytest checks.'
-          : 'Render free-tier cold starts typically take 20–45s. Switch to Instant Simulated Preview anytime.',
+          : 'Custom backend is taking longer than expected. Switch to Instant Simulated Preview anytime.',
         allowSimFallback: true,
       });
       wakeInterval = window.setInterval(() => {
@@ -385,7 +390,7 @@ export function PatchGateSandbox({
             approved,
             reason: approved
               ? undefined
-              : 'Rejected by reviewer in ComplianceShield HITL sandbox.',
+              : 'Rejected by reviewer in compliance-checker HITL sandbox.',
           }),
         }
       );
@@ -620,14 +625,14 @@ export function PatchGateSandbox({
             <div className="inline-flex items-center gap-1 rounded-md border border-border-default bg-canvas p-0.5">
               <button
                 type="button"
-                onClick={() => onChangeApiBaseUrl(DEFAULT_RENDER_URL)}
+                onClick={() => onChangeApiBaseUrl('')}
                 className={`rounded px-2 py-0.5 text-[11px] font-medium transition ${
-                  apiBaseUrl === DEFAULT_RENDER_URL
+                  !apiBaseUrl
                     ? 'bg-surface-2 text-ink-primary'
                     : 'text-ink-muted hover:text-ink-primary'
                 }`}
               >
-                Render
+                Offline
               </button>
               <button
                 type="button"

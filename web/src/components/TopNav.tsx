@@ -9,7 +9,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  DEFAULT_RENDER_URL,
   GITHUB_REPO_URL,
   LOCAL_FASTAPI_URL,
 } from '../data/repoFacts';
@@ -51,9 +50,11 @@ export function TopNav({
       ? 'Live Engine: Connected'
       : healthState === 'waking'
       ? healthElapsed !== null
-        ? `Waking Render Server... (${healthElapsed}s)`
-        : 'Waking Render Server...'
-      : 'Offline - Instant Preview';
+        ? `Connecting... (${healthElapsed}s)`
+        : 'Connecting...'
+      : apiBaseUrl
+      ? 'Backend Offline - Simulated Preview'
+      : 'Offline Sandbox Mode';
 
   const statusBadgeStyle =
     healthState === 'online'
@@ -100,7 +101,7 @@ export function TopNav({
               />
             </svg>
             <span className="truncate text-[14px] font-semibold tracking-[-0.02em] text-ink-primary sm:text-[15px]">
-              ComplianceShield
+              compliance-checker <span className="hidden font-normal text-ink-muted sm:inline">(PatchGate engine)</span>
             </span>
           </a>
 
@@ -147,7 +148,7 @@ export function TopNav({
                 : 'Offline'}
             </span>
             <span className="hidden border-l border-border-default pl-2 font-mono text-[11px] text-ink-muted sm:inline">
-              {isLocal ? ':8000' : 'Render'}
+              {isLocal ? ':8000' : apiBaseUrl ? 'Custom' : 'Local Preview'}
             </span>
           </button>
 
@@ -218,16 +219,16 @@ export function TopNav({
                 <button
                   type="button"
                   onClick={() => {
-                    onChangeApiBaseUrl(DEFAULT_RENDER_URL);
+                    onChangeApiBaseUrl('');
                     setPopoverOpen(false);
                   }}
                   className={`rounded-md border px-2 py-1.5 text-xs font-medium transition ${
-                    apiBaseUrl === DEFAULT_RENDER_URL
+                    !apiBaseUrl
                       ? 'border-brand bg-surface-2 text-brand'
                       : 'border-border-default bg-canvas text-ink-secondary hover:border-border-hover'
                   }`}
                 >
-                  Render Live
+                  Offline Sandbox
                 </button>
                 <button
                   type="button"

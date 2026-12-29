@@ -1,9 +1,9 @@
-# compliance-checker
+# compliance-checker (PatchGate engine)
 
 [![PatchGate CI](https://github.com/joelaah/compliance-checker/actions/workflows/patchgate-ci.yml/badge.svg)](https://github.com/joelaah/compliance-checker/actions/workflows/patchgate-ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 
-Polyglot static security scanner and bounded remediation engine (`cortex_rag` + `patchgate`) that pairs targeted AST detection with isolated git worktree verification before human approval.
+Polyglot static security scanner and bounded remediation engine (`PatchGate` engine, internal `cortex_rag` + `patchgate` packages) that pairs targeted AST detection with isolated git worktree verification before human approval.
 
 ## Quickstart
 
@@ -15,7 +15,7 @@ patchgate-demo
 
 ## Sample CLI Output
 
-Captured from `.venv\Scripts\cortex-scan.exe evals\fixtures` (exit `0`, truncated to first 10 of 12 findings):
+Captured from `cortex-scan evals/fixtures` (exit `0`, truncated to first 10 of 12 findings):
 
 ```text
 [*] Stage 1 Polyglot Scanner completed. Found 12 potential violations.

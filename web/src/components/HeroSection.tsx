@@ -35,8 +35,8 @@ export function HeroSection({
               Verify Vulnerabilities. Enforce Policy. Gate Every AI Patch.
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              ComplianceShield pairs a 23-rule deterministic SAST scanner and hybrid LanceDB/pgvector
-              Corrective RAG with <strong className="font-semibold text-ink-primary">PatchGate</strong>—a
+              compliance-checker pairs a 24-rule deterministic SAST scanner and hybrid LanceDB/pgvector
+              Corrective RAG with <strong className="font-semibold text-ink-primary">PatchGate engine</strong>—a
               10-node LangGraph remediation agent running in isolated git worktrees behind a mandatory
               HMAC-SHA256 Human-in-the-Loop interrupt.
             </p>
@@ -48,7 +48,7 @@ export function HeroSection({
                 Stage 1 Rules
               </div>
               <div className="font-mono text-sm font-semibold tabular-metrics text-ink-primary">
-                23 / 14+ Langs
+                24 / 14+ Langs
               </div>
             </div>
             <div className="rounded-md border border-border-default bg-surface-1 px-3 py-2">

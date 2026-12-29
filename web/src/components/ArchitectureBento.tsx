@@ -150,7 +150,7 @@ export function ArchitectureBento() {
                   CS
                 </span>
                 <span className="text-xs font-semibold text-ink-primary">
-                  compliance-shield
+                  compliance-checker
                 </span>
                 <span className="rounded border border-border-default px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
                   bot
@@ -230,7 +230,7 @@ export function ArchitectureBento() {
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="font-mono text-[11px] text-ink-muted">
-                cortex_rag/stage1_scanner.py &bull; 23 RULES
+                cortex_rag/stage1_scanner.py &bull; 24 RULES
               </div>
               <h3 className="mt-0.5 text-base font-semibold text-ink-primary">
                 Polyglot Deterministic SAST

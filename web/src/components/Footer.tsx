@@ -24,7 +24,7 @@ export function Footer({
         {/* Left: Brand & Factual Build Strip */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-ink-primary">
-            <span>ComplianceShield &amp; PatchGate</span>
+            <span>compliance-checker (PatchGate engine)</span>
             <span className="rounded border border-border-default bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
               Sentinel Blueprint
             </span>
@@ -46,22 +46,26 @@ export function Footer({
             >
               GitHub Repository
             </a>
-            <a
-              href={`${apiBaseUrl}/docs`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-ink-primary transition hover:text-brand"
-            >
-              Swagger /docs
-            </a>
-            <a
-              href={`${apiBaseUrl}/health`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-ink-secondary transition hover:text-brand"
-            >
-              GET /health
-            </a>
+            {apiBaseUrl && (
+              <>
+                <a
+                  href={`${apiBaseUrl}/docs`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ink-primary transition hover:text-brand"
+                >
+                  Swagger /docs
+                </a>
+                <a
+                  href={`${apiBaseUrl}/health`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-ink-secondary transition hover:text-brand"
+                >
+                  GET /health
+                </a>
+              </>
+            )}
           </div>
           <p className="text-[11px] text-ink-muted">
             Privacy-by-Design: zero external trackers, zero telemetry cookies, and zero external font CDNs.
