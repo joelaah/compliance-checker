@@ -1,4 +1,4 @@
-name: Deploy ComplianceShield to GitHub Pages
+name: Deploy PatchGate to GitHub Pages
 
 on:
   push:

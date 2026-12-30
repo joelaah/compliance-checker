@@ -1,9 +1,9 @@
-# compliance-checker (PatchGate engine)
+# PatchGate (`compliance-checker`)
 
 [![PatchGate CI](https://github.com/joelaah/compliance-checker/actions/workflows/patchgate-ci.yml/badge.svg)](https://github.com/joelaah/compliance-checker/actions/workflows/patchgate-ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 
-Polyglot static security scanner and bounded remediation engine (`PatchGate` engine, internal `cortex_rag` + `patchgate` packages) that pairs targeted AST detection with isolated git worktree verification before human approval.
+Polyglot static security scanner and bounded remediation engine (**PatchGate**; repo slug `compliance-checker`, internal `cortex_rag` + `patchgate` packages) that pairs targeted AST detection with isolated git worktree verification before human approval.
 
 ## Quickstart
 
@@ -15,7 +15,7 @@ patchgate-demo
 
 ## Sample CLI Output
 
-Captured from `cortex-scan evals/fixtures` (exit `0`, truncated to first 10 of 12 findings):
+Captured on Windows from `cortex-scan evals/fixtures` (exit `0`, truncated to first 10 of 12 findings):
 
 ```text
 [*] Stage 1 Polyglot Scanner completed. Found 12 potential violations.
@@ -59,13 +59,22 @@ Totals: `24` rules (`5` Tree-sitter JS/TS AST, `5` Python `ast`, `6` AST-backed 
 - **Windows local eval-harness timeout:** Running the full `-m "not live_eval"` suite locally hit a thread-pool timeout inside `eval_harness` on Windows; the 119-test `patchgate-ci.yml` gate runs cleanly on Linux CI.
 - **LLM keys required for synthesis:** Without `GROQ_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY`, PatchGate falls back to deterministic templates for a narrow subset of mechanical rules and fails closed otherwise.
 
+## Scheduled Audit Workflow (`cortex-compliance.yml`)
+
+[`.github/workflows/cortex-compliance.yml`](.github/workflows/cortex-compliance.yml) runs `python -m cortex_rag.compliance_agent` on a weekly cron (`0 4 * * 1`, plus manual `workflow_dispatch`) to exercise the full Corrective RAG audit pipeline using a pinned, SHA-256-verified Ollama binary (`nomic-embed-text`) and least-privilege `contents: read` permissions (no `SUPABASE_SERVICE_ROLE_KEY`).
+
+It uploads `evals/results/latest_audit.json` as a GitHub Actions artifact (`latest-compliance-audit`) instead of committing telemetry to `main`. Historical `chore(compliance): sync latest audit telemetry [skip ci]` commits (`23` commits) remain on `main` unmodified to preserve git history.
+
 ## Verification
 
-- **GitHub Actions `patchgate-ci.yml` (executed on Linux CI):** `119` tests passing (`tests/unit/`: `76`, `tests/test_cortex_engine.py` + `tests/test_polyglot_chunker.py` + `tests/test_stage1_polyglot.py`: `27`, `tests/eval/test_trajectories.py`: `15`, `tests/eval/test_eval_harness_smoke.py -k schema`: `1`).
-- **Local targeted runs:** AST & wall subset (`tests/unit/test_stage1_js_ast.py`, `test_stage1_python_ast.py`, `test_wall.py`): `59 passed in 36.71s`; scanner & RAG tests (`tests/test_cortex_engine.py`, `test_polyglot_chunker.py`, `test_stage1_polyglot.py`): `27 passed in 23.66s`.
-- **Offline collected count:** `120/121` tests collected under `-m "not live_eval"` (`1` `live_eval` deselected).
+Latest green CI run: [`PatchGate CI Verification` run `52495924359`](https://github.com/joelaah/compliance-checker/actions/runs/52495924359) (`2026-12-29`, Linux CI — **`119` gate tests passed**):
 
-```bash
-.venv/bin/python -m pytest tests/unit/ tests/test_cortex_engine.py tests/test_polyglot_chunker.py tests/test_stage1_polyglot.py tests/eval/test_trajectories.py -v
-.venv/bin/python -m pytest tests/eval/test_eval_harness_smoke.py -k schema -v
-```
+| Suite | Exact Command | Executed Result |
+| :--- | :--- | ---: |
+| Deterministic Wall, AST & publisher unit tests | `pytest tests/unit/ -v` | `76 passed` |
+| Scanner, chunker & RAG engine tests | `pytest tests/test_cortex_engine.py tests/test_polyglot_chunker.py tests/test_stage1_polyglot.py -v` | `27 passed` |
+| LangGraph trajectory & replay evals | `pytest tests/eval/test_trajectories.py -v` | `15 passed` |
+| Golden benchmark schema & zero-secret gate | `pytest tests/eval/test_eval_harness_smoke.py -k schema -v` | `1 passed` (`1` deselected) |
+| **CI Gate Total** | **`.github/workflows/patchgate-ci.yml`** | **`119 passed`** |
+
+Note: Under `-m "not live_eval"` there are `120` offline collected tests (`1` additional `eval_harness` test deselected from the CI gate due to timeout behavior on Windows; `1` `live_eval` test requires live LLM keys, `121` total files collected).

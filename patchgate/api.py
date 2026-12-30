@@ -438,7 +438,7 @@ def create_app(
             "auto_configure": False,
         }
     app = FastAPI(
-        title="ComplianceShield PatchGate API",
+        title="PatchGate API",
         version="0.1.0",
         description="Bounded LangGraph remediation agent behind a mandatory HITL PR interrupt.",
         **fastapi_kwargs,
@@ -475,7 +475,7 @@ def create_app(
     def landing() -> dict[str, Any]:
         """Service overview pointing recruiters to Swagger UI and interactive demo routes."""
         return {
-            "service": "ComplianceShield PatchGate API",
+            "service": "PatchGate API",
             "docs": "/docs",
             "health": "/health",
             "demo_start": "/patchgate/demo/start",
