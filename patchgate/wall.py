@@ -202,9 +202,6 @@ def resolve_safe_path(
         _check_symlink_components(root_input, candidate_for_symlink)
         target_real = cand_resolved
     else:
-        if ".." in PurePosixPath(raw_norm).parts:
-            # Resolve and still validate jail; explicit '..' escapes immediately if outside.
-            pass
         joined = root_input / raw_norm
         _check_symlink_components(root_input, joined)
         target_real = joined.resolve(strict=False)

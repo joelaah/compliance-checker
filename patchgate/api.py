@@ -473,7 +473,7 @@ def create_app(
 
     @app.get("/", tags=["system"])
     def landing() -> dict[str, Any]:
-        """Service overview pointing recruiters to Swagger UI and interactive demo routes."""
+        """Service overview with links to API docs and demo routes."""
         return {
             "service": "PatchGate API",
             "docs": "/docs",

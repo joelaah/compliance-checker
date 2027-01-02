@@ -1,8 +1,7 @@
-"""Stage 1: Polyglot Fast Deterministic SAST Scanner.
+"""Stage 1 static scanner (`24` rules: targeted Python `ast` + Tree-sitter JS/TS AST, plus regex rules).
 
-Ports all deterministic vulnerability rules from app.js CODE_VULN_RULES into Python
-and expands them across ALL major enterprise languages:
-Python, JS/TS, Dart/Flutter, Java, Kotlin, C#/.NET, C/C++, Rust, Go, Ruby, PHP, Swift, Scala, and SQL.
+Covers SQLi, command injection, RCE/eval, weak hashing, XSS (JS/TS AST), unsafe YAML (Python `ast`),
+hardcoded secrets, and regex heuristics for privacy/platform checks.
 """
 
 from __future__ import annotations
@@ -62,7 +61,8 @@ class RuleDefinition:
 # ---------------------------------------------------------------------------
 
 def _test_sqli_polyglot(line: str, raw_code: str, idx: int, lines: List[str]) -> bool:
-    """Detects SQL Injection flaws across JS/TS, Python, Java, Kotlin, C#, Go, Rust, Ruby, PHP, Swift, Scala."""
+    """Detects SQL Injection patterns across JS/TS, Python, and regex-covered languages."""
+    # Skip UI helper calls (toasts, telemetry, DOM class toggles) that mention SQL keywords in display strings.
     if re.search(r"showToast|updateTelemetry|classList", line, re.IGNORECASE):
         return False
 
